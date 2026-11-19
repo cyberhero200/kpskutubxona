@@ -176,6 +176,14 @@ Bilib qo‘ying:
 - Supabase bepul tarifida jami 1 GB joy bor.
 - Zaxira fayli (**Ma’lumotlar → Zaxira faylini saqlash**) PDF fayllarning o‘zini emas, faqat qaysi kitobda PDF borligini saqlaydi.
 
+### Telefon ilovasi (PWA)
+
+Telefonda pastda bo‘limlar paneli chiqadi (Bosh sahifa, Kitoblar, Tinglash, Reyting, Javonim). Til va tungi rejim tepadagi sozlamalar tugmasida turadi. Saytni ilova kabi o‘rnatish mumkin: Android/Chrome’da «Ilovani o‘rnatish» tugmasi, iPhone’da «Ulashish → Bosh ekranga qo‘shish».
+
+Internetsiz: sahifa ochiladi (oxirgi ko‘rilgan kitoblar ro‘yxati bilan), ochilgan PDF kitoblar qurilmada saqlanadi va internetsiz ham ochiladi, audiokitobni pleyerdagi «Internetsiz uchun saqlash» tugmasi bilan yuklab olish mumkin. Kitob fayli almashtirilsa, eski nusxa o‘zi o‘chadi.
+
+Fayllar: `manifest.webmanifest`, `sw.js`, `icons/`. Ularni o‘chirmang.
+
 ### Sayt ichida o‘qish
 
 PDF endi yangi oynada emas, saytning o‘zida ochiladi: sahifa eslab qolinadi, xatcho‘p, uch xil sahifa rangi (oq, sepiya, tungi), kattalashtirish va sahifa surgichi bor. Buning uchun `vendor/pdfjs/` papkasida PDF.js (Mozilla, Apache-2.0) turadi; uni o‘chirmang. O‘quvchi ochilmasa, PDF avvalgidek brauzerning o‘zida ochiladi.

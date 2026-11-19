@@ -1,0 +1,17 @@
+{
+  "name": "Mutolaaxona — Xiva Prezident maktabi kutubxonasi",
+  "short_name": "Mutolaaxona",
+  "description": "Maktab kutubxonasi: kitob qidirish, bron, elektron kitob va audiokitoblar, o‘qish reytingi.",
+  "lang": "uz",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A2A6E",
+  "theme_color": "#0A2A6E",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

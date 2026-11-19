@@ -5,3 +5,15 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# The app's service worker must always be checked for a new version.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

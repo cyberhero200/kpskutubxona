@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="library-api" content="/api/library">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0A2A6E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mutolaaxona">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <title>Mutolaaxona</title>
 <meta name="description" content="Maktab kutubxonasi: kitob bormi, kimda va qachon qaytadi. Kitobxonlar reytingi.">
 <link rel="icon" href="data:image/png;base64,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">
@@ -1109,6 +1116,57 @@ dialog#lock .gate h3 { margin-bottom: 0; }
 .ebook-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .ebook-prog { font: 600 13px var(--font-ui); color: var(--accent); padding: 0 6px; }
 </style>
+<style id="app-css">
+/* ---------- phone: one compact bar on top, the sections at the bottom like an app ---------- */
+.tabbar { display: none; }
+.top-gear { display: none; }
+@media (max-width: 720px) {
+  :root { --pattern: .08; }
+  .top { grid-template-columns: minmax(0, 1fr) auto; padding-block: 8px; gap: 8px 10px; }
+  .top .site-nav { display: none; }
+  .brand .logo, .brand .logo img { width: 40px; height: 40px; }
+  #brand-h { font-size: 20px; }
+  .top > .top-right:not([hidden]) { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; }
+  .top > .top-right .lang, .top > .top-right #theme-toggle, .top > .top-right .app-install { display: none; }
+  .top-gear { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .28); background: rgb(255 255 255 / .08); color: #fff; cursor: pointer; flex: none; transition: transform .15s cubic-bezier(.34,1.56,.64,1); }
+  .top-gear:active { transform: scale(.92); } .top-gear svg { width: 20px; height: 20px; }
+  .top-gear[aria-expanded="true"] { background: var(--gold); color: #1B1400; border-color: var(--gold); }
+  .top > .top-right > * { flex: none; }
+  .me-btn { height: 44px; padding: 0; width: 44px; max-width: 44px; justify-content: center; }
+  .me-btn:not(:has(.avatar)) { width: auto; }
+  #hero-p { display: none; }
+  .bell { width: 44px; height: 44px; }
+  .me-btn:not(:has(.avatar)) { max-width: none; padding: 0 16px; }
+  .me-btn:has(.avatar) > span:not(.avatar) { display: none; }
+  .me-btn .avatar { width: 32px; height: 32px; font-size: 12px; }
+  .top-more { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 4px 0 6px; animation: tmin .22s cubic-bezier(.22,1,.36,1); }
+  .top-more[hidden] { display: none; }
+  .top-more .lang, .top-more #theme-toggle, .top-more .app-install { display: inline-flex; }
+  @keyframes tmin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  #hero-shelf { display: none !important; }
+  #hero { padding-block: 14px 18px; }
+  #hero h1, #hero-h { font-size: 26px; }
+  body.has-tabbar { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; height: calc(64px + env(safe-area-inset-bottom, 0px)); padding: 0 4px env(safe-area-inset-bottom, 0px); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgb(0 0 0 / .08); transition: transform .2s cubic-bezier(.64,0,.78,0); }
+  .tabbar[hidden], body.kb .tabbar { display: flex; transform: translateY(110%); pointer-events: none; }
+  .tabbar button { flex: 1; min-width: 0; border: 0; background: none; color: var(--muted, #5b6478); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font: 600 11px var(--font-ui); cursor: pointer; position: relative; padding: 0; }
+  .tabbar button svg { width: 24px; height: 24px; transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+  .tabbar button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tabbar button[aria-current="page"] { color: var(--accent); }
+  .tabbar button[aria-current="page"]::before { content: ""; position: absolute; top: 6px; width: 54px; height: 32px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 14%, transparent); z-index: -1; animation: tbpop .25s cubic-bezier(.34,1.56,.64,1); }
+  .tabbar button[aria-current="page"] svg { transform: translateY(-1px); }
+  .tabbar button:active svg { transform: scale(.9); }
+  @keyframes tbpop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  body.has-tabbar #toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body.has-tabbar .aumini { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body.has-tabbar.kb .aumini { display: none; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) { .tabbar, .top-more { transition: none; animation: none; } }
+.app-install { gap: 6px; }
+.app-install svg { width: 16px; height: 16px; }
+.off-chip.on { background: rgb(44 196 190 / .22); border-color: #2CC4BE; }
+.ios-tip { display: grid; gap: 6px; }
+</style>
 <style id="audio-css">
 .audio-pill { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--fg); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
 .audio-pill svg { width: 14px; height: 14px; }
@@ -1204,7 +1262,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 .au-wave i { flex: 1; min-width: 1px; border-radius: 2px; background: rgba(255,255,255,.28); transition: background .2s; } .au-wave i.on { background: var(--gold, #E2B04A); }
 .au-seekbox .au-seek { position: absolute; left: 0; top: 0; width: 100%; height: 46px; opacity: 0; margin: 0; }
 .au-seekbox:focus-within .au-wave { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
-@media (max-width: 480px) { .au-sub { gap: 6px; flex-wrap: nowrap; } .au-chip { padding: 8px 10px; font-size: 12px; gap: 4px; white-space: nowrap; } }
+@media (max-width: 480px) { .au-sub { gap: 6px; flex-wrap: wrap; } .au-chip { padding: 8px 10px; font-size: 12px; gap: 4px; white-space: nowrap; } }
 .au-mk-h { font: 700 11px var(--font-ui); letter-spacing: .14em; text-transform: uppercase; opacity: .7; padding: 12px 10px 4px; }
 .au-mk { display: flex; align-items: center; } .au-mk .au-li { flex: 1; } .au-mk .au-ib { width: 40px; height: 40px; flex: none; } .au-mk .au-ib svg { width: 16px; height: 16px; }
 @media (prefers-reduced-motion: reduce) { .rd { animation: none; } }
@@ -2703,6 +2761,19 @@ const UZ = {
   "Open PDF": "PDFni ochish",
   "Read PDF": "PDF o‘qish",
   "Audiobook": "Audiokitob",
+  "Install the app": "Ilovani o‘rnatish",
+  "The app is installed. Find Mutolaaxona on your home screen.": "Ilova o‘rnatildi. Mutolaaxona’ni telefoningiz ekranidan toping.",
+  "On iPhone: tap Share, then “Add to Home Screen”.": "iPhone’da: «Ulashish» tugmasini, keyin «Bosh ekranga qo‘shish»ni bosing.",
+  "This browser cannot keep books offline.": "Bu brauzer kitoblarni internetsiz saqlay olmaydi.",
+  "Saved on this phone. You can listen without internet.": "Telefonga saqlandi. Endi internetsiz tinglash mumkin.",
+  "There is not enough space on this device.": "Qurilmada joy yetarli emas.",
+  "The download stopped. Check the internet and try again.": "Yuklash to‘xtadi. Internetni tekshirib, qayta urining.",
+  "Removed from this device.": "Qurilmadan o‘chirildi.",
+  "Saving {a} of {b}…": "Saqlanmoqda {a}/{b}…",
+  "On this phone": "Telefonda bor",
+  "Save offline": "Internetsiz uchun saqlash",
+  "Tap again to remove": "O‘chirish uchun yana bosing",
+  "Downloading the book… {n}%": "Kitob yuklanmoqda… {n}%",
   "Your desk session has ended. Lock the desk, sign in again and retry.": "Kutubxonachi sessiyasi tugagan. Panelni qulflab, qaytadan kiring va yana urinib ko‘ring.",
   "Storage did not answer. Check SUPABASE_URL in Netlify: it must look like https://xxxx.supabase.co": "Ombor javob bermadi. Netlify’dagi SUPABASE_URL ni tekshiring: u https://xxxx.supabase.co ko‘rinishida bo‘lishi kerak.",
   "Storage refused the key. SUPABASE_SERVICE_KEY in Netlify must be the service_role (secret) key of the same project.": "Ombor kalitni qabul qilmadi. Netlify’dagi SUPABASE_SERVICE_KEY shu loyihaning service_role (secret) kaliti bo‘lishi kerak.",
@@ -3676,6 +3747,19 @@ const RU = {
   "Open PDF": "Открыть PDF",
   "Read PDF": "Читать PDF",
   "Audiobook": "Аудиокнига",
+  "Install the app": "Установить приложение",
+  "The app is installed. Find Mutolaaxona on your home screen.": "Приложение установлено. Mutolaaxona на главном экране.",
+  "On iPhone: tap Share, then “Add to Home Screen”.": "На iPhone: «Поделиться» → «На экран «Домой»».",
+  "This browser cannot keep books offline.": "Этот браузер не умеет хранить книги офлайн.",
+  "Saved on this phone. You can listen without internet.": "Сохранено на телефоне. Можно слушать без интернета.",
+  "There is not enough space on this device.": "На устройстве недостаточно места.",
+  "The download stopped. Check the internet and try again.": "Загрузка прервалась. Проверьте интернет и повторите.",
+  "Removed from this device.": "Удалено с устройства.",
+  "Saving {a} of {b}…": "Сохраняется {a} из {b}…",
+  "On this phone": "На телефоне",
+  "Save offline": "Сохранить офлайн",
+  "Tap again to remove": "Нажмите ещё раз, чтобы удалить",
+  "Downloading the book… {n}%": "Загрузка книги… {n}%",
   "Your desk session has ended. Lock the desk, sign in again and retry.": "Сеанс библиотекаря истёк. Заблокируйте панель, войдите снова и повторите.",
   "Storage did not answer. Check SUPABASE_URL in Netlify: it must look like https://xxxx.supabase.co": "Хранилище не ответило. Проверьте SUPABASE_URL в Netlify: он должен выглядеть как https://xxxx.supabase.co",
   "Storage refused the key. SUPABASE_SERVICE_KEY in Netlify must be the service_role (secret) key of the same project.": "Хранилище отклонило ключ. SUPABASE_SERVICE_KEY в Netlify должен быть ключом service_role (secret) этого же проекта.",
@@ -4338,6 +4422,8 @@ async function ebookOpen(b, opener) {
   if (!auth) return toast(t('Sign in to read the PDF'));
   const w = null;
   const fail = (msg) => { toast(msg); };
+  const local = await offGet(offKey.pdf(b));
+  if (local) { if (!(await rdOpen(b, local, opener))) window.open(URL.createObjectURL(local), '_blank', 'noopener'); return; }
   try {
     const res = await fetch(`${API}/ebook?id=${b.id}`, { headers: auth, cache: 'no-store' });
     const d = await res.json().catch(() => ({}));
@@ -4507,9 +4593,10 @@ function auPosSave() {
 const auTracks = () => audioTracks(AU.b);
 const auIndex = () => Math.max(0, auTracks().findIndex((x) => x.v === AU.v));
 const auTrack = () => auTracks()[auIndex()] || null;
-async function auUrl(b, tr) {
+async function auUrl(b, tr, online) {
   const hit = AU.urls.get(tr.v);
-  if (hit && Date.now() - hit.at < 3 * 3600e3) return hit.url;
+  if (hit && Date.now() - hit.at < 3 * 3600e3 && !(online && hit.local)) return hit.url;
+  if (!online) { const blob = await offGet(offKey.au(b, tr)); if (blob) { const u = URL.createObjectURL(blob); AU.urls.set(tr.v, { url: u, at: Date.now(), local: true }); return u; } }
   const auth = ebookAuth();
   if (!auth) throw Object.assign(new Error('auth'), { code: 401 });
   const res = await fetch(`${API}/audio?id=${b.id}&v=${encodeURIComponent(tr.v)}`, { headers: auth, cache: 'no-store' });
@@ -4589,6 +4676,7 @@ function auClick(e) {
   else if (k === 'speed') auSpeedCycle(); else if (k === 'sleep') auSleepCycle();
   else if (k === 'list') { AU.list = !AU.list; auRender(); }
   else if (k === 'mark') auMarkAdd();
+  else if (k === 'off') { if (AUOFF.busy) return; if (audioTracks(AU.b).every((x) => AUOFF.have.has(x.v))) { if (armed(b, t('Tap again to remove'))) auOffDrop(); } else auOffSave(); }
   else if (k === 'min') auMinimize(); else if (k === 'expand') auShow(); else if (k === 'stop') auStop();
 }
 function auBuild() {
@@ -4606,7 +4694,7 @@ function auBuild() {
       <button type="button" class="au-ib big" data-au="fwd" aria-label="${t('Forward 15 seconds')}" title="${t('Forward 15 seconds')}">${audioIco.fwd}</button>
       <button type="button" class="au-ib" data-au="next" aria-label="${t('Next chapter')}" title="${t('Next chapter')}">${audioIco.next}</button>
     </div>
-    <div class="au-sub"><button type="button" class="au-chip" data-au="speed" data-au-speed></button><button type="button" class="au-chip" data-au="sleep" data-au-sleep>${audioIco.moon}<span></span></button><button type="button" class="au-chip" data-au="mark">${rdIco.mark}<span>${t('Bookmark')}</span></button><button type="button" class="au-chip" data-au="list">${audioIco.list}<span>${t('Chapters')}</span></button></div>
+    <div class="au-sub"><button type="button" class="au-chip" data-au="speed" data-au-speed></button><button type="button" class="au-chip" data-au="sleep" data-au-sleep>${audioIco.moon}<span></span></button><button type="button" class="au-chip off-chip" data-au="off" data-au-off></button><button type="button" class="au-chip" data-au="mark">${rdIco.mark}<span>${t('Bookmark')}</span></button><button type="button" class="au-chip" data-au="list">${audioIco.list}<span>${t('Chapters')}</span></button></div>
     <section class="au-list" data-au-list hidden aria-label="${t('Chapters')}"></section>`;
   $('#aumini').innerHTML = `<i class="aumini-bar" aria-hidden="true"><b data-aumini-bar></b></i><button type="button" class="aumini-main" data-au="expand" aria-label="${t('Audiobook')}: ${esc(b.title)}"><span class="aumini-cv" style="${hueStyle(b)}">${coverSrc(b) ? `<img src="${esc(coverSrc(b))}" alt="">` : `<i>${esc(bookInitials(b))}</i>`}</span><span class="aumini-tx"><b>${esc(b.title)}</b><small data-aumini-chap></small></span></button>
     <button type="button" class="au-ib" data-au="play" data-au-play aria-label="${t('Play')}"></button><button type="button" class="au-ib" data-au="stop" aria-label="${t('Close the player')}" title="${t('Close the player')}">${audioIco.close}</button>`;
@@ -4626,6 +4714,10 @@ function auRender() {
   if (sk && !AU.drag) { auWave(dur ? pos / dur : 0); sk.max = String(Math.max(1, Math.floor(dur))); sk.value = String(Math.floor(pos)); sk.style.setProperty('--p', `${dur ? Math.min(100, (pos / dur) * 100) : 0}%`); sk.setAttribute('aria-valuetext', `${fmtClock(pos)} / ${fmtClock(dur)}`); const c = $('#au [data-au-cur]'); if (c) c.textContent = fmtClock(pos); const r = $('#au [data-au-left]'); if (r) r.textContent = `−${fmtClock(Math.max(0, dur - pos))}`; }
   const sp = $('#au [data-au-speed]'); if (sp) { sp.textContent = `${AU.speed}×`; sp.setAttribute('aria-label', t('Speed {n}×', { n: AU.speed })); }
   const sl = $('#au [data-au-sleep] span'); if (sl) sl.textContent = AU.sleep ? (AU.sleep.opt === 'end' ? t('Sleep at chapter end') : t('Sleep in {n} min', { n: Math.max(1, Math.ceil((AU.sleep.at - Date.now()) / 60000)) })) : t('Sleep timer');
+  const ofb = $('#au [data-au-off]');
+  if (ofb && !ofb.dataset.armed) { const all = tr.length && tr.every((x) => AUOFF.have.has(x.v)), busy = AUOFF.busy && AUOFF.busy.b === AU.b;
+    ofb.innerHTML = busy ? `${tbIco.down}<span>${t('Saving {a} of {b}…', { a: AUOFF.busy.a, b: AUOFF.busy.n })}</span>` : all ? `${tbIco.done}<span>${t('On this phone')}</span>` : `${tbIco.down}<span>${t('Save offline')}</span>`;
+    ofb.classList.toggle('on', !!all); ofb.hidden = !offOk(); }
   const slb = $('#au [data-au-sleep]'); if (slb) slb.classList.toggle('on', !!AU.sleep);
   const pv = $('#au [data-au="prev"]'), nx = $('#au [data-au="next"]'); if (pv) pv.disabled = false; if (nx) nx.disabled = i >= tr.length - 1;
   const root = $('#au'); if (root) { root.classList.toggle('list-on', !!AU.list); root.classList.toggle('playing', playing); }
@@ -4668,7 +4760,7 @@ function auOpen(b, v, opener) {
   AU.b = b; AU.list = false; AU.v = null; auBuild();
   const tr = audioTracks(b), saved = auPosGet(b);
   const start = v ? { v, t: 0 } : saved && tr.some((x) => x.v === saved.v) ? saved : { v: tr[0].v, t: 0 };
-  auShow(); auLoad(start.v, start.t, true); auMeta();
+  auShow(); auLoad(start.v, start.t, true); auMeta(); auOffRefresh(b);
 }
 auEl.addEventListener('timeupdate', () => { auRender(); if (Date.now() - AU.lastSave > 5000) { AU.lastSave = Date.now(); auPosSave(); } });
 ['play', 'pause', 'playing', 'waiting', 'loadedmetadata'].forEach((ev) => auEl.addEventListener(ev, () => { if (ev === 'waiting') AU.loading = true; else if (ev === 'playing' || ev === 'loadedmetadata') AU.loading = false; auRender(); if (ev === 'pause') { AU.pausedAt = Date.now(); auPosSave(); } }));
@@ -4820,7 +4912,7 @@ function rdClose() {
   setTimeout(audioShelves, 0);
 }
 /** Opens a book's PDF inside the site, at the page this person stopped on. Returns false when the reader itself cannot start, so the caller can fall back to a new tab. */
-async function rdOpen(b, url, opener) {
+async function rdOpen(b, src, opener) {
   rdEnsure(); const seq = ++RD.seq; RD.b = b; RD.opener = opener || null; RD.n = 0; RD.page = 1;
   const saved = rdPosGet(b); RD.marks = saved && Array.isArray(saved.marks) ? saved.marks.filter((p) => Number.isInteger(p) && p > 0) : [];
   try { const th = localStorage.getItem('ebook-theme-v1'); if (RD_THEMES.includes(th)) RD.theme = th; } catch (_) { /* no storage */ }
@@ -4829,7 +4921,21 @@ async function rdOpen(b, url, opener) {
   $('#rd [data-rd="close"]').focus({ preventScroll: true });
   let lib; try { lib = await rdLib(); } catch (_) { if (seq === RD.seq) { RD.b = null; el.hidden = true; document.documentElement.classList.remove('rd-lock'); } return false; }
   try {
-    const pdf = await lib.getDocument({ url }).promise; if (seq !== RD.seq) { pdf.destroy(); return true; }
+    let data;
+    if (src instanceof Blob) data = new Uint8Array(await src.arrayBuffer());
+    else {   // the whole file comes down once and stays on this device, so next time it opens at once, even without internet
+      const res = await fetch(src); if (!res.ok) throw new Error('fetch');
+      const total = Number(res.headers.get('content-length')) || (b.ebook && b.ebook.size) || 0, msg = $('#rd [data-rd-load] span:last-child');
+      if (res.body && res.body.getReader) {
+        const rd = res.body.getReader(), parts = []; let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (seq !== RD.seq) { rd.cancel(); return true; } if (msg && total) msg.textContent = t('Downloading the book… {n}%', { n: Math.min(99, Math.round((got / total) * 100)) }); }
+        data = new Uint8Array(got); let o = 0; parts.forEach((x) => { data.set(x, o); o += x.length; });
+      } else data = new Uint8Array(await res.arrayBuffer());
+      if (msg) msg.textContent = t('Opening the book…');
+      offPut(offKey.pdf(b), new Blob([data], { type: 'application/pdf' }), 'application/pdf');
+    }
+    if (!RD.worker) RD.worker = new lib.PDFWorker();   // one worker for the whole visit: a second book opens even after the internet is gone
+    const pdf = await lib.getDocument({ data, worker: RD.worker }).promise; if (seq !== RD.seq) { pdf.destroy(); return true; }
     RD.pdf = pdf; RD.n = pdf.numPages;
     const first = await pdf.getPage(1), v = first.getViewport({ scale: 1 }); if (seq !== RD.seq) return true;
     RD.ratio = v.height / v.width;
@@ -4869,6 +4975,123 @@ function ebookShelves() {
   setHtml(cat, bd.filter === 'PDF' ? `<section class="aushelf"><div class="augrid">${all.map(ebookCard).join('')}</div></section>` : '');
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-ebook-all]')) { bd.filter = 'PDF'; const go = $('[data-go="catalog"]'); if (go) go.click(); } });
+// ================================================================ The app on a phone: a bar of sections at the bottom, installing, offline books
+const tbIco = {
+  board: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  catalog: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6.500a2 2 0 0 1 1.500 1.500V20a2 2 0 0 0-1.500-1H4zM20 5h-6.500A2 2 0 0 0 12 6.500V20a2 2 0 0 1 1.500-1H20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  listen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="14" width="5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  ranking: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  me: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.200" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.200" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  install: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  done: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+function appShell() {
+  if ($('#tabbar')) return;
+  // the bottom bar
+  document.body.insertAdjacentHTML('beforeend', `<nav class="tabbar" id="tabbar" aria-label="${t('Sections')}"></nav>`);
+  $('#tabbar').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tb]'); if (!b) return; const k = b.dataset.tb;
+    if (k === 'listen') { bd.filter = 'AUDIO'; show('catalog', false); }
+    else if (k === 'me' && !me) { openSignin(); return; }
+    else { if (k === 'catalog' && bd.filter === 'AUDIO') bd.filter = 'ALL'; show(k, false); }
+    renderAll(); window.scrollTo({ top: 0 });
+  });
+  // the small button that shows language, night mode and "install"
+  const right = $('.top > .top-right');
+  right.insertAdjacentHTML('afterbegin', `<button type="button" class="top-gear" id="top-gear" aria-expanded="false" aria-controls="top-more" aria-label="${t('Settings')}" title="${t('Settings')}">${tbIco.gear}</button>`);
+  right.insertAdjacentHTML('beforeend', `<button type="button" class="btn app-install" id="app-install" hidden>${tbIco.install}<span>${t('Install the app')}</span></button>`);
+  $('.top').insertAdjacentHTML('beforeend', '<div class="top-more" id="top-more" hidden></div>');
+  const more = $('#top-more'), home = right, parts = () => [$('.top .lang'), $('#theme-toggle'), $('#app-install')];
+  const mq = matchMedia('(max-width: 720px)');
+  const place = () => { const open = mq.matches && $('#top-gear').getAttribute('aria-expanded') === 'true'; more.hidden = !open; parts().forEach((el) => { if (!el) return; if (open) more.appendChild(el); else if (el.parentNode !== home) home.insertBefore(el, $('#me-open')); }); };
+  $('#top-gear').addEventListener('click', () => { const b = $('#top-gear'); b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); place(); });
+  mq.addEventListener('change', () => { $('#top-gear').setAttribute('aria-expanded', 'false'); place(); });
+  // the keyboard covers the bottom: hide the bar while typing, and keep the field in view
+  document.addEventListener('focusin', (e) => { if (e.target.matches && e.target.matches('input:not([type=range]):not([type=file]):not([type=checkbox]):not([type=radio]), textarea, select')) { document.body.classList.add('kb'); if (mq.matches) setTimeout(() => { if (document.activeElement === e.target) e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 320); } });
+  document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!(a && a.matches && a.matches('input:not([type=range]), textarea, select'))) document.body.classList.remove('kb'); }, 60));
+  appInstallSetup();
+}
+/** Which sections the bar shows, and which one is lit. Only on the readers' side, never at the desk. */
+function paintTabbar() {
+  const bar = $('#tabbar'); if (!bar) return;
+  const on = PUBLIC.includes(current) && !viewAs;
+  bar.hidden = !on; document.body.classList.toggle('has-tabbar', on);
+  if (!on) return;
+  const audio = ebookOn() && books.some((b) => audioTracks(b).length);
+  const lit = current === 'catalog' && bd.filter === 'AUDIO' ? 'listen' : current === 'assign' ? 'me' : current;
+  const items = [['board', t('Home')], ['catalog', t('Books')], ...(audio ? [['listen', t('Listen')]] : []), ['ranking', t('Ranking')], ['me', me ? t('My books') : t('Sign in')]];
+  const html = items.map(([k, label]) => `<button type="button" data-tb="${k}"${k === lit ? ' aria-current="page"' : ''}>${tbIco[k]}<span>${label}</span></button>`).join('');
+  if (bar.dataset.html !== html) { bar.dataset.html = html; bar.innerHTML = html; }
+}
+// ---------------------------------------------------------------- install
+let appPrompt = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function appInstallSetup() {
+  const btn = $('#app-install'); if (!btn) return;
+  const paint = () => { btn.hidden = isStandalone() || !(appPrompt || isIOS()); };
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); appPrompt = e; paint(); });
+  window.addEventListener('appinstalled', () => { appPrompt = null; paint(); toast(t('The app is installed. Find Mutolaaxona on your home screen.')); });
+  btn.addEventListener('click', async () => {
+    if (appPrompt) { const p = appPrompt; appPrompt = null; btn.disabled = true; try { await p.prompt(); await p.userChoice; } catch (_) { /* closed */ } btn.disabled = false; paint(); return; }
+    if (isIOS()) toast(t('On iPhone: tap Share, then “Add to Home Screen”.'));
+  });
+  paint();
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]nosw\b/.test(location.search)) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch((err) => console.warn('offline mode is not available:', err)); });
+}
+// ---------------------------------------------------------------- books kept on this device, to read and listen without internet
+const OFF = 'kps-offline';
+const offKey = { pdf: (b) => `/offline/ebook/${b.id}-${b.ebook.v}.pdf`, au: (b, x) => `/offline/audio/${b.id}-${x.v}` };
+const offOk = () => typeof caches !== 'undefined' && window.isSecureContext;
+const offGet = async (key) => { if (!offOk()) return null; try { const c = await caches.open(OFF); const r = await c.match(key); return r ? await r.blob() : null; } catch (_) { return null; } };
+const offPut = async (key, blob, type) => { if (!offOk()) return false; try { const c = await caches.open(OFF); await c.put(key, new Response(blob, { headers: { 'content-type': type, 'content-length': String(blob.size) } })); return true; } catch (_) { return false; } };
+const offHas = async (key) => { if (!offOk()) return false; try { return !!(await (await caches.open(OFF)).match(key)); } catch (_) { return false; } };
+/** Old saved copies of a book whose file was replaced go away, so space is not wasted. */
+async function offTidy() {
+  if (!offOk()) return;
+  try {
+    const c = await caches.open(OFF), keep = new Set();
+    books.forEach((b) => { if (b.ebook && b.ebook.v) keep.add(offKey.pdf(b)); audioTracks(b).forEach((x) => keep.add(offKey.au(b, x))); });
+    for (const req of await c.keys()) { const p = new URL(req.url).pathname; if (!keep.has(p)) await c.delete(req); }
+  } catch (_) { /* nothing to tidy */ }
+}
+const AUOFF = { busy: null, have: new Set() };
+async function auOffRefresh(b) {
+  AUOFF.have = new Set();
+  for (const x of audioTracks(b)) if (await offHas(offKey.au(b, x))) AUOFF.have.add(x.v);
+  if (AU.b === b) auRender();
+}
+/** Saves every chapter of the open audiobook on this device, one after another. */
+async function auOffSave() {
+  const b = AU.b; if (!b || AUOFF.busy) return;
+  if (!offOk()) return toast(t('This browser cannot keep books offline.'));
+  const todo = audioTracks(b).filter((x) => !AUOFF.have.has(x.v)); if (!todo.length) return;
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (_) { /* best effort */ }
+  AUOFF.busy = { b, a: 0, n: todo.length }; auRender();
+  try {
+    for (const [i, x] of todo.entries()) {
+      AUOFF.busy.a = i + 1; auRender();
+      const url = await auUrl(b, x, true), res = await fetch(url);
+      if (!res.ok) throw new Error('fetch');
+      const blob = await res.blob();
+      if (!(await offPut(offKey.au(b, x), blob, blob.type || 'audio/mpeg'))) throw new Error('quota');
+      AUOFF.have.add(x.v);
+    }
+    toast(t('Saved on this phone. You can listen without internet.'));
+  } catch (err) {
+    toast(err.message === 'quota' ? t('There is not enough space on this device.') : t('The download stopped. Check the internet and try again.'));
+  }
+  AUOFF.busy = null; auRender();
+}
+async function auOffDrop() {
+  const b = AU.b; if (!b || !offOk()) return;
+  try { const c = await caches.open(OFF); for (const x of audioTracks(b)) await c.delete(offKey.au(b, x)); } catch (_) { /* gone already */ }
+  AUOFF.have = new Set(); auRender(); toast(t('Removed from this device.'));
+}
 const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev });
 /** The lists a backup file or a saved copy may carry, old files included (they simply have fewer). */
 const pickData = (d) => ({ people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, picRev: d.picRev });
@@ -5086,6 +5309,7 @@ async function bootRemote(deskView) {
   if (remote.on || remote.missing || remote.cached) document.body.classList.remove('booting');
   renderAll(true); paintShared();
   if (deskView) show(deskView);
+  setTimeout(offTidy, 8000);
 }
 if (API) {
   // readers look for news every minute; the desk every 20 seconds, so a new reservation shows up while the reader is still on the way
@@ -6959,7 +7183,7 @@ function paintMe() {
   btn.title = p ? t('My books') : '';
   $('#nav-me').hidden = !me;
   $('#nav-assign').hidden = !(me && me.p && me.p.kind === 'teacher');
-  paintBell(); paintViewAs();
+  paintBell(); paintViewAs(); paintTabbar();
 }
 /** "My books": what this reader has, what is reserved for them, and their points. */
 let mePast = 8;   // how many returned books the page shows before "Show more"
@@ -7789,9 +8013,10 @@ function show(view, focus = true) {
   document.title = board ? 'Mutolaaxona' : t('Library Circulation Desk');
   VIEWS.forEach((v) => { $(`#view-${v}`).hidden = v !== view; const tab = $(`#tab-${v}`); tab.setAttribute('aria-selected', String(v === view)); tab.tabIndex = v === view ? 0 : -1; });
   try { history.replaceState(null, '', home ? location.pathname + location.search : view === 'catalog' ? '#books' : `#${view}`); } catch (_) { /* hash is a convenience */ }
+  paintTabbar();
   if (focus && !board) { const el = MAIN_FIELD[view](); if (!el.closest('[hidden]')) el.focus({ preventScroll: true }); else coFocusNext(); }
 }
-function renderAll(animate) { touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); }
+function renderAll(animate) { appShell(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); paintTabbar(); }
 
 $('.tabs').addEventListener('click', (e) => { const tab = e.target.closest('.tab'); if (tab) show(tab.dataset.view); });
 $('.tabs').addEventListener('keydown', (e) => {
