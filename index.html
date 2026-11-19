@@ -1126,7 +1126,11 @@ dialog#lock .gate h3 { margin-bottom: 0; }
   .top .site-nav { display: none; }
   .brand .logo, .brand .logo img { width: 40px; height: 40px; }
   #brand-h { font-size: 20px; }
-  .top > .top-right:not([hidden]) { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; }
+  .top > .top-right:has(> #desk-controls:not([hidden])) { grid-column: 1 / -1 !important; grid-row: 2 !important; justify-self: stretch !important; justify-content: flex-start !important; flex-wrap: wrap !important; }
+  #desk-controls:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+  #desk-controls select { flex: 1; min-width: 0; }
+  .top-right:has(> #desk-controls:not([hidden])) > .top-gear { display: none; }
+  .top > .top-right:not([hidden]):not(#desk-controls) { grid-column: 2; grid-row: 1; justify-self: end; justify-content: flex-end; flex-wrap: nowrap; gap: 6px; }
   .top > .top-right .lang, .top > .top-right #theme-toggle, .top > .top-right .app-install { display: none; }
   .top-gear { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .28); background: rgb(255 255 255 / .08); color: #fff; cursor: pointer; flex: none; transition: transform .15s cubic-bezier(.34,1.56,.64,1); }
   .top-gear:active { transform: scale(.92); } .top-gear svg { width: 20px; height: 20px; }
@@ -1166,6 +1170,57 @@ dialog#lock .gate h3 { margin-bottom: 0; }
 .app-install svg { width: 16px; height: 16px; }
 .off-chip.on { background: rgb(44 196 190 / .22); border-color: #2CC4BE; }
 .ios-tip { display: grid; gap: 6px; }
+</style>
+<style id="desk2-css">
+.scan-wrap { position: relative; display: flex; gap: 8px; align-items: stretch; }
+.scan-wrap > input, .scan-wrap > .combo { flex: 1; min-width: 0; }
+.cam-btn { flex: none; width: 48px; min-height: 44px; border-radius: var(--radius, 12px); border: 1px solid var(--line); background: var(--surface); color: var(--fg); display: grid; place-items: center; cursor: pointer; transition: transform .12s cubic-bezier(.34,1.56,.64,1), background .15s; }
+.cam-btn:hover { background: var(--accent-soft); } .cam-btn:active { transform: scale(.92); } .cam-btn svg { width: 22px; height: 22px; }
+.cam { position: fixed; inset: 0; z-index: 95; background: #000; color: #fff; display: flex; flex-direction: column; animation: auin .25s cubic-bezier(.22,1,.36,1); }
+.cam[hidden] { display: none; }
+.cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam-top, .cam-foot { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 10px; background: linear-gradient(rgb(0 0 0 / .7), transparent); }
+.cam-foot { margin-top: auto; flex-direction: column; align-items: stretch; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(0 0 0 / .85) 35%); }
+.cam-top b { flex: 1; font: 700 16px var(--font-ui); }
+.cam-ib { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .16); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.cam-ib svg { width: 22px; height: 22px; } .cam-ib.on { background: var(--gold, #E2B04A); color: #1a1405; }
+.cam-frame { position: absolute; z-index: 1; left: 50%; top: 42%; width: min(78vw, 360px); height: min(42vw, 200px); transform: translate(-50%, -50%); border-radius: 18px; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .45); }
+.cam-frame::before, .cam-frame::after { content: ""; position: absolute; inset: 0; border-radius: 18px; border: 3px solid rgb(255 255 255 / .9); clip-path: polygon(0 0, 22% 0, 22% 3px, 3px 3px, 3px 30%, 0 30%, 0 70%, 3px 70%, 3px calc(100% - 3px), 22% calc(100% - 3px), 22% 100%, 0 100%, 0 0, 100% 0, 78% 0, 78% 3px, calc(100% - 3px) 3px, calc(100% - 3px) 30%, 100% 30%, 100% 70%, calc(100% - 3px) 70%, calc(100% - 3px) calc(100% - 3px), 78% calc(100% - 3px), 78% 100%, 100% 100%); }
+.cam-frame::after { border: 0; clip-path: none; height: 2px; top: 50%; bottom: auto; background: var(--gold, #E2B04A); box-shadow: 0 0 12px var(--gold, #E2B04A); animation: camline 1.8s ease-in-out infinite alternate; }
+.cam.hit .cam-frame::before { border-color: #3ddc84; }
+@keyframes camline { from { transform: translateY(-70px); } to { transform: translateY(70px); } }
+.cam-hint { font: 600 15px var(--font-ui); text-align: center; text-shadow: 0 1px 4px #000; }
+.cam-steps { display: flex; justify-content: center; gap: 8px; margin-bottom: 4px; }
+.cam-steps span { font: 700 12px var(--font-ui); padding: 6px 10px; border-radius: 99px; background: rgb(255 255 255 / .14); }
+.cam-steps span.on { background: var(--gold, #E2B04A); color: #1a1405; } .cam-steps span.done { background: #2e7d4f; }
+.cam-type { display: flex; gap: 8px; } .cam-type input { flex: 1; min-width: 0; height: 46px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .45); color: #fff; padding: 0 12px; font: 500 15px var(--font-ui); }
+.cam-type button { height: 46px; padding: 0 16px; border-radius: 12px; border: 0; background: #fff; color: #111; font: 700 14px var(--font-ui); cursor: pointer; }
+.cam-card { background: var(--surface); color: var(--fg); border-radius: 18px; padding: 16px; display: grid; gap: 12px; animation: camcard .3s cubic-bezier(.34,1.56,.64,1); }
+@keyframes camcard { from { transform: translateY(24px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.cam-who { display: flex; gap: 12px; align-items: center; text-align: left; } .cam-who > .avatar { width: 44px; height: 44px; flex: none; margin: 0; } .cam-who .tx { display: grid; min-width: 0; } .cam-who b { font: 700 16px var(--font-ui); } .cam-who small { opacity: .7; }
+.cam-card .go { height: 56px; border-radius: 14px; border: 0; background: var(--accent); color: var(--accent-fg); font: 800 17px var(--font-ui); cursor: pointer; }
+.cam-card .go:disabled { opacity: .6; }
+.cam-card .warn { font: 600 13px var(--font-ui); color: var(--bad, #b3261e); }
+.cam-err { background: rgb(0 0 0 / .6); border-radius: 14px; padding: 14px; font: 500 14px/1.45 var(--font-ui); }
+/* many files at once */
+.bulk { width: min(860px, calc(100vw - 24px)); max-height: min(86vh, 900px); border: 0; border-radius: 18px; padding: 0; background: var(--surface); color: var(--fg); box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
+.bulk::backdrop { background: rgb(8 14 32 / .6); backdrop-filter: blur(3px); }
+.bulk-in { display: grid; grid-template-rows: auto auto 1fr auto; max-height: inherit; }
+.bulk-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 8px; } .bulk-head h2 { flex: 1; margin: 0; font-size: 20px; }
+.bulk-drop { margin: 6px 20px 10px; border: 2px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; display: grid; gap: 8px; justify-items: center; transition: border-color .15s, background .15s; }
+.bulk-drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.bulk-list { overflow: auto; padding: 0 20px; display: grid; gap: 8px; align-content: start; }
+.bulk-row { display: grid; grid-template-columns: 34px minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.bulk-row .kind { font: 800 11px var(--font-ui); letter-spacing: .04em; display: grid; place-items: center; height: 30px; border-radius: 8px; background: color-mix(in srgb, #c2932f 22%, var(--surface)); }
+.bulk-row .kind.aud { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.bulk-row .fn { min-width: 0; display: grid; } .bulk-row .fn b { font: 600 14px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bulk-row .fn small { opacity: .65; font-size: 12px; }
+.bulk-row select { min-width: 0; width: 100%; height: 40px; }
+.bulk-row .st { font: 700 12px var(--font-ui); white-space: nowrap; min-width: 64px; text-align: right; }
+.bulk-row .st.ok { color: var(--ok, #1d7a46); } .bulk-row .st.bad { color: var(--bad, #b3261e); } .bulk-row .st.warn { color: #9a6a00; }
+.bulk-row.nomatch { border-color: color-mix(in srgb, #c2932f 70%, transparent); }
+.bulk-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 20px 18px; border-top: 1px solid var(--line); }
+.bulk-foot .grow { flex: 1; font: 600 13px var(--font-ui); opacity: .8; min-width: 160px; }
+@media (max-width: 640px) { .bulk-row { grid-template-columns: 34px minmax(0, 1fr) auto; } .bulk-row select { grid-column: 2 / -1; } }
 </style>
 <style id="audio-css">
 .audio-pill { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--fg); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
@@ -2761,6 +2816,46 @@ const UZ = {
   "Open PDF": "PDFni ochish",
   "Read PDF": "PDF o‘qish",
   "Audiobook": "Audiokitob",
+  "Scan with the camera": "Kamera bilan skanerlash",
+  "Light": "Chiroq",
+  "Switch camera": "Kamerani almashtirish",
+  "Scan the reader’s card": "O‘quvchi kartasini skanerlang",
+  "Scan the book": "Kitobni skanerlang",
+  "Scan the returned book": "Qaytarilgan kitobni skanerlang",
+  "Reader": "O‘quvchi",
+  "Point at the code on the reader’s card, or type the reader number.": "Kamerani o‘quvchi kartasidagi kodga qarating yoki raqamini yozing.",
+  "Point at the code on the book, or type its number.": "Kamerani kitobdagi kodga qarating yoki raqamini yozing.",
+  "Or type it": "Yoki qo‘lda yozing",
+  "OK": "OK",
+  "The camera is not allowed. Allow it for this site in the browser settings, or type the number below.": "Kameraga ruxsat berilmagan. Brauzer sozlamalarida shu sayt uchun ruxsat bering yoki raqamni pastga yozing.",
+  "No camera was found. Type the number below.": "Kamera topilmadi. Raqamni pastga yozing.",
+  "No book on loan has the number {code}.": "{code} raqamli kitob hozir hech kimda emas.",
+  "No reader with this number.": "Bunday raqamli o‘quvchi yo‘q.",
+  "No book has the number {code}.": "{code} raqamli kitob yo‘q.",
+  "Scan another book": "Yana kitob skanerlash",
+  "back by {date}": "qaytarish: {date}",
+  "Finish at the desk": "Panelda yakunlash",
+  "Different book": "Boshqa kitob",
+  "Issuing…": "Berilmoqda…",
+  "Next reader": "Keyingi o‘quvchi",
+  "Same reader, another book": "Shu o‘quvchiga yana kitob",
+  "Add many files": "Ko‘p fayl qo‘shish",
+  "Choose PDF and audio files": "PDF va audio fayllarni tanlang",
+  "Name the files like the books (for example “O‘tkan kunlar.pdf”, “O‘tkan kunlar 01.mp3”). Each file is matched to a book; check the list before uploading.": "Fayllarni kitob nomi bilan nomlang (masalan «O‘tkan kunlar.pdf», «O‘tkan kunlar 01.mp3»). Har fayl kitobga o‘zi biriktiriladi; yuklashdan oldin ro‘yxatni tekshiring.",
+  "Choose files": "Fayllarni tanlash",
+  "Upload all": "Hammasini yuklash",
+  "Skipped (not PDF or audio): {names}": "O‘tkazib yuborildi (PDF yoki audio emas): {names}",
+  "Too large": "Juda katta",
+  "Uploading…": "Yuklanmoqda…",
+  "Done": "Tayyor",
+  "Failed": "Xato",
+  "replaces the PDF it has": "eski PDF almashtiriladi",
+  "Book for {file}": "{file} uchun kitob",
+  "— choose the book —": "— kitobni tanlang —",
+  "No match": "Mos kitob yo‘q",
+  "{a} ready · {b} without a book · {c} done": "{a} tayyor · {b} kitobsiz · {c} yuklandi",
+  "All {n} files are uploaded.": "{n} ta faylning hammasi yuklandi.",
+  "Uploading needs the shared library and the desk.": "Yuklash uchun umumiy baza va kutubxonachi paneli kerak.",
   "Install the app": "Ilovani o‘rnatish",
   "The app is installed. Find Mutolaaxona on your home screen.": "Ilova o‘rnatildi. Mutolaaxona’ni telefoningiz ekranidan toping.",
   "On iPhone: tap Share, then “Add to Home Screen”.": "iPhone’da: «Ulashish» tugmasini, keyin «Bosh ekranga qo‘shish»ni bosing.",
@@ -3747,6 +3842,46 @@ const RU = {
   "Open PDF": "Открыть PDF",
   "Read PDF": "Читать PDF",
   "Audiobook": "Аудиокнига",
+  "Scan with the camera": "Сканировать камерой",
+  "Light": "Фонарик",
+  "Switch camera": "Сменить камеру",
+  "Scan the reader’s card": "Отсканируйте карточку читателя",
+  "Scan the book": "Отсканируйте книгу",
+  "Scan the returned book": "Отсканируйте возвращённую книгу",
+  "Reader": "Читатель",
+  "Point at the code on the reader’s card, or type the reader number.": "Наведите камеру на код карточки или введите номер читателя.",
+  "Point at the code on the book, or type its number.": "Наведите камеру на код книги или введите её номер.",
+  "Or type it": "Или введите вручную",
+  "OK": "OK",
+  "The camera is not allowed. Allow it for this site in the browser settings, or type the number below.": "Доступ к камере запрещён. Разрешите его для сайта в настройках браузера или введите номер ниже.",
+  "No camera was found. Type the number below.": "Камера не найдена. Введите номер ниже.",
+  "No book on loan has the number {code}.": "Книги с номером {code} нет на руках.",
+  "No reader with this number.": "Читателя с таким номером нет.",
+  "No book has the number {code}.": "Книги с номером {code} нет.",
+  "Scan another book": "Сканировать ещё книгу",
+  "back by {date}": "вернуть до {date}",
+  "Finish at the desk": "Завершить на панели",
+  "Different book": "Другая книга",
+  "Issuing…": "Выдаётся…",
+  "Next reader": "Следующий читатель",
+  "Same reader, another book": "Тому же читателю ещё книгу",
+  "Add many files": "Добавить много файлов",
+  "Choose PDF and audio files": "Выберите PDF и аудиофайлы",
+  "Name the files like the books (for example “O‘tkan kunlar.pdf”, “O‘tkan kunlar 01.mp3”). Each file is matched to a book; check the list before uploading.": "Называйте файлы как книги (например «O‘tkan kunlar.pdf», «O‘tkan kunlar 01.mp3»). Каждый файл сопоставится с книгой; проверьте список перед загрузкой.",
+  "Choose files": "Выбрать файлы",
+  "Upload all": "Загрузить все",
+  "Skipped (not PDF or audio): {names}": "Пропущены (не PDF и не аудио): {names}",
+  "Too large": "Слишком большой",
+  "Uploading…": "Загрузка…",
+  "Done": "Готово",
+  "Failed": "Ошибка",
+  "replaces the PDF it has": "заменит текущий PDF",
+  "Book for {file}": "Книга для {file}",
+  "— choose the book —": "— выберите книгу —",
+  "No match": "Нет совпадения",
+  "{a} ready · {b} without a book · {c} done": "{a} готово · {b} без книги · {c} загружено",
+  "All {n} files are uploaded.": "Все файлы ({n}) загружены.",
+  "Uploading needs the shared library and the desk.": "Для загрузки нужна общая база и панель библиотекаря.",
   "Install the app": "Установить приложение",
   "The app is installed. Find Mutolaaxona on your home screen.": "Приложение установлено. Mutolaaxona на главном экране.",
   "On iPhone: tap Share, then “Add to Home Screen”.": "На iPhone: «Поделиться» → «На экран «Домой»».",
@@ -5091,6 +5226,283 @@ async function auOffDrop() {
   const b = AU.b; if (!b || !offOk()) return;
   try { const c = await caches.open(OFF); for (const x of audioTracks(b)) await c.delete(offKey.au(b, x)); } catch (_) { /* gone already */ }
   AUOFF.have = new Set(); auRender(); toast(t('Removed from this device.'));
+}
+// ================================================================ Desk speed: scanning with the phone camera, issuing in one tap, many files at once
+const camIco = {
+  cam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.300l1.400-2h5.600l1.400 2h1.300A2.500 2.500 0 0 1 20 8.500v8A2.500 2.500 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12.500" r="3.400" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>',
+  torch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1.500 5h-5zM9.500 8h5v4l-1 9h-3l-1-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  flip: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const CAM = { stream: null, raf: 0, det: null, zx: null, target: null, flow: null, facing: 'environment', last: '', lastAt: 0, busy: false, torch: false };
+let zxP = null;
+const zxLib = () => zxP || (zxP = new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = 'vendor/zxing/zxing.min.js'; s.onload = () => (window.ZXing ? resolve(window.ZXing) : reject(new Error('lib'))); s.onerror = () => { zxP = null; reject(new Error('lib')); }; document.head.appendChild(s); }));
+/** The camera button sits beside each field the desk scans into. */
+function camButtons() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  [['co-student', 'checkout'], ['co-copy', 'checkout'], ['rt-copy', 'return']].forEach(([id, flow]) => {
+    const input = $(`#${id}`); if (!input || input.dataset.cam) return; input.dataset.cam = '1';
+    const host = input.closest('.combo') || input, wrap = document.createElement('div'); wrap.className = 'scan-wrap';
+    host.parentNode.insertBefore(wrap, host); wrap.appendChild(host);
+    wrap.insertAdjacentHTML('beforeend', `<button type="button" class="cam-btn" data-cam-for="${id}" data-cam-flow="${flow}" aria-label="${t('Scan with the camera')}" title="${t('Scan with the camera')}">${camIco.cam}</button>`);
+  });
+}
+function camEnsure() {
+  if ($('#cam')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div id="cam" class="cam" role="dialog" aria-modal="true" aria-label="${t('Scan with the camera')}" hidden>
+    <video playsinline muted></video><div class="cam-frame" aria-hidden="true"></div>
+    <div class="cam-top"><button type="button" class="cam-ib" data-cam="close" aria-label="${t('Close')}">${camIco.close}</button><b data-cam-title></b>
+      <button type="button" class="cam-ib" data-cam="torch" data-cam-torch hidden aria-label="${t('Light')}">${camIco.torch}</button>
+      <button type="button" class="cam-ib" data-cam="flip" aria-label="${t('Switch camera')}">${camIco.flip}</button></div>
+    <div class="cam-foot"><div class="cam-steps" data-cam-steps></div><div data-cam-body></div></div></div>`);
+  const el = $('#cam');
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cam]'); if (!b) return; const k = b.dataset.cam;
+    if (k === 'close') camClose();
+    else if (k === 'flip') { CAM.facing = CAM.facing === 'environment' ? 'user' : 'environment'; camStart(); }
+    else if (k === 'torch') camTorch();
+    else if (k === 'type') { const i = $('#cam [data-cam-typed]'); if (i && i.value.trim()) camGot(i.value.trim()); }
+    else if (k === 'issue') camIssue(b);
+    else if (k === 'again') { coReset(true); camFor('co-copy'); }
+    else if (k === 'next') { coReset(false); camFor('co-student'); }
+    else if (k === 'return') camReturn(b);
+    else if (k === 'more') { rtReset(); camFor('rt-copy'); }
+  });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); camClose(); } if (e.key === 'Enter' && e.target.matches('[data-cam-typed]')) { e.preventDefault(); if (e.target.value.trim()) camGot(e.target.value.trim()); } });
+}
+const camTitle = (id) => ({ 'co-student': t('Scan the reader’s card'), 'co-copy': t('Scan the book'), 'rt-copy': t('Scan the returned book') }[id] || t('Scan with the camera'));
+function camSteps() {
+  const s = $('#cam [data-cam-steps]'); if (!s) return;
+  if (CAM.flow !== 'checkout') { s.innerHTML = ''; return; }
+  const st = co.student ? 'done' : CAM.target === 'co-student' ? 'on' : '', bk = co.copy ? 'done' : CAM.target === 'co-copy' ? 'on' : '', go = co.student && co.copy ? 'on' : '';
+  s.innerHTML = `<span class="${st}">1 · ${t('Reader')}</span><span class="${bk}">2 · ${t('Book')}</span><span class="${go}">3 · ${t('Issue')}</span>`;
+}
+/** Shows the camera aimed at the next thing to scan. */
+function camFor(id) {
+  CAM.target = id; CAM.last = ''; $('#cam').classList.remove('hit');
+  $('#cam [data-cam-title]').textContent = camTitle(id);
+  $('#cam [data-cam-body]').innerHTML = `<p class="cam-hint">${id === 'co-student' ? t('Point at the code on the reader’s card, or type the reader number.') : t('Point at the code on the book, or type its number.')}</p>
+    <div class="cam-type"><input data-cam-typed autocomplete="off" spellcheck="false" aria-label="${t('Or type it')}" placeholder="${t('Or type it')}"><button type="button" data-cam="type">${t('OK')}</button></div>`;
+  camSteps(); camLoop();
+}
+async function camOpen(id, flow) {
+  camEnsure(); CAM.flow = flow; $('#cam').hidden = false; document.documentElement.classList.add('au-lock');
+  camFor(id); await camStart();
+}
+async function camStart() {
+  camStop(true);
+  const video = $('#cam video');
+  try {
+    CAM.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: CAM.facing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch (err) {
+    $('#cam [data-cam-body]').insertAdjacentHTML('afterbegin', `<div class="cam-err">${err && err.name === 'NotAllowedError' ? t('The camera is not allowed. Allow it for this site in the browser settings, or type the number below.') : t('No camera was found. Type the number below.')}</div>`);
+    const i = $('#cam [data-cam-typed]'); if (i) i.focus();
+    return;
+  }
+  video.srcObject = CAM.stream; try { await video.play(); } catch (_) { /* starts on its own */ }
+  const track = CAM.stream.getVideoTracks()[0], caps = track && track.getCapabilities ? track.getCapabilities() : {};
+  const tb = $('#cam [data-cam-torch]'); tb.hidden = !caps.torch; tb.classList.toggle('on', false); CAM.torch = false;
+  if (!CAM.det && !CAM.zx) {
+    if ('BarcodeDetector' in window) {
+      try { const ok = await window.BarcodeDetector.getSupportedFormats(); CAM.det = new window.BarcodeDetector({ formats: ['code_128', 'code_39', 'code_93', 'codabar', 'ean_13', 'ean_8', 'upc_a', 'upc_e', 'itf', 'qr_code', 'data_matrix'].filter((f) => ok.includes(f)) }); } catch (_) { CAM.det = null; }
+    }
+    if (!CAM.det) { try { const Z = await zxLib(); CAM.zx = new Z.MultiFormatReader(); const hints = new Map(); hints.set(Z.DecodeHintType.TRY_HARDER, true); CAM.zx.setHints(hints); CAM.Z = Z; } catch (_) { CAM.zx = null; } }
+  }
+  camLoop();
+}
+function camStop(keepOpen) {
+  cancelAnimationFrame(CAM.raf); CAM.raf = 0;
+  if (CAM.stream) { CAM.stream.getTracks().forEach((tr) => tr.stop()); CAM.stream = null; }
+  if (!keepOpen) { const v = $('#cam video'); if (v) v.srcObject = null; }
+}
+function camClose() {
+  camStop(); if ($('#cam')) $('#cam').hidden = true; document.documentElement.classList.remove('au-lock');
+  const back = CAM.target && $(`#${CAM.target}`); CAM.target = null; if (back && !back.closest('[hidden]')) back.focus({ preventScroll: true }); else coFocusNext();
+}
+async function camTorch() { const tr = CAM.stream && CAM.stream.getVideoTracks()[0]; if (!tr) return; CAM.torch = !CAM.torch; try { await tr.applyConstraints({ advanced: [{ torch: CAM.torch }] }); } catch (_) { CAM.torch = false; } $('#cam [data-cam-torch]').classList.toggle('on', CAM.torch); }
+const camCanvas = document.createElement('canvas');
+/** Looks at the picture a few times a second until a code shows up. */
+function camLoop() {
+  cancelAnimationFrame(CAM.raf);
+  const video = $('#cam video'); let lastTry = 0;
+  const tick = async (now) => {
+    if (!CAM.stream || !CAM.target) return;
+    CAM.raf = requestAnimationFrame(tick);
+    if (CAM.busy || now - lastTry < 180 || video.readyState < 2) return;
+    lastTry = now; CAM.busy = true;
+    try {
+      let text = '';
+      if (CAM.det) { const found = await CAM.det.detect(video); if (found && found.length) text = found[0].rawValue; }
+      else if (CAM.zx) {
+        const w = video.videoWidth, h = video.videoHeight, cw = Math.min(960, w), ch = Math.round((h / w) * cw);
+        camCanvas.width = cw; camCanvas.height = ch; const cx = camCanvas.getContext('2d', { willReadFrequently: true }); cx.drawImage(video, 0, 0, cw, ch);
+        const Z = CAM.Z, src = new Z.HTMLCanvasElementLuminanceSource(camCanvas), bmp = new Z.BinaryBitmap(new Z.HybridBinarizer(src));
+        try { text = CAM.zx.decode(bmp).getText(); } catch (_) { text = ''; } finally { CAM.zx.reset(); }
+      }
+      if (text && !(text === CAM.last && now - CAM.lastAt < 2500)) { CAM.last = text; CAM.lastAt = now; camGot(text.trim()); }
+    } catch (_) { /* a frame that could not be read */ }
+    CAM.busy = false;
+  };
+  CAM.raf = requestAnimationFrame(tick);
+}
+/** A code was read: it goes into the field exactly as a hand scanner would type it, then the next step comes up. */
+function camGot(text) {
+  const id = CAM.target, input = id && $(`#${id}`); if (!input) return;
+  try { if (navigator.vibrate) navigator.vibrate(60); } catch (_) { /* no vibration */ }
+  $('#cam').classList.add('hit'); setTimeout(() => { const c = $('#cam'); if (c) c.classList.remove('hit'); }, 400);
+  input.value = text; input.dispatchEvent(new Event('input', { bubbles: true }));
+  input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+  setTimeout(() => camAfter(id, text), 120);
+}
+function camAfter(id, text) {
+  if (CAM.flow === 'return') {
+    if (!rt.loan) { $('#cam [data-cam-body]').insertAdjacentHTML('afterbegin', `<div class="cam-err">${esc(rtMsg.textContent || t('No book on loan has the number {code}.', { code: text }))}</div>`); return; }
+    const v = loanView(rt.loan), late = lateness(rt.loan);
+    CAM.target = null; camSteps();
+    $('#cam [data-cam-body]').innerHTML = `<div class="cam-card"><div class="cam-who">${miniCover(v.book, true)}<div class="tx"><b>${esc(v.book.title)}</b><small>${esc(v.student.name)} · ${late.daysLate ? t('Late by {days}', { days: plural(late.daysLate, 'day') }) : t('On time')}</small></div></div>
+      <button type="button" class="go" data-cam="return">${t('Confirm return')}</button><button type="button" class="btn" data-cam="more">${t('Scan another book')}</button></div>`;
+    return;
+  }
+  if (id === 'co-student') {
+    if (!co.student) { $('#cam [data-cam-body]').insertAdjacentHTML('afterbegin', `<div class="cam-err">${esc($('#co-student-msg').textContent || t('No reader with this number.'))}</div>`); return; }
+    if (co.copy) camConfirm(); else camFor('co-copy');
+    return;
+  }
+  if (id === 'co-copy') {
+    if (!co.copy) { $('#cam [data-cam-body]').insertAdjacentHTML('afterbegin', `<div class="cam-err">${esc($('#co-copy-msg').textContent || t('No book has the number {code}.', { code: text }))}</div>`); return; }
+    if (!co.student) return camFor('co-student');
+    camConfirm();
+  }
+}
+/** Reader and book are both in: one big button issues it with the usual loan length. */
+function camConfirm() {
+  CAM.target = null; camSteps();
+  const book = bookOf(co.copy), ev = evaluateCheckout(co.student, co.copy), due = coEls.due.value;
+  const blocked = ev.blocks.length > 0;
+  $('#cam [data-cam-body]').innerHTML = `<div class="cam-card">
+    <div class="cam-who">${avatar(co.student)}<div class="tx"><b>${esc(co.student.name)}</b><small>${esc(co.student.no || '')}</small></div></div>
+    <div class="cam-who">${miniCover(book, true)}<div class="tx"><b>${esc(book.title)}</b><small><span class="mono">${esc(co.copy.barcode)}</span> · ${t('back by {date}', { date: due ? fmtDate(due) : '—' })}</small></div></div>
+    ${[...ev.blocks, ...ev.warnings].map((x) => `<p class="warn">${esc(x)}</p>`).join('')}
+    ${blocked ? `<button type="button" class="go" data-cam="close">${t('Finish at the desk')}</button>` : `<button type="button" class="go" data-cam="issue">${t('Issue book')}</button>`}
+    <button type="button" class="btn" data-cam="again">${t('Different book')}</button></div>`;
+  const go = $('#cam .go'); if (go) go.focus();
+}
+function camIssue(btn) {
+  btn.disabled = true; btn.textContent = t('Issuing…');
+  const before = loans.length;
+  $('#co-form').requestSubmit();
+  setTimeout(() => {
+    if (loans.length > before) {
+      $('#cam [data-cam-body]').innerHTML = `<div class="cam-card"><p style="margin:0;font:700 17px var(--font-ui)">✓ ${t('Issued.')}</p>
+        <button type="button" class="go" data-cam="next">${t('Next reader')}</button><button type="button" class="btn" data-cam="again">${t('Same reader, another book')}</button></div>`;
+      try { if (navigator.vibrate) navigator.vibrate([40, 60, 40]); } catch (_) { /* no vibration */ }
+    } else { camClose(); }
+  }, 250);
+}
+function camReturn(btn) {
+  btn.disabled = true; const before = loans.filter((l) => l.status === 'ACTIVE').length;
+  $('#rt-form').requestSubmit();
+  setTimeout(() => {
+    if (loans.filter((l) => l.status === 'ACTIVE').length < before) $('#cam [data-cam-body]').innerHTML = `<div class="cam-card"><p style="margin:0;font:700 17px var(--font-ui)">✓ ${t('Returned.')}</p><button type="button" class="go" data-cam="more">${t('Scan another book')}</button></div>`;
+    else camClose();
+  }, 250);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-cam-for]'); if (b) camOpen(b.dataset.camFor, b.dataset.camFlow); });
+
+// ---------------------------------------------------------------- many PDFs and audio files at once, matched to books by their names
+const BULK = { rows: [], busy: false };
+const bulkNorm = (s) => String(s || '').toLowerCase().replace(/[‘’ʻʼ`´']/g, '').replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[_\-–—.,;:!?()[\]{}"«»]+/g, ' ').replace(/\s+/g, ' ').trim();
+const bulkBase = (name) => bulkNorm(name).replace(/\b(bob|qism|chapter|part|glava|глава|часть|track|trek|cd)\s*\d+\b/g, ' ').replace(/^\d+\s+|\s+\d+$/g, ' ').replace(/\s+/g, ' ').trim();
+/** How sure we are that a file name means this book: shared words, and a bonus when the whole title is inside the name. */
+function bulkScore(fileBase, b) {
+  let best = 0;
+  for (const title of [b.title, b.enTitle, b.origTitle].filter(Boolean)) {
+    const tn = bulkNorm(title); if (!tn) continue;
+    if (fileBase === tn) return 1;
+    const fw = new Set(fileBase.split(' ').filter((w) => w.length > 1)), tw = tn.split(' ').filter((w) => w.length > 1);
+    if (!tw.length) continue;
+    const hit = tw.filter((w) => fw.has(w)).length, s = (hit / tw.length) * 0.7 + (hit / Math.max(fw.size, 1)) * 0.3 + (fileBase.includes(tn) ? 0.2 : 0);
+    best = Math.max(best, Math.min(0.99, s));
+  }
+  return best;
+}
+function bulkMatch(name) {
+  const base = bulkBase(name); let best = null, score = 0;
+  for (const b of books) { const s = bulkScore(base, b); if (s > score) { score = s; best = b; } }
+  return score >= 0.6 ? best : null;
+}
+const bulkKind = (f) => (/\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? 'pdf' : audioType(f) ? 'au' : null);
+function bulkEnsure() {
+  if ($('#bulk')) return;
+  document.body.insertAdjacentHTML('beforeend', `<dialog id="bulk" class="bulk" aria-labelledby="bulk-h"><div class="bulk-in">
+    <div class="bulk-head"><h2 id="bulk-h">${t('Add many files')}</h2><button type="button" class="btn small" data-bulk="close">${t('Close')}</button></div>
+    <label class="bulk-drop" data-bulk-drop><b>${t('Choose PDF and audio files')}</b><span class="muted">${t('Name the files like the books (for example “O‘tkan kunlar.pdf”, “O‘tkan kunlar 01.mp3”). Each file is matched to a book; check the list before uploading.')}</span>
+      <span class="btn">${t('Choose files')}</span><input type="file" multiple hidden accept="application/pdf,.pdf,audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" data-bulk-file></label>
+    <div class="bulk-list" data-bulk-list></div>
+    <div class="bulk-foot"><span class="grow" data-bulk-sum></span><button type="button" class="btn" data-bulk="clear">${t('Clear')}</button><button type="button" class="btn primary" data-bulk="go">${t('Upload all')}</button></div></div></dialog>`);
+  const d = $('#bulk');
+  d.addEventListener('click', (e) => { const b = e.target.closest('[data-bulk]'); if (!b) return; const k = b.dataset.bulk; if (k === 'close') { if (!BULK.busy) d.close(); } else if (k === 'clear' && !BULK.busy) { BULK.rows = []; bulkRender(); } else if (k === 'go') bulkGo(); });
+  d.addEventListener('change', (e) => {
+    if (e.target.matches('[data-bulk-file]')) { bulkAdd([...e.target.files]); e.target.value = ''; }
+    if (e.target.matches('[data-bulk-book]')) { const r = BULK.rows[Number(e.target.dataset.bulkBook)]; if (r) { r.book = bookById(Number(e.target.value)) || null; bulkRender(); } }
+  });
+  const drop = $('#bulk [data-bulk-drop]');
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); if (ev === 'drop' && e.dataTransfer) bulkAdd([...e.dataTransfer.files]); }));
+  d.addEventListener('cancel', (e) => { if (BULK.busy) e.preventDefault(); });
+}
+function bulkAdd(files) {
+  const bad = [];
+  files.forEach((f) => {
+    const kind = bulkKind(f); if (!kind) { bad.push(f.name); return; }
+    const max = (kind === 'pdf' ? EBOOK_MB : AUDIO_MB) * 1048576;
+    BULK.rows.push({ f, kind, book: bulkMatch(f.name), st: f.size > max ? 'big' : 'wait' });
+  });
+  BULK.rows.sort((x, y) => x.f.name.localeCompare(y.f.name, undefined, { numeric: true, sensitivity: 'base' }));
+  if (bad.length) toast(t('Skipped (not PDF or audio): {names}', { names: bad.slice(0, 3).join(', ') + (bad.length > 3 ? '…' : '') }));
+  bulkRender();
+}
+function bulkRender() {
+  const list = $('#bulk [data-bulk-list]'); if (!list) return;
+  const opts = ix().sorted.map((b) => [b.id, b.title]);
+  const stText = { wait: '', big: t('Too large'), up: t('Uploading…'), ok: t('Done'), bad: t('Failed') };
+  list.innerHTML = BULK.rows.map((r, i) => `<div class="bulk-row${r.book ? '' : ' nomatch'}"><span class="kind${r.kind === 'au' ? ' aud' : ''}">${r.kind === 'pdf' ? 'PDF' : 'MP3'}</span>
+    <span class="fn"><b title="${esc(r.f.name)}">${esc(r.f.name)}</b><small>${fmtSize(r.f.size)}${r.kind === 'pdf' && r.book && r.book.ebook ? ` · ${t('replaces the PDF it has')}` : ''}</small></span>
+    <select class="ctl" data-bulk-book="${i}" aria-label="${t('Book for {file}', { file: esc(r.f.name) })}"${BULK.busy || r.st === 'ok' ? ' disabled' : ''}><option value="">${t('— choose the book —')}</option>${opts.map(([id, title]) => `<option value="${id}"${r.book && r.book.id === id ? ' selected' : ''}>${esc(title)}</option>`).join('')}</select>
+    <span class="st ${r.st === 'ok' ? 'ok' : r.st === 'bad' || r.st === 'big' ? 'bad' : r.book ? '' : 'warn'}">${stText[r.st] || ''}${r.st === 'wait' && !r.book ? t('No match') : ''}</span></div>`).join('');
+  const ready = BULK.rows.filter((r) => r.book && r.st === 'wait').length, miss = BULK.rows.filter((r) => !r.book && r.st === 'wait').length, done = BULK.rows.filter((r) => r.st === 'ok').length;
+  $('#bulk [data-bulk-sum]').textContent = BULK.rows.length ? t('{a} ready · {b} without a book · {c} done', { a: ready, b: miss, c: done }) : '';
+  const go = $('#bulk [data-bulk="go"]'); go.disabled = BULK.busy || !ready; go.textContent = BULK.busy ? t('Uploading…') : t('Upload all');
+}
+/** Uploads one after another: a PDF replaces the book's PDF, audio files of the same book become its chapters in name order. */
+async function bulkGo() {
+  if (BULK.busy) return;
+  const todo = BULK.rows.filter((r) => r.book && r.st === 'wait'); if (!todo.length) return;
+  BULK.busy = true; bulkRender();
+  for (const r of todo.filter((x) => x.kind === 'pdf')) {
+    r.st = 'up'; bulkRender(); const before = r.book.ebook && r.book.ebook.v;
+    await ebookUpload(r.book, r.f);
+    r.st = r.book.ebook && r.book.ebook.v && r.book.ebook.v !== before ? 'ok' : 'bad'; bulkRender();
+    if (r.st === 'bad') break;
+  }
+  const groups = new Map(); todo.filter((x) => x.kind === 'au' && x.st === 'wait').forEach((x) => { if (!groups.has(x.book.id)) groups.set(x.book.id, []); groups.get(x.book.id).push(x); });
+  for (const rows of groups.values()) {
+    if (todo.some((x) => x.st === 'bad')) break;
+    const b = rows[0].book, before = audioTracks(b).length;
+    rows.forEach((x) => { x.st = 'up'; }); bulkRender();
+    await audioUpload(b, rows.map((x) => x.f));
+    const added = audioTracks(b).length - before;
+    rows.forEach((x, i) => { x.st = i < added ? 'ok' : 'bad'; }); bulkRender();
+  }
+  BULK.busy = false; bulkRender();
+  const ok = BULK.rows.filter((r) => r.st === 'ok').length, bad = BULK.rows.filter((r) => r.st === 'bad').length;
+  if (ok && !bad) toast(t('All {n} files are uploaded.', { n: ok }));
+}
+function bulkOpen() { if (!ebookOn() || remote.view !== 'full') return toast(t('Uploading needs the shared library and the desk.')); bulkEnsure(); bulkRender(); $('#bulk').showModal(); }
+function bulkButton() {
+  const tb = $('#view-titles .toolbar'); if (!tb || $('#bulk-open') || !ebookOn()) return;
+  tb.insertAdjacentHTML('beforeend', `<button class="btn" type="button" id="bulk-open">${t('Add many files')}</button>`);
+  $('#bulk-open').addEventListener('click', bulkOpen);
 }
 const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev });
 /** The lists a backup file or a saved copy may carry, old files included (they simply have fewer). */
@@ -8016,7 +8428,7 @@ function show(view, focus = true) {
   paintTabbar();
   if (focus && !board) { const el = MAIN_FIELD[view](); if (!el.closest('[hidden]')) el.focus({ preventScroll: true }); else coFocusNext(); }
 }
-function renderAll(animate) { appShell(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); paintTabbar(); }
+function renderAll(animate) { appShell(); camButtons(); bulkButton(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); paintTabbar(); }
 
 $('.tabs').addEventListener('click', (e) => { const tab = e.target.closest('.tab'); if (tab) show(tab.dataset.view); });
 $('.tabs').addEventListener('keydown', (e) => {

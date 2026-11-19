@@ -176,6 +176,12 @@ Bilib qo‘ying:
 - Supabase bepul tarifida jami 1 GB joy bor.
 - Zaxira fayli (**Ma’lumotlar → Zaxira faylini saqlash**) PDF fayllarning o‘zini emas, faqat qaysi kitobda PDF borligini saqlaydi.
 
+### Kamera bilan skanerlash va ko‘p fayl yuklash
+
+**Kamera.** Kitob berish va qaytarish oynasida maydon yonida kamera tugmasi bor. Telefon kamerasi QR va shtrix-kodlarni o‘qiydi (o‘quvchi kartasi, kitobdagi raqam). Kitob berishda ketma-ketlik: o‘quvchi → kitob → bitta «Kitobni berish» tugmasi, keyin «Keyingi o‘quvchi». Qaytarishda: kitobni skanerlash → «Qaytarishni tasdiqlash». Kamera bo‘lmasa yoki ruxsat berilmasa, raqamni shu oynaning o‘zida yozish mumkin. Kod o‘qish uchun `vendor/zxing/` (ZXing, Apache-2.0) ishlatiladi, telefonda o‘rnatilgan o‘quvchi bo‘lsa o‘sha.
+
+**Ko‘p fayl.** Kitoblar bo‘limida «Ko‘p fayl qo‘shish»: PDF va audio fayllarni birdan tanlang yoki sudrab tashlang. Fayl nomi bo‘yicha kitob o‘zi topiladi (masalan «O‘tkan kunlar.pdf», «O‘tkan kunlar 01.mp3»), topilmagan yoki noto‘g‘ri topilganini ro‘yxatda tanlab qo‘yasiz. Bir kitobning audio fayllari nom tartibida boblar bo‘ladi.
+
 ### Telefon ilovasi (PWA)
 
 Telefonda pastda bo‘limlar paneli chiqadi (Bosh sahifa, Kitoblar, Tinglash, Reyting, Javonim). Til va tungi rejim tepadagi sozlamalar tugmasida turadi. Saytni ilova kabi o‘rnatish mumkin: Android/Chrome’da «Ilovani o‘rnatish» tugmasi, iPhone’da «Ulashish → Bosh ekranga qo‘shish».
