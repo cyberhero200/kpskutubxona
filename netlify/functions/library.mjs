@@ -39,7 +39,7 @@ const WAIT_SECONDS = 30;              // kept short: a whole school often shares
 const PUBLIC_CACHE_SECONDS = 10;      // how long Netlify's CDN may reuse the public answer
 const READER_DAYS = 90;               // how long a reader stays signed in on a device
 const ZONE_HOURS = 5;                 // the school's clock: Asia/Samarkand, UTC+5, no daylight saving
-const SERVER_VER = 13;                 // raise with every change the page relies on: the desk warns when the page is newer than this file
+const SERVER_VER = 14;                 // raise with every change the page relies on: the desk warns when the page is newer than this file
 const JOURNAL = 1000;                 // how many recent steps are remembered for a desk that saves late (likes are steps too)
 const COVER_BYTES = 200_000;          // a cover picture is a small JPEG the page has already cut to size
 const AVATAR_BYTES = 80_000;          // a profile picture: 320 x 320, cut by the page
@@ -1838,6 +1838,16 @@ function holdCancel(d, id, today) {
 // More days on a loan, reading set for a class, a reader's own goal and code, and the activity log. Like the booking rules,
 // these lines work on plain library data, and build-netlify.py copies them word for word into the server part.
 const ACT = { renewMax: 14, renewTimes: 2, goalMax: 20, keepDays: 30, logMax: 1500, assignMaxDays: 120, assignPerPerson: 60, feedDays: 30, likeMax: 6000, picChars: 120000 };   // most days a reader may ask for; renewals a loan may have; answered requests and past reading stay this many days
+// The library's own rules, chosen by the librarian at the desk and kept in the document (data.settings). The same limits as on the page.
+const SETTINGS_DEF = { loanDays: 14, maxLoanDays: 0, renewalDays: 14, maxRenewals: 2, shelfDays: 3, holdLimit: 2, holdMaxDays: 60 };
+const SETTINGS_RANGE = { loanDays: [1, 3650], maxLoanDays: [0, 3650], renewalDays: [1, 365], maxRenewals: [0, 20], shelfDays: [1, 30], holdLimit: [1, 20], holdMaxDays: [1, 3650] };
+const cleanSettings = (x) => Object.fromEntries(Object.entries(SETTINGS_DEF).map(([k, d]) => { const n = Number(x && x[k]), [a, b] = SETTINGS_RANGE[k]; return [k, Number.isInteger(n) && n >= a && n <= b ? n : d]; }));
+function useSettings(x) {
+  const c = cleanSettings(x);
+  Object.assign(HOLD, { shelfDays: c.shelfDays, limit: c.holdLimit, maxDays: c.holdMaxDays });
+  Object.assign(ACT, { renewMax: c.renewalDays, renewTimes: c.maxRenewals });
+  return c;
+}
 const actList = (d, k) => (Array.isArray(d[k]) ? d[k] : (d[k] = []));
 /** One line in the activity log: when, who, what, and the two details. The oldest lines fall off the end. */
 function logAdd(d, at, by, k, a, b) {
@@ -2016,6 +2026,7 @@ function withStart(doc) {
   data = seedCats(seedHouses(seedPins(mergeCatalog(data))));   // the books, the codes on the slips, the school's houses and the books' categories, each added once
   data.reservations.forEach((r, i) => { if (r.id === undefined || r.id === null) r.id = `o${i + 1}`; });   // reservations from an old backup get the same ids the page gives them
   MORE.forEach((k) => { if (!Array.isArray(data[k])) data[k] = []; });   // a library saved before these lists existed
+  useSettings(data.settings);   // every answer works with the librarian's own limits
   return data === doc.data ? doc : { ...doc, data };
 }
 
@@ -2024,12 +2035,12 @@ function withStart(doc) {
 const LISTS = ['people', 'books', 'copies', 'loans', 'reservations'];
 const validData = (d) => !!d && typeof d === 'object' && LISTS.every((k) => Array.isArray(d[k]));
 const MORE = ['requests', 'assignments', 'likes', 'log'];   // lists added later: a library saved before them simply has none yet
-const cleanData = (d) => ({ ...Object.fromEntries(LISTS.map((k) => [k, d[k]])), ...Object.fromEntries(MORE.map((k) => [k, Array.isArray(d[k]) ? d[k] : []])), nextLoanId: Number(d.nextLoanId) || 1, seed: Number(d.seed) || 0, pinSeed: Number(d.pinSeed) || 0, houseSeed: Number(d.houseSeed) || 0, catSeed: Number(d.catSeed) || 0, picRev: Number(d.picRev) || 0 });
+const cleanData = (d) => ({ ...Object.fromEntries(LISTS.map((k) => [k, d[k]])), ...Object.fromEntries(MORE.map((k) => [k, Array.isArray(d[k]) ? d[k] : []])), nextLoanId: Number(d.nextLoanId) || 1, seed: Number(d.seed) || 0, pinSeed: Number(d.pinSeed) || 0, houseSeed: Number(d.houseSeed) || 0, catSeed: Number(d.catSeed) || 0, picRev: Number(d.picRev) || 0, settings: cleanSettings(d.settings) });
 /** What readers get: only the people who have borrowed, reserved or asked for something, with name, class and house, and no e-mail
     addresses or card codes. The activity log stays with the desk. Houses are given as sizes only: how many students each one has. */
 function publicData(d) {
   const borrowers = new Set([...d.loans, ...d.reservations, ...(d.requests || [])].map((x) => x.studentId));
-  const shown = ({ id, kind, no, enName, uzName, cls, active, goal, house, grad, hide }) => ({ id, kind, no, enName, uzName, cls, active, goal, house, grad, hide });   // nor which picture they have: that is for signed-in readers (see pics)   // never the code, the e-mail or the card
+  const shown = ({ id, kind, no, enName, uzName, cls, active, goal, house, grad, hide, job }) => ({ id, kind, no, enName, uzName, cls, active, goal, house, grad, hide, ...(job ? { job } : {}) });   // nor which picture they have: that is for signed-in readers (see pics)   // never the code, the e-mail or the card
   const loan = ({ id, copyId, studentId, issuedAt, dueDate, returnedAt, status, renewals, daysLate, conditionIn, conditionOut }) => ({ id, copyId, studentId, issuedAt, dueDate, returnedAt, status, renewals, daysLate, ...(conditionIn === 'DAMAGED' && conditionOut !== 'DAMAGED' ? { pen: true } : {}) });   // no override reasons, fines or condition notes: only that points were taken off for damage
   const { log, ...rest } = d;
   const houses = {};

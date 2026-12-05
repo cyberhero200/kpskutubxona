@@ -394,6 +394,7 @@ dialog h2 { font: 600 19px var(--font-display); margin-bottom: 12px; }
 .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font: 600 11.5px var(--font-ui); letter-spacing: .02em; }
 .avatar.lg { width: 44px; height: 44px; font-size: 15px; }
 .avatar.teacher { background: var(--accent); color: var(--accent-fg); }
+.avatar.staff { background: var(--gold, #E2B04A); color: #1B1400; }
 .mini-cover { flex: none; width: 30px; height: 42px; border-radius: 2px 4px 4px 2px; background: var(--cv); box-shadow: inset 3px 0 0 rgb(0 0 0 / .2), 0 2px 5px rgb(11 27 58 / .2); border: 1px solid var(--cover-edge); }
 .mini-cover.lg { width: 40px; height: 56px; }
 .cell { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -1285,6 +1286,20 @@ html.au-lock, html.au-lock body { overflow: hidden; }
 .aumini-tx { min-width: 0; display: grid; } .aumini-tx b { font: 700 14px var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .aumini-tx small { opacity: .75; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .aumini .au-ib svg { width: 22px; height: 22px; }
 #toast { z-index: 120; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.panel-head h2 { margin: 0; }
+#settings-dlg { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; }
+#settings-form { gap: 10px; }
+.settings-grid { display: grid; margin: 0; }
+.set-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.set-row:last-child { border-bottom: 0; }
+.set-l { font: 600 14px/1.3 var(--font-ui); display: grid; gap: 2px; }
+.set-l small { font: 400 12px/1.35 var(--font-ui); color: var(--muted, #5b6478); }
+.set-in { display: flex; align-items: center; gap: 8px; }
+.set-in .ctl { width: 84px; height: 40px; text-align: right; }
+.set-in span { font: 500 13px var(--font-ui); color: var(--muted, #5b6478); min-width: 56px; }
+.chipset { display: contents; }
+
 html.rd-lock, html.rd-lock body { overflow: hidden; }
 .rd { position: fixed; inset: 0; z-index: 85; display: flex; flex-direction: column; background: #e9e6df; color: #1b1d22; --rdbar: #fbfaf7; --rdline: rgba(0,0,0,.14); animation: auin .3s cubic-bezier(.22,1,.36,1); }
 .rd[hidden] { display: none; }
@@ -1515,6 +1530,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
               <div class="seg kind" role="radiogroup" aria-label="Borrower type">
                 <label><input type="radio" name="co-kind" id="co-kind-student" value="student" checked><span>Student</span></label>
                 <label><input type="radio" name="co-kind" id="co-kind-teacher" value="teacher"><span>Teacher</span></label>
+                <label><input type="radio" name="co-kind" id="co-kind-staff" value="staff"><span>Staff member</span></label>
               </div>
               <div class="combo" id="co-student-combo">
                 <input class="scan" id="co-student" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="co-student-list" aria-describedby="co-student-msg" placeholder="Type a name, or scan a card">
@@ -1571,11 +1587,8 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
               </div>
               <div class="wide">
                 <div class="demo" style="margin-top:-6px" id="co-due-chips" role="group" aria-label="Loan length"><label for="co-days">Loan length:</label>
-                  <input class="ctl days" type="number" id="co-days" min="0" max="90" step="1" inputmode="numeric" aria-describedby="co-due-hint"> <span>days, or</span>
-                  <button type="button" class="chip solid" data-days="7">7 days</button>
-                  <button type="button" class="chip solid" data-days="14">14 days</button>
-                  <button type="button" class="chip solid" data-days="21">21 days</button>
-                  <button type="button" class="chip solid" data-days="30">30 days</button>
+                  <input class="ctl days" type="number" id="co-days" min="0" max="3650" step="1" inputmode="numeric" aria-describedby="co-due-hint"> <span>days, or</span>
+                  <span id="co-due-chipset" class="chipset"></span>
                 </div>
               </div>
               <div class="wide">
@@ -1601,7 +1614,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
     </div>
     <aside class="side">
       <div class="panel">
-        <h2>Loan policy</h2>
+        <div class="panel-head"><h2>Loan policy</h2><button type="button" class="btn small" id="policy-edit">Change</button></div>
         <dl class="facts" id="policy-facts"></dl>
       </div>
       <div class="panel">
@@ -1734,13 +1747,15 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
         <div class="nb-grid">
           <div class="wide"><label class="field-label" for="ap-name">Surname and name</label><input class="ctl" id="ap-name" autocomplete="off" maxlength="80"></div>
           <div>
-            <span class="field-label" id="ap-kind-l">Student or teacher</span>
+            <span class="field-label" id="ap-kind-l">Category</span>
             <div class="seg kind" role="radiogroup" aria-labelledby="ap-kind-l">
               <label><input type="radio" name="ap-kind" value="student" checked><span>Student</span></label>
               <label><input type="radio" name="ap-kind" value="teacher"><span>Teacher</span></label>
+              <label><input type="radio" name="ap-kind" value="staff"><span>Staff member</span></label>
             </div>
           </div>
-          <div><label class="field-label" for="ap-class">Class (students only)</label><input class="ctl" id="ap-class" autocomplete="off" maxlength="10" inputmode="numeric" placeholder="8"></div>
+          <div id="ap-class-box"><label class="field-label" for="ap-class">Class (students only)</label><input class="ctl" id="ap-class" autocomplete="off" maxlength="10" inputmode="numeric" placeholder="8"></div>
+          <div id="ap-job-box" hidden><label class="field-label" for="ap-job">Position (optional)</label><input class="ctl" id="ap-job" autocomplete="off" maxlength="40" placeholder="Librarian" style="font-family:var(--font-ui)"></div>
         </div>
         <p class="field-msg" id="ap-msg" role="alert"></p>
         <div class="actions"><button class="btn primary" type="submit" style="height:42px;font-size:15px">Add person</button><button class="btn" type="button" id="ap-cancel">Cancel</button></div>
@@ -1931,6 +1946,42 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // English strings are the keys. t() returns the Uzbek text when Uzbek is selected and falls back to English.
 // Switching language saves the choice and reloads, so every label, message and date is built in one language.
 const UZ = {
+  "Staff member": "Xodim",
+  "days": "kun",
+  "times": "marta",
+  "at a time": "bir vaqtda",
+  "A new loan gets this due date; it can still be changed for each book.": "Yangi berilgan kitob shu muddatni oladi; har kitob uchun o‘zgartirish mumkin.",
+  "0 means no limit: any due date the librarian picks.": "0 — cheklov yo‘q: kutubxonachi istalgan sanani tanlaydi.",
+  "Also the most a reader may ask for on the site.": "Kitobxon saytda so‘rashi mumkin bo‘lgan eng ko‘p kun ham shu.",
+  "Staff": "Xodimlar",
+  "Category": "Toifa",
+  "Position (optional)": "Lavozimi (ixtiyoriy)",
+  "Librarian": "Kutubxonachi",
+  "3 months": "3 oy",
+  "6 months": "6 oy",
+  "1 year": "1 yil",
+  "Until the end of the school year": "O‘quv yili oxirigacha",
+  "Longest loan": "Eng uzun muddat",
+  "Any date the librarian picks": "Kutubxonachi tanlagan istalgan sana",
+  "Longest a reader may ask for": "Kitobxon so‘rashi mumkin bo‘lgan eng uzun muddat",
+  "Usual loan length": "Odatiy muddat",
+  "days. The due date a new loan gets; it can still be changed for each book.": "kun. Yangi berilgan kitobning qaytarish sanasi; har kitob uchun baribir o‘zgartirish mumkin.",
+  "days. Leave 0 for no limit: any due date the librarian picks.": "kun. Cheklov bo‘lmasin desangiz 0 qoldiring: kutubxonachi istalgan sanani tanlaydi.",
+  "Days added by a renewal": "Uzaytirishda qo‘shiladigan kunlar",
+  "days. Also the most a reader may ask for on the site.": "kun. Kitobxon saytda so‘rashi mumkin bo‘lgan eng ko‘p kun ham shu.",
+  "Renewals per loan": "Bir kitobni necha marta uzaytirish mumkin",
+  "times.": "marta.",
+  "Days a reserved book waits on the hold shelf": "Bron qilingan kitob javonda necha kun kutadi",
+  "days.": "kun.",
+  "Reservations one reader may have": "Bir kitobxonning bronlari soni",
+  "at a time.": "bir vaqtda.",
+  "Longest a reader may ask for when reserving": "Bron qilishda so‘rash mumkin bo‘lgan eng uzun muddat",
+  "{field}: type a whole number from {a} to {b}.": "{field}: {a} dan {b} gacha butun son yozing.",
+  "The longest loan cannot be shorter than the usual loan.": "Eng uzun muddat odatiy muddatdan qisqa bo‘lishi mumkin emas.",
+  "Loan policy saved. It applies to new loans and reservations.": "Qoidalar saqlandi. Ular yangi berilgan kitoblar va bronlarga qo‘llanadi.",
+  "These rules are kept with the library and used on every device. Loans already issued keep their dates.": "Bu qoidalar kutubxona bilan birga saqlanadi va har qurilmada ishlaydi. Allaqachon berilgan kitoblarning sanasi o‘zgarmaydi.",
+  "Usual values": "Odatiy qiymatlar",
+  "Loan policy changed": "Kitob berish qoidalari o‘zgardi",
   "−{n} points for {name} ({total} in all).": "{name}dan −{n} ball (jami {total}).",
   "Returned damaged: {n} points are taken off.": "Shikastlangan holda qaytarildi: {n} ball olib tashlanadi.",
   "Borrow a book in this period and you are on the board.": "Shu davrda kitob oling va reytingga kirasiz.",
@@ -2958,6 +3009,42 @@ const UZ = {
 };
 // Russian: counted nouns are short forms (дн., кн., экз.), because the page cannot change a word's ending after a number.
 const RU = {
+  "Staff member": "Сотрудник",
+  "days": "дней",
+  "times": "раз",
+  "at a time": "одновременно",
+  "A new loan gets this due date; it can still be changed for each book.": "Новая выдача получает этот срок; для каждой книги его можно изменить.",
+  "0 means no limit: any due date the librarian picks.": "0 — без ограничения: любая дата по выбору библиотекаря.",
+  "Also the most a reader may ask for on the site.": "Столько же читатель может попросить на сайте.",
+  "Staff": "Сотрудники",
+  "Category": "Категория",
+  "Position (optional)": "Должность (необязательно)",
+  "Librarian": "Библиотекарь",
+  "3 months": "3 месяца",
+  "6 months": "6 месяцев",
+  "1 year": "1 год",
+  "Until the end of the school year": "До конца учебного года",
+  "Longest loan": "Самый долгий срок",
+  "Any date the librarian picks": "Любая дата, выбранная библиотекарем",
+  "Longest a reader may ask for": "Самый долгий срок по просьбе читателя",
+  "Usual loan length": "Обычный срок",
+  "days. The due date a new loan gets; it can still be changed for each book.": "дней. Срок возврата новой выдачи; для каждой книги его можно изменить.",
+  "days. Leave 0 for no limit: any due date the librarian picks.": "дней. Оставьте 0 без ограничения: любая дата по выбору библиотекаря.",
+  "Days added by a renewal": "Дней при продлении",
+  "days. Also the most a reader may ask for on the site.": "дней. Столько же читатель может попросить на сайте.",
+  "Renewals per loan": "Продлений на одну выдачу",
+  "times.": "раз.",
+  "Days a reserved book waits on the hold shelf": "Сколько дней бронь ждёт на полке",
+  "days.": "дней.",
+  "Reservations one reader may have": "Броней у одного читателя",
+  "at a time.": "одновременно.",
+  "Longest a reader may ask for when reserving": "Самый долгий срок при бронировании",
+  "{field}: type a whole number from {a} to {b}.": "{field}: введите целое число от {a} до {b}.",
+  "The longest loan cannot be shorter than the usual loan.": "Самый долгий срок не может быть короче обычного.",
+  "Loan policy saved. It applies to new loans and reservations.": "Правила сохранены. Они действуют для новых выдач и броней.",
+  "These rules are kept with the library and used on every device. Loans already issued keep their dates.": "Правила хранятся вместе с библиотекой и действуют на всех устройствах. У уже выданных книг даты не меняются.",
+  "Usual values": "Обычные значения",
+  "Loan policy changed": "Правила выдачи изменены",
   "−{n} points for {name} ({total} in all).": "−{n} баллов — {name} (всего {total}).",
   "Returned damaged: {n} points are taken off.": "Возвращена повреждённой: снимается баллов — {n}.",
   "Borrow a book in this period and you are on the board.": "Возьмите книгу за этот период — и вы в рейтинге.",
@@ -4047,7 +4134,7 @@ const ago = (n) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHour
 
 // ---------------------------------------------------------------- policy and starting data
 // finePerDay: 0 means the library charges nothing, and every fine label, badge and message disappears.
-const policy = { loanDays: 14, renewalDays: 14, maxRenewals: 2, maxActiveLoans: null, maxLoanDays: 90, finePerDay: 0, graceDays: 0, maxFine: null, currency: 'UZS' };   // reservations: see HOLD
+const policy = { loanDays: 14, renewalDays: 14, maxRenewals: 2, maxActiveLoans: null, maxLoanDays: 0, finePerDay: 0, graceDays: 0, maxFine: null, currency: 'UZS' };   // reservations: see HOLD
 const FINES = policy.finePerDay > 0;
 const byLang = (en, uz) => (lang === 'uz' && uz ? uz : en);
 const librarians = [
@@ -4102,6 +4189,20 @@ const holdDay = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDa
 const holdLive = (r) => r.status === 'PENDING' || r.status === 'READY';
 /** How long a reader asks to keep a book they book: a whole number of days within the limits, or 0 when none was given. */
 const holdDays = (n) => (Number.isInteger(n) && n >= HOLD.minDays && n <= HOLD.maxDays ? n : 0);
+// ---- the library's own rules, chosen by the librarian (Loan policy → Change) and kept with the library for every device
+const SETTINGS_DEF = { loanDays: 14, maxLoanDays: 0, renewalDays: 14, maxRenewals: 2, shelfDays: 3, holdLimit: 2, holdMaxDays: 60 };
+const SETTINGS_RANGE = { loanDays: [1, 3650], maxLoanDays: [0, 3650], renewalDays: [1, 365], maxRenewals: [0, 20], shelfDays: [1, 30], holdLimit: [1, 20], holdMaxDays: [1, 3650] };
+const cleanSettings = (s) => Object.fromEntries(Object.entries(SETTINGS_DEF).map(([k, d]) => { const n = Number(s && s[k]), [a, b] = SETTINGS_RANGE[k]; return [k, Number.isInteger(n) && n >= a && n <= b ? n : d]; }));
+let settings = cleanSettings({});
+function useSettings(s) {
+  settings = cleanSettings(s);
+  Object.assign(policy, { loanDays: settings.loanDays, maxLoanDays: settings.maxLoanDays, renewalDays: settings.renewalDays, maxRenewals: settings.maxRenewals });
+  Object.assign(HOLD, { shelfDays: settings.shelfDays, limit: settings.holdLimit, maxDays: settings.holdMaxDays });
+  Object.assign(ACT, { renewMax: settings.renewalDays, renewTimes: settings.maxRenewals });
+}
+/** The longest a loan may run: the librarian's limit, or ten years when there is none. */
+const loanCap = () => policy.maxLoanDays || 3650;
+
 /** A copy that is free goes to the first reader waiting for its title, counted from the day `from`; with nobody waiting it is back on the shelf. */
 function holdRoute(d, copy, from) {
   const next = d.reservations.find((r) => r.bookId === copy.bookId && r.status === 'PENDING');
@@ -4348,9 +4449,9 @@ function newPerson(name, kind) {
 /** Give a new person an id and the next free number (S-169, T-15, …) and put them in the list. */
 function registerPerson(p) {
   if (!p.isNew) return p;
-  const prefix = p.kind === 'teacher' ? 'T-' : 'S-';
+  const prefix = p.kind === 'teacher' ? 'T-' : p.kind === 'staff' ? 'X-' : 'S-';   // X for xodim: library and school staff
   const last = Math.max(0, ...students.filter((x) => (x.no || '').startsWith(prefix)).map((x) => Number(x.no.slice(2)) || 0));
-  p.id = Math.max(0, ...students.map((x) => x.id)) + 1; p.no = prefix + String(last + 1).padStart(p.kind === 'teacher' ? 2 : 3, '0');
+  p.id = Math.max(0, ...students.map((x) => x.id)) + 1; p.no = prefix + String(last + 1).padStart(p.kind === 'student' ? 3 : 2, '0');
   p.pin = newPin();
   delete p.isNew; students.push(p);
   return p;
@@ -4366,7 +4467,7 @@ const trimZeros = (k) => k.replace(/^([A-Z]*)0+(?=\d)/, '$1');
 const classKey = (v) => { const m = /\d{1,2}/.exec(String(v || '')); return m ? String(Number(m[0])) : String(v || '').replace(/\s+/g, ' ').trim(); };
 const classSort = (a, b) => (parseInt(a, 10) || 99) - (parseInt(b, 10) || 99) || String(a).localeCompare(String(b));
 /** “Class 8”, “Teacher”, or “Student” when no class was given. */
-const personTag = (p) => (p.kind === 'teacher' ? t('Teacher') : p.grad ? t('Finished school in {y}', { y: p.grad }) : p.cls ? t('Class {c}', { c: p.cls }) : t('Student'));
+const personTag = (p) => (p.kind === 'staff' ? (p.job ? `${t('Staff member')} · ${p.job}` : t('Staff member')) : p.kind === 'teacher' ? t('Teacher') : p.grad ? t('Finished school in {y}', { y: p.grad }) : p.cls ? t('Class {c}', { c: p.cls }) : t('Student'));
 const books = [];   // filled from CATALOG below (or from the server); the librarian adds more at the desk
 function makeBook(b) {
   return Object.defineProperties(b, {
@@ -4443,7 +4544,7 @@ function picUrl(p) {
   const v = remote.view === 'full' ? p.pic : pics.get(p.id);
   return v && /^[a-z0-9]{8,24}$/.test(v) ? `${API}/avatar?id=${p.id}&v=${v}` : '';
 }
-const avatar = (p, big) => { const src = picUrl(p); return `<span class="avatar${big ? ' lg' : ''}${p.kind === 'teacher' ? ' teacher' : ''}${src ? ' pic' : ''}" aria-hidden="true" data-i="${esc(initials(p))}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : esc(initials(p))}</span>`; };
+const avatar = (p, big) => { const src = picUrl(p); return `<span class="avatar${big ? ' lg' : ''}${p.kind === 'teacher' ? ' teacher' : p.kind === 'staff' ? ' staff' : ''}${src ? ' pic' : ''}" aria-hidden="true" data-i="${esc(initials(p))}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : esc(initials(p))}</span>`; };
 document.addEventListener('error', (e) => {   // a picture that does not load gives way to the initials
   const img = e.target; if (!img || img.tagName !== 'IMG' || !img.parentNode || !img.parentNode.classList || !img.parentNode.classList.contains('avatar')) return;
   const box = img.parentNode; box.classList.remove('pic'); box.textContent = box.dataset.i || '';
@@ -5504,12 +5605,13 @@ function bulkButton() {
   tb.insertAdjacentHTML('beforeend', `<button class="btn" type="button" id="bulk-open">${t('Add many files')}</button>`);
   $('#bulk-open').addEventListener('click', bulkOpen);
 }
-const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev });
+const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev, settings });
 /** The lists a backup file or a saved copy may carry, old files included (they simply have fewer). */
-const pickData = (d) => ({ people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, picRev: d.picRev });
+const pickData = (d) => ({ settings: d.settings, people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, picRev: d.picRev });
 const refill = (list, items) => { const next = items.slice(); list.length = 0; for (let i = 0; i < next.length; i++) list.push(next[i]); };
 const validData = (d) => !!d && [d.people, d.books, d.copies, d.loans, d.reservations].every(Array.isArray);
 function applyData(d) {
+  useSettings(d.settings);
   refill(students, d.people.map(makePerson));
   refill(books, d.books.map(makeBook));
   d.loans.forEach((l) => { l.issuedAt = new Date(l.issuedAt); l.returnedAt = l.returnedAt ? new Date(l.returnedAt) : null; });
@@ -6126,14 +6228,23 @@ function coIssuedAt() { return co.issuedEdit && coEls.issued.value ? new Date(co
 function coAsked() {
   const s = co.student, c = co.copy;
   const r = s && c && !s.isNew && c.bookId ? reservations.find((x) => x.studentId === s.id && x.bookId === c.bookId && holdLive(x)) : null;
-  return r ? Math.min(holdDays(r.days), policy.maxLoanDays) : 0;
+  return r ? Math.min(holdDays(r.days), loanCap()) : 0;
 }
 const coBaseDays = () => coAsked() || policy.loanDays;
+/** The quick loan lengths beside the due date: a week to a year, and to the end of the school year (31 May). Longer ones than the library allows are left out. */
+function coChips() {
+  const from = isoOf(coIssuedAt()), y = Number(from.slice(0, 4)), end = from <= `${y}-05-31` ? `${y}-05-31` : `${y + 1}-05-31`, toEnd = diffDays(end, from);
+  const list = [[7, t('{n} days', { n: 7 })], [14, t('{n} days', { n: 14 })], [30, t('1 month')], [90, t('3 months')], [180, t('6 months')], [365, t('1 year')], [toEnd, t('Until the end of the school year')]]
+    .filter(([n], i, all) => n > 0 && n <= loanCap() && all.findIndex((x) => x[0] === n) === i);
+  const html = list.map(([n, label]) => `<button type="button" class="chip solid" data-days="${n}">${label}</button>`).join('');
+  const box = $('#co-due-chipset'); if (box && box.dataset.html !== html) { box.dataset.html = html; box.innerHTML = html; }
+}
 function coSyncDates() {
+  coChips();
   if (!co.issuedEdit) coEls.issued.value = toLocalInput(new Date());
   const issueDate = isoOf(coIssuedAt()), asked = coAsked();
   if (!co.dueManual) coEls.due.value = addDays(issueDate, coBaseDays());
-  coEls.due.min = issueDate; coEls.due.max = addDays(issueDate, policy.maxLoanDays);
+  coEls.due.min = issueDate; coEls.due.max = addDays(issueDate, loanCap()); $('#co-days').max = String(loanCap());
   const n = coEls.due.value ? diffDays(coEls.due.value, issueDate) : null;
   $('#co-due-hint').textContent = n === null ? t('Pick a due date.') : n === policy.loanDays ? t('{n}-day loan, the policy default.', { n })
     : n > policy.loanDays ? t('{n}-day loan, extended by {days}.', { n, days: plural(n - policy.loanDays, 'day') }) : t('{n}-day loan, {days} shorter than policy.', { n, days: plural(policy.loanDays - n, 'day') });
@@ -6251,7 +6362,7 @@ $('#co-form').addEventListener('submit', (e) => {
   if (issuedAt.getTime() > Date.now() + 5 * 60000) return coFieldError(coEls.issued, $('#co-issued-hint'), t('Issue time cannot be in the future.'));
   if (!due) return coFieldError(coEls.due, $('#co-due-hint'), t('Pick a due date.'));
   if (due < issueDate) return coFieldError(coEls.due, $('#co-due-hint'), t('Due date cannot be before the issue date.'));
-  if (due > addDays(issueDate, policy.maxLoanDays)) return coFieldError(coEls.due, $('#co-due-hint'), t('Due date cannot be more than {n} days after issue.', { n: policy.maxLoanDays }));
+  if (due > addDays(issueDate, loanCap())) return coFieldError(coEls.due, $('#co-due-hint'), t('Due date cannot be more than {n} days after issue.', { n: loanCap() }));
   const problem = copyProblem(co.copy, co.student);
   if (problem) { co.copy = null; coRender(); coCopyCombo.setMsg(problem, 'error'); return coEls.copy.focus(); }
   const ev = evaluateCheckout(co.student, co.copy);
@@ -6290,7 +6401,7 @@ $('#co-form').addEventListener('click', (e) => {
 $('#co-form').addEventListener('input', (e) => {
   if (e.target.id !== 'co-days') return;   // typing a number of days moves the due date
   const n = Number(e.target.value);
-  if (e.target.value === '' || !Number.isInteger(n) || n < 0 || n > policy.maxLoanDays) return;
+  if (e.target.value === '' || !Number.isInteger(n) || n < 0 || n > loanCap()) return;
   coEls.due.value = addDays(isoOf(coIssuedAt()), n); co.dueManual = n !== coBaseDays(); coSyncDates();
 });
 $('#co-form').addEventListener('keydown', (e) => {
@@ -6468,7 +6579,7 @@ $('#view-loans').addEventListener('submit', (e) => {
   if (!due) return fail(t('Pick the new due date.'), form.elements.due);
   if (due <= l.dueDate) return fail(t('The new date must be after the current due date, {date}.', { date: fmtDate(l.dueDate) }), form.elements.due);
   if (due < today()) return fail(t('The new date cannot be in the past.'), form.elements.due);
-  if (due > addDays(today(), policy.maxLoanDays)) return fail(t('The new date cannot be more than {n} days from today.', { n: policy.maxLoanDays }), form.elements.due);
+  if (due > addDays(today(), loanCap())) return fail(t('The new date cannot be more than {n} days from today.', { n: loanCap() }), form.elements.due);
   if (ev.blocks.length && form.elements.reason.value.trim().length < 5) return fail(t('Give a short reason for the override, at least 5 characters.'), form.elements.reason);
   const from = l.dueDate; l.dueDate = due; l.renewals++; ln.open = null;
   record('extend', `${v.book.enTitle} [${v.copy.barcode}]`, `${v.student.enName} · ${from} → ${due}`); save();
@@ -6583,15 +6694,16 @@ function apToggle(show) {
 }
 ap.open.addEventListener('click', () => apToggle(ap.form.hidden));
 $('#ap-cancel').addEventListener('click', () => apToggle(false));
+ap.form.addEventListener('change', (e) => { if (e.target.name !== 'ap-kind') return; const k = e.target.value; $('#ap-class-box').hidden = k !== 'student'; $('#ap-job-box').hidden = k !== 'staff'; });
 ap.form.addEventListener('submit', (e) => {
   e.preventDefault(); e.stopPropagation();
   const fail = (text, el) => { ap.msg.textContent = text; ap.msg.dataset.kind = 'error'; el.focus(); };
-  const name = tidyName(ap.name.value), kind = $('input[name="ap-kind"]:checked').value, cls = kind === 'student' ? classKey(ap.cls.value) : '';
+  const name = tidyName(ap.name.value), kind = $('input[name="ap-kind"]:checked').value, cls = kind === 'student' ? classKey(ap.cls.value) : '', job = kind === 'staff' ? $('#ap-job').value.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
   if (name.length < 3 || /\d/.test(name)) return fail(t('Enter the surname and name, letters only.'), ap.name);
   const twin = students.find((x) => x.kind === kind && (norm(x.enName) === norm(name) || norm(x.uzName) === norm(name)) && (x.cls || '') === cls);
   if (twin) return fail(t('{name} is already in the list ({tag}).', { name: twin.name, tag: personTag(twin) }), ap.name);
-  const p = newPerson(name, kind); p.cls = cls; registerPerson(p);
-  record('person-add', p.enName, `${p.no}${cls ? ` · ${cls}` : ''}`); save(); apToggle(false); st.id = p.id; renderAll();
+  const p = newPerson(name, kind); p.cls = cls; if (job) p.job = job; registerPerson(p);
+  record('person-add', p.enName, `${p.no}${cls ? ` · ${cls}` : ''}${job ? ` · ${job}` : ''}`); save(); apToggle(false); st.id = p.id; renderAll();
   toast(t('{name} added to the list.', { name: p.name }));
 });
 /** One reader's card: who they are, the two quick actions, and the books they hold, each with a tick box for a fast return. */
@@ -6745,11 +6857,11 @@ document.addEventListener('click', (e) => {
 });
 
 // ================================================================ STUDENTS TAB (everyone by class)
-const rs = { q: '', group: '', id: null };   // group: '' all students, a class, 'T' teachers, 'L' people holding books
+const rs = { q: '', group: '', id: null };   // group: '' all students, a class, 'T' teachers, 'W' staff, 'L' people holding books
 /** The people the Students tab shows right now, in the order it shows them (the printed code list uses the same). */
 function rsRows(held) {
   const k = norm(rs.q);
-  return students.filter((p) => (rs.group === 'T' ? p.kind === 'teacher' : rs.group === 'L' ? held.has(p.id) : p.kind === 'student' && (!rs.group || p.cls === rs.group)))
+  return students.filter((p) => (rs.group === 'T' ? p.kind === 'teacher' : rs.group === 'W' ? p.kind === 'staff' : rs.group === 'L' ? held.has(p.id) : p.kind === 'student' && (!rs.group || p.cls === rs.group)))
     .filter((p) => !k || norm(p.enName).includes(k) || norm(p.uzName).includes(k) || (p.no || '').toLowerCase().includes(k))
     .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'student' ? -1 : 1) || classSort(a.cls || '', b.cls || '') || a.name.localeCompare(b.name));
 }
@@ -6757,8 +6869,8 @@ const rsHeld = () => { const held = new Map(); activeLoanViews().forEach((v) => 
 function rsRender() {
   const held = rsHeld();
   const classes = [...new Set(students.filter((p) => p.kind === 'student' && p.cls).map((p) => p.cls))].sort(classSort);
-  if (rs.group && !['T', 'L'].includes(rs.group) && !classes.includes(rs.group)) rs.group = '';
-  const chips = [['', t('All students')], ...classes.map((c) => [c, t('Class {c}', { c })]), ['T', t('Teachers')], ['L', t('With books')]];
+  if (rs.group && !['T', 'W', 'L'].includes(rs.group) && !classes.includes(rs.group)) rs.group = '';
+  const chips = [['', t('All students')], ...classes.map((c) => [c, t('Class {c}', { c })]), ['T', t('Teachers')], ['W', t('Staff')], ['L', t('With books')]];
   $('#rs-filters').innerHTML = chips.map(([k, label]) => `<button type="button" class="chip solid" data-group="${esc(k)}" aria-pressed="${rs.group === k}">${esc(label)}</button>`).join('');
   const rows = rsRows(held);
   $('#rs-list').innerHTML = rows.map((p) => {
@@ -7961,7 +8073,9 @@ function rkRender(animate) {
   const houseNames = houseList(), houses = houseNames.length > 0;
   if (rk.tab === 'house' && !houses) rk.tab = 'student';
   if (rk.house && !houseNames.includes(rk.house)) rk.house = '';
-  $('#rk-tabs').innerHTML = [['student', t('Students')], ['class', t('Classes')], ...(houses ? [['house', t('Houses')]] : []), ['teacher', t('Teachers')]].map(([k, label]) =>
+  const staff = students.some((p) => p.kind === 'staff');
+  if (rk.tab === 'staff' && !staff) rk.tab = 'student';
+  $('#rk-tabs').innerHTML = [['student', t('Students')], ['class', t('Classes')], ...(houses ? [['house', t('Houses')]] : []), ['teacher', t('Teachers')], ...(staff ? [['staff', t('Staff')]] : [])].map(([k, label]) =>
     `<button type="button" class="chip solid" data-rk="${k}" aria-pressed="${rk.tab === k}">${label}</button>`).join('')
     + '<span class="rk-sep" aria-hidden="true"></span>'
     + [['all', t('All time')], ['year', t('This school year')], ['month', t('This month')]].map(([k, label]) =>
@@ -8048,7 +8162,7 @@ const LOG_LABEL = {
   issue: 'Issued', return: 'Returned', extend: 'Loan extended', reserve: 'Reserved on the site', 'hold-cancel': 'Reservation cancelled', 'hold-days': 'Reservation length changed', pic: 'Profile picture changed',
   'renew-ask': 'Asked for more days', 'renew-drop': 'Request withdrawn', 'renew-yes': 'More days approved', 'renew-no': 'More days declined',
   assign: 'Reading set for classes', unassign: 'Class reading removed', 'book-add': 'Book added', 'book-edit': 'Book changed', 'book-del': 'Book removed',
-  feature: 'Featured book changed', cover: 'Cover picture changed', ebook: 'PDF e-book changed', audio: 'Audiobook changed', copy: 'Copy status changed', 'person-add': 'Person added', 'person-edit': 'Person changed', 'person-del': 'Person removed',
+  feature: 'Featured book changed', cover: 'Cover picture changed', ebook: 'PDF e-book changed', audio: 'Audiobook changed', settings: 'Loan policy changed', copy: 'Copy status changed', 'person-add': 'Person added', 'person-edit': 'Person changed', 'person-del': 'Person removed',
   'person-off': 'Card switched off', 'person-on': 'Card switched on', pin: 'Code changed at the desk', 'pin-self': 'Code changed by the reader',
   'loan-del': 'Removed from history', year: 'New school year', data: 'Backup file loaded',
 };
@@ -8229,7 +8343,9 @@ const housesKnown = () => [...new Set(students.map((p) => p.house).filter(Boolea
 function personTools(s) {
   if (personEdit === s.id) return `<form class="addbook" data-person-form="${s.id}" novalidate><div class="nb-grid">
       <div class="wide"><label class="field-label" for="pe-name">${t('Surname and name')}</label><input class="ctl" id="pe-name" autocomplete="off" maxlength="80" value="${esc(s.enName)}" style="font-family:var(--font-ui)"></div>
-      ${s.kind === 'student' ? `<div><label class="field-label" for="pe-class">${t('Class')}</label><input class="ctl" id="pe-class" autocomplete="off" maxlength="10" inputmode="numeric" value="${esc(s.cls || '')}"></div>` : ''}
+      <div><label class="field-label" for="pe-kind">${t('Category')}</label><select class="ctl" id="pe-kind">${[['student', t('Student')], ['teacher', t('Teacher')], ['staff', t('Staff member')]].map(([k, l]) => `<option value="${k}"${s.kind === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div id="pe-class-box"${s.kind === 'student' ? '' : ' hidden'}><label class="field-label" for="pe-class">${t('Class')}</label><input class="ctl" id="pe-class" autocomplete="off" maxlength="10" inputmode="numeric" value="${esc(s.cls || '')}"></div>
+      <div id="pe-job-box"${s.kind === 'staff' ? '' : ' hidden'}><label class="field-label" for="pe-job">${t('Position (optional)')}</label><input class="ctl" id="pe-job" autocomplete="off" maxlength="40" value="${esc(s.job || '')}" placeholder="${t('Librarian')}" style="font-family:var(--font-ui)"></div>
       <div><label class="field-label" for="pe-house">${t('House (optional)')}</label><input class="ctl" id="pe-house" autocomplete="off" maxlength="40" list="pe-houses" value="${esc(s.house || '')}" style="font-family:var(--font-ui)"><datalist id="pe-houses">${housesKnown().map((h) => `<option value="${esc(h)}">`).join('')}</datalist></div></div>
       <p class="field-msg" id="pe-msg" role="alert"></p><div class="actions"><button class="btn small" type="submit" style="background:var(--accent);color:var(--accent-fg);border-color:var(--accent)">${t('Save')}</button><button class="btn small" type="button" data-person-cancel>${t('Cancel')}</button></div></form>`;
   return `<div class="title-tools">
@@ -8278,18 +8394,21 @@ document.addEventListener('submit', (e) => {
   const form = e.target.closest('[data-person-form]'); if (!form) return;
   e.preventDefault(); e.stopPropagation();
   const s = studentById(Number(form.dataset.personForm)); if (!s) return;
-  const name = tidyName($('#pe-name').value), cls = s.kind === 'student' ? classKey($('#pe-class').value) : '', house = $('#pe-house').value.replace(/\s+/g, ' ').trim(), msg = $('#pe-msg');
+  const kind = ['student', 'teacher', 'staff'].includes($('#pe-kind').value) ? $('#pe-kind').value : s.kind;
+  const name = tidyName($('#pe-name').value), cls = kind === 'student' ? classKey($('#pe-class').value) : '', job = kind === 'staff' ? $('#pe-job').value.replace(/\s+/g, ' ').trim().slice(0, 40) : '', house = $('#pe-house').value.replace(/\s+/g, ' ').trim(), msg = $('#pe-msg');
   const fail = (text) => { msg.textContent = text; msg.dataset.kind = 'error'; $('#pe-name').focus(); };
   if (name.length < 3 || /\d/.test(name)) return fail(t('Enter the surname and name, letters only.'));
-  const twin = students.find((x) => x.id !== s.id && x.kind === s.kind && (norm(x.enName) === norm(name) || norm(x.uzName) === norm(name)) && (x.cls || '') === cls);
+  const twin = students.find((x) => x.id !== s.id && x.kind === kind && (norm(x.enName) === norm(name) || norm(x.uzName) === norm(name)) && (x.cls || '') === cls);
   if (twin) return fail(t('{name} is already in the list ({tag}).', { name: twin.name, tag: personTag(twin) }));
-  const was = [s.enName, s.cls || '', s.house || ''].join(' · ');
-  if (s.uzName === s.enName) s.uzName = name; s.enName = name; s.cls = cls;
+  const was = [s.enName, s.kind, s.cls || '', s.job || '', s.house || ''].filter(Boolean).join(' · ');
+  if (s.uzName === s.enName) s.uzName = name; s.enName = name; s.cls = cls; s.kind = kind;   // the reader number stays, so the card and the sign-in keep working
+  if (job) s.job = job; else delete s.job;
   if (house) s.house = house; else delete s.house;
   personEdit = null; touch();
   record('person-edit', name, `was: ${was}`); save(); renderAll(); toast(t('Saved.'));
 });
 
+document.addEventListener('change', (e) => { if (e.target.id !== 'pe-kind') return; const k = e.target.value; const c = $('#pe-class-box'), j = $('#pe-job-box'); if (c) c.hidden = k !== 'student'; if (j) j.hidden = k !== 'staff'; });
 // ---- the site as a reader sees it: the librarian picks a person and walks through their pages without their code
 let meBefore = null;
 function startViewAs(p) {
@@ -8355,7 +8474,7 @@ async function saveFile(name, blob) {
   document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   return true;
 }
-const kindName = (p) => (p.kind === 'teacher' ? 'Teacher' : 'Student');
+const kindName = (p) => (p.kind === 'teacher' ? 'Teacher' : p.kind === 'staff' ? 'Staff' : 'Student');
 function readersWorkbook() {
   const people = students.slice().sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'student' ? -1 : 1) || classSort(a.cls || '', b.cls || '') || a.enName.localeCompare(b.enName)), day = today();
   const readers = [['Reader number', 'Name', 'Student or teacher', 'Class', 'House', 'Code', 'Card', 'Points', 'Books read', 'On loan now', 'Overdue now'],
@@ -8428,7 +8547,7 @@ function show(view, focus = true) {
   paintTabbar();
   if (focus && !board) { const el = MAIN_FIELD[view](); if (!el.closest('[hidden]')) el.focus({ preventScroll: true }); else coFocusNext(); }
 }
-function renderAll(animate) { appShell(); camButtons(); bulkButton(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); paintTabbar(); }
+function renderAll(animate) { appShell(); camButtons(); bulkButton(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); paintTabbar(); paintPolicy(); }
 
 $('.tabs').addEventListener('click', (e) => { const tab = e.target.closest('.tab'); if (tab) show(tab.dataset.view); });
 $('.tabs').addEventListener('keydown', (e) => {
@@ -8644,11 +8763,59 @@ $('#librarian').addEventListener('change', () => {
 });
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 $$('kbd[data-alt]').forEach((k) => { k.textContent = (isMac ? '⌥' : 'Alt+') + k.dataset.alt; });
-$('#policy-facts').innerHTML = [
-  [t('Loan length'), t('{n} days', { n: policy.loanDays })], [t('Books per person'), t('No limit')], [t('Renewals'), `${policy.maxRenewals} × ${t('{n} days', { n: policy.renewalDays })}`],
-  ...(FINES ? [[t('Late fine'), t('{amount} a day', { amount: money(policy.finePerDay) })], [t('Fine cap'), money(policy.maxFine)]] : [[t('Late fine'), t('None, the library is free')]]),
-  [t('Hold shelf'), t('{n} days', { n: HOLD.shelfDays })], [t('Reservations per reader'), String(HOLD.limit)],
-].map(([k, v]) => `<dt>${k}</dt><dd class="num">${v}</dd>`).join('');
+function paintPolicy() {
+  const html = [
+    [t('Loan length'), t('{n} days', { n: policy.loanDays })], [t('Longest loan'), policy.maxLoanDays ? t('{n} days', { n: policy.maxLoanDays }) : t('Any date the librarian picks')], [t('Books per person'), t('No limit')], [t('Renewals'), `${policy.maxRenewals} × ${t('{n} days', { n: policy.renewalDays })}`],
+    ...(FINES ? [[t('Late fine'), t('{amount} a day', { amount: money(policy.finePerDay) })], [t('Fine cap'), money(policy.maxFine)]] : [[t('Late fine'), t('None, the library is free')]]),
+    [t('Hold shelf'), t('{n} days', { n: HOLD.shelfDays })], [t('Reservations per reader'), String(HOLD.limit)], [t('Longest a reader may ask for'), t('{n} days', { n: HOLD.maxDays })],
+  ].map(([k, v]) => `<dt>${k}</dt><dd class="num">${v}</dd>`).join('');
+  const el = $('#policy-facts'); if (el.dataset.html !== html) { el.dataset.html = html; el.innerHTML = html; }
+}
+paintPolicy();
+
+// ---- Loan policy → Change: the librarian sets the library's own lengths and limits
+const SETTINGS_FORM = [
+  ['loanDays', 'Usual loan length', 'days', 'A new loan gets this due date; it can still be changed for each book.'],
+  ['maxLoanDays', 'Longest loan', 'days', '0 means no limit: any due date the librarian picks.'],
+  ['renewalDays', 'Days added by a renewal', 'days', 'Also the most a reader may ask for on the site.'],
+  ['maxRenewals', 'Renewals per loan', 'times', ''],
+  ['shelfDays', 'Days a reserved book waits on the hold shelf', 'days', ''],
+  ['holdLimit', 'Reservations one reader may have', 'at a time', ''],
+  ['holdMaxDays', 'Longest a reader may ask for when reserving', 'days', ''],
+];
+function policyOpen() {
+  if (!$('#settings-dlg')) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog id="settings-dlg" aria-labelledby="settings-h"><form id="settings-form" novalidate>
+      <div><h2 id="settings-h"></h2><p class="hint" id="settings-p"></p></div><div class="settings-grid" id="settings-fields"></div>
+      <p class="field-msg" id="settings-msg" role="alert"></p>
+      <div class="actions"><button class="btn primary" type="submit" id="settings-save"></button><button class="btn" type="button" id="settings-reset"></button><button class="btn" type="button" id="settings-cancel"></button></div></form></dialog>`);
+    $('#settings-cancel').addEventListener('click', () => $('#settings-dlg').close());
+    $('#settings-reset').addEventListener('click', () => { SETTINGS_FORM.forEach(([k]) => { $(`#set-${k}`).value = SETTINGS_DEF[k]; }); $('#settings-msg').textContent = ''; });
+    $('#settings-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const next = {}, msg = $('#settings-msg');
+      for (const [k, label] of SETTINGS_FORM) {
+        const el = $(`#set-${k}`), n = Number(el.value), [a, b] = SETTINGS_RANGE[k];
+        if (el.value.trim() === '' || !Number.isInteger(n) || n < a || n > b) { msg.textContent = t('{field}: type a whole number from {a} to {b}.', { field: t(label), a, b }); msg.dataset.kind = 'error'; el.focus(); return; }
+        next[k] = n;
+      }
+      if (next.maxLoanDays && next.maxLoanDays < next.loanDays) { msg.textContent = t('The longest loan cannot be shorter than the usual loan.'); msg.dataset.kind = 'error'; $('#set-maxLoanDays').focus(); return; }
+      const before = settings, changed = Object.keys(next).filter((k) => next[k] !== before[k]);
+      $('#settings-dlg').close();
+      if (!changed.length) return;
+      useSettings(next);
+      record('settings', 'Loan policy', changed.map((k) => `${k}: ${before[k]} → ${next[k]}`).join(', ').slice(0, 200));
+      save(); coSyncDates(); renderAll(); toast(t('Loan policy saved. It applies to new loans and reservations.'));
+    });
+  }
+  $('#settings-h').textContent = t('Loan policy');
+  $('#settings-p').textContent = t('These rules are kept with the library and used on every device. Loans already issued keep their dates.');
+  $('#settings-fields').innerHTML = SETTINGS_FORM.map(([k, label, unit, hint]) => `<div class="set-row"><label class="set-l" for="set-${k}">${t(label)}${hint ? `<small id="set-${k}-h">${t(hint)}</small>` : ''}</label><span class="set-in"><input class="ctl days" type="number" inputmode="numeric" id="set-${k}" min="${SETTINGS_RANGE[k][0]}" max="${SETTINGS_RANGE[k][1]}" step="1" value="${settings[k]}"${hint ? ` aria-describedby="set-${k}-h"` : ''}><span>${t(unit)}</span></span></div>`).join('');
+  $('#settings-save').textContent = t('Save'); $('#settings-reset').textContent = t('Usual values'); $('#settings-cancel').textContent = t('Cancel');
+  $('#settings-msg').textContent = '';
+  $('#settings-dlg').showModal(); $('#set-loanDays').focus();
+}
+$('#policy-edit').addEventListener('click', policyOpen);
 
 setInterval(() => { if (!co.issuedEdit) coSyncDates(); }, 20000);
 // A row of book spines along the bottom of the blue band. Fixed pseudo-random sizes, so it looks the same on every visit.

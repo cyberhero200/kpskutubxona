@@ -176,6 +176,12 @@ Bilib qo‘ying:
 - Supabase bepul tarifida jami 1 GB joy bor.
 - Zaxira fayli (**Ma’lumotlar → Zaxira faylini saqlash**) PDF fayllarning o‘zini emas, faqat qaysi kitobda PDF borligini saqlaydi.
 
+### Toifalar va kitob berish qoidalari
+
+**Toifalar:** o‘quvchi, o‘qituvchi va xodim (kutubxona va maktab xodimlari, raqami `X-01`, `X-02`…). Xodimga lavozim yozish mumkin (masalan «Kutubxonachi»). Odamning toifasini «Ma’lumotlarni tahrirlash»da o‘zgartirsa bo‘ladi, raqami va kirish kodi o‘zgarmaydi. Reytingda har toifaning o‘z bo‘limi bor: O‘quvchilar, Sinflar, Uylar, O‘qituvchilar, Xodimlar.
+
+**Qoidalar:** Kitob berish → «Kitob berish qoidalari» → «O‘zgartirish». Odatiy muddat, eng uzun muddat (0 = cheklov yo‘q), uzaytirish kunlari va soni, bron javonda necha kun turishi, bir kishining bronlari soni va bron qilishda so‘rash mumkin bo‘lgan eng uzun muddat. Qoidalar kutubxona bilan birga serverda saqlanadi. Kitob berishda tezkor tugmalar: 7 va 14 kun, 1, 3, 6 oy, 1 yil, o‘quv yili oxirigacha (31-may), yoki istalgan sana.
+
 ### Kamera bilan skanerlash va ko‘p fayl yuklash
 
 **Kamera.** Kitob berish va qaytarish oynasida maydon yonida kamera tugmasi bor. Telefon kamerasi QR va shtrix-kodlarni o‘qiydi (o‘quvchi kartasi, kitobdagi raqam). Kitob berishda ketma-ketlik: o‘quvchi → kitob → bitta «Kitobni berish» tugmasi, keyin «Keyingi o‘quvchi». Qaytarishda: kitobni skanerlash → «Qaytarishni tasdiqlash». Kamera bo‘lmasa yoki ruxsat berilmasa, raqamni shu oynaning o‘zida yozish mumkin. Kod o‘qish uchun `vendor/zxing/` (ZXing, Apache-2.0) ishlatiladi, telefonda o‘rnatilgan o‘quvchi bo‘lsa o‘sha.
