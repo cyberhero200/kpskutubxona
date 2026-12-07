@@ -1383,6 +1383,100 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .au { animation: none; } .au-eq b, .au-spin { animation-duration: 3s; } }
 </style>
+<style id="online-css">
+/* ---------------- Online books */
+.site-nav button { white-space: nowrap; }
+@media (max-width: 1200px) and (min-width: 721px) { .site-nav button { padding: 0 11px; font-size: 14px; } }
+.hero.no-search .hero-search { display: none; }
+.ol-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 4px 0 14px; }
+.ol-search { position: relative; flex: 1 1 320px; min-width: 0; }
+.ol-search svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.ol-search .search { width: 100%; height: 50px; padding-left: 46px; border-radius: 999px; font-size: 16px; }
+.btn.ol-add { display: inline-flex; align-items: center; gap: 8px; height: 50px; border-radius: 999px; padding: 0 22px; background: linear-gradient(180deg, #e6b955, #c2932f); border-color: #b4872a; color: #1d1403; box-shadow: 0 8px 20px rgb(194 147 47 / .32); transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
+.ol-add svg { width: 20px; height: 20px; } .ol-add:active { transform: scale(.96); }
+.ol-genres { margin-bottom: 18px; } .ol-n { opacity: .65; font-size: .9em; margin-left: 2px; }
+.ol-count { margin: 0 0 10px; }
+.ol-grid { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
+.olcv { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; aspect-ratio: 3 / 4; padding: 12% 11% 10% 16%; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 80% at 85% 0%, hsl(var(--o2) 70% 62% / .9), transparent 60%), linear-gradient(160deg, hsl(var(--o1) 62% 38%), hsl(var(--o2) 58% 22%)); text-align: left; }
+.olcv-sp { position: absolute; left: 0; top: 0; bottom: 0; width: 8%; background: linear-gradient(90deg, rgb(0 0 0 / .32), rgb(255 255 255 / .1) 70%, rgb(0 0 0 / .15)); }
+.olcv-pt { position: absolute; inset: 0; opacity: .14; pointer-events: none; }
+.olcv.p0 .olcv-pt { background: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 12px); }
+.olcv.p1 .olcv-pt { background: radial-gradient(circle at 80% 85%, transparent 0 22%, #fff 22% 23%, transparent 23% 32%, #fff 32% 33%, transparent 33%); opacity: .22; }
+.olcv.p2 .olcv-pt { background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 9px); opacity: .08; }
+.olcv.p3 .olcv-pt { background: radial-gradient(#fff 1px, transparent 1.4px) 0 0 / 12px 12px; opacity: .16; }
+.olcv-top { position: relative; font: 600 9.5px/1 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.olcv-tt { position: relative; font: 600 19px/1.12 var(--font-display); text-wrap: balance; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; text-shadow: 0 1px 10px rgb(0 0 0 / .25); overflow-wrap: anywhere; }
+.olcv-tt.l { font-size: 23px; } .olcv-tt.s { font-size: 16px; } .olcv-tt.xs { font-size: 13.5px; -webkit-line-clamp: 6; }
+.olcv-rule { position: relative; display: block; width: 34px; height: 2px; background: var(--gold, #E2B04A); margin: 10px 0 8px; border-radius: 2px; flex: none; }
+.olcv-au { position: relative; font: 500 11.5px/1.25 var(--font-ui); opacity: .9; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.olcv.big .olcv-tt { font-size: 28px; } .olcv.big .olcv-tt.s, .olcv.big .olcv-tt.xs { font-size: 21px; } .olcv.big .olcv-au { font-size: 14px; } .olcv.big .olcv-top { font-size: 11px; }
+.olz { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 40px 16px; color: var(--muted); }
+.olz h3 { margin: 4px 0 0; color: var(--fg); font: 600 19px/1.3 var(--font-display); } .olz p { max-width: 44ch; margin: 0 0 6px; }
+.olz > svg { width: 40px; height: 40px; color: var(--accent); }
+.olz-ic { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); animation: olpop .5s cubic-bezier(.34,1.56,.64,1) both; }
+.olz-ic svg { width: 28px; height: 28px; } .olz-ic.ok { background: var(--ok-soft); color: var(--ok); }
+.olz.big { padding: 56px 16px; border: 1.5px dashed var(--line-strong); border-radius: 18px; background: var(--surface); }
+.olz .btn svg, .ol-dlg .btn svg { width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; }
+@keyframes olpop { from { transform: scale(.6); opacity: 0; } }
+.ol-mine { margin-bottom: 22px; } .ol-mine h2 { font: 600 19px var(--font-display); margin: 0; } .ol-mine .sec-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.ol-mine-list, .olm-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.ol-mrow, .olm-row { display: grid; grid-template-columns: 54px 1fr auto; gap: 14px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.ol-mrow .olcv, .olm-row .olcv { width: 54px; height: 72px; border-radius: 6px; padding: 6px 5px 5px 8px; }
+.ol-mrow .olcv > :not(i), .olm-row .olcv > :not(i) { display: none; }
+.ol-mtx, .olm-tx { display: grid; gap: 4px; min-width: 0; justify-items: start; } .ol-mtx b, .olm-tx > b { font-size: 15px; }
+.ol-mtx small, .olm-tx small { color: var(--muted); font-size: 12.5px; }
+.ol-mtx .pill svg, .olm-tx .pill svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; }
+.ol-note { color: var(--bad) !important; }
+.ol-mact, .olm-act { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.olm-row { grid-template-columns: 64px 1fr auto; } .olm-row .olcv { width: 64px; height: 86px; }
+.olm-desc { margin: 2px 0; font-size: 13.5px; color: var(--fg); max-width: 70ch; white-space: pre-line; }
+.olm-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; width: 100%; } .olm-why .ctl { flex: 1 1 220px; height: 34px; }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; } .btn.ok svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
+@media (max-width: 640px) { .ol-mrow, .olm-row { grid-template-columns: 48px 1fr; } .ol-mact, .olm-act { grid-column: 1 / -1; justify-content: flex-start; } .ol-mrow .olcv, .olm-row .olcv { width: 48px; height: 64px; } .btn.ol-add { flex: 1 1 100%; justify-content: center; } }
+.ol-dlg { width: min(640px, calc(100% - 24px)); max-width: none; padding: 24px; border-radius: 18px; max-height: calc(100dvh - 24px); overflow: auto; }
+.ol-dlg[open] { animation: oldlg .28s cubic-bezier(.22,1,.36,1); } .ol-dlg.out { animation: oldlgout .15s cubic-bezier(.64,0,.78,0) forwards; }
+.ol-dlg::backdrop { background: rgb(6 12 28 / .62); backdrop-filter: blur(3px); }
+@keyframes oldlg { from { opacity: 0; transform: translateY(14px) scale(.98); } } @keyframes oldlgout { to { opacity: 0; transform: translateY(8px) scale(.98); } }
+.ola-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; } .ola-head h2 { margin: 0; font: 600 22px var(--font-display); } .ola-head .hint { margin: 4px 0 0; }
+.ola-head .rd-ib, .olv-x { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); display: grid; place-items: center; cursor: pointer; }
+.ola-head .rd-ib svg, .olv-x svg { width: 18px; height: 18px; }
+.ola-steps { display: flex; list-style: none; margin: 18px 0; padding: 0; }
+.ola-steps li { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.ola-steps li:last-child { flex: none; }
+.ola-steps li:not(:last-child)::after { content: ''; flex: 1; height: 2px; background: var(--line); margin: 0 8px; border-radius: 2px; }
+.ola-steps li.done:not(:last-child)::after { background: var(--accent); }
+.ola-steps i { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--font-ui); border: 2px solid var(--line-strong); background: var(--surface); }
+.ola-steps li.now i { border-color: var(--accent); color: var(--accent); } .ola-steps li.now { color: var(--fg); font-weight: 600; }
+.ola-steps li.done i { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); } .ola-steps i svg { width: 14px; height: 14px; }
+@media (max-width: 520px) { .ola-steps span { display: none; } }
+.ol-drop { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 16px; border: 2px dashed var(--line-strong); border-radius: 16px; background: var(--surface-2); cursor: pointer; text-align: center; transition: border-color .2s, background .2s, transform .2s cubic-bezier(.34,1.56,.64,1); }
+.ol-drop:hover, .ol-drop.over, .ol-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); } .ol-drop.over { transform: scale(1.01); }
+.ol-drop-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); margin-bottom: 6px; } .ol-drop-ic svg { width: 26px; height: 26px; }
+.ol-drop b { font-size: 16px; } .ol-drop small { color: var(--muted); }
+.ol-file { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.ol-file > svg { flex: none; width: 30px; height: 30px; color: #d6453d; } .ol-file div { flex: 1; min-width: 0; display: grid; } .ol-file b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ol-file small { color: var(--muted); }
+.ola-fields { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; transition: opacity .2s; } .ola-fields:disabled { opacity: .45; }
+.ola-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .ola-grid .wide { grid-column: 1 / -1; } .ola-grid .ctl { width: 100%; } .ola-grid textarea.ctl { height: auto; min-height: 80px; padding: 10px 12px; resize: vertical; font: inherit; }
+@media (max-width: 560px) { .ola-grid { grid-template-columns: 1fr 1fr; } .ola-grid > div:nth-child(5) { grid-column: 1 / -1; } }
+.ola-rights { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border-left: 3px solid var(--gold, #E2B04A); font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+.ola-rights input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--accent); }
+.ola-prog { margin-top: 16px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.ola-bar { height: 8px; border-radius: 99px; background: var(--sunken); overflow: hidden; } .ola-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #2CC4BE); transition: width .25s cubic-bezier(.22,1,.36,1); }
+.ola-done { text-align: center; padding: 18px 6px 4px; display: grid; justify-items: center; gap: 6px; } .ola-done h2 { margin: 8px 0 0; font: 600 23px var(--font-display); } .ola-done p { color: var(--muted); max-width: 46ch; margin: 0 0 8px; }
+.ol-dlg .actions { margin-top: 18px; }
+#ol-view { position: relative; padding: 26px; }
+.olv-x { position: absolute; right: 14px; top: 14px; z-index: 2; }
+.olv { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: start; }
+.olv-cv { border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgb(0 0 0 / .3); }
+.olv-tx h2 { margin: 0 40px 4px 0; font: 600 25px/1.2 var(--font-display); text-wrap: balance; } .olv-au { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+.olv-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 0 0 14px; }
+.olv-facts div { min-width: 0; } .olv-facts dt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); } .olv-facts dd { margin: 1px 0 0; font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
+.olv-desc { margin: 0 0 6px; line-height: 1.55; white-space: pre-line; }
+.olv .btn.primary svg { width: 20px; height: 20px; vertical-align: -5px; margin-right: 8px; }
+@media (max-width: 560px) { .olv { grid-template-columns: 1fr; } .olv-cv { width: 150px; margin: 0 auto; } .olv-tx h2 { margin-right: 0; text-align: center; } .olv-au { text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .ol-dlg[open], .ol-dlg.out, .olz-ic { animation: none; } }
+</style>
 </head>
 <body>
 <script>
@@ -1405,6 +1499,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
     <nav class="site-nav" id="site-nav" aria-label="Sections">
       <button type="button" data-go="board">Home</button>
       <button type="button" data-go="catalog">Books</button>
+      <button type="button" data-go="online">Online</button>
       <button type="button" data-go="ranking">Ranking</button>
       <button type="button" data-go="me" id="nav-me" hidden>My books</button>
       <button type="button" data-go="assign" id="nav-assign" hidden>Class reading</button>
@@ -1453,6 +1548,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
     <button class="tab" role="tab" id="tab-students" data-view="students" aria-controls="view-students">People <kbd data-alt="P"></kbd></button>
     <button class="tab" role="tab" id="tab-roster" data-view="roster" aria-controls="view-roster">Students <kbd data-alt="S"></kbd></button>
     <button class="tab" role="tab" id="tab-classread" data-view="classread" aria-controls="view-classread">Class reading <kbd data-alt="A"></kbd></button>
+    <button class="tab" role="tab" id="tab-olmod" data-view="olmod" aria-controls="view-olmod">Online books <span class="count ink" id="olm-count" hidden></span></button>
     <button class="tab" role="tab" id="tab-log" data-view="log" aria-controls="view-log">Activity <kbd data-alt="G"></kbd></button>
   </nav>
 
@@ -1508,6 +1604,19 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
     <p class="empty" id="rk-empty" hidden></p>
     <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>
     <p class="hint" id="rk-rules" style="text-align:center;max-width:70ch;margin-inline:auto"></p>
+  </section>
+
+  <section id="view-online" aria-label="Online books" hidden>
+    <div class="ol-bar">
+      <div class="ol-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input class="search" id="ol-search" type="search" autocomplete="off" placeholder="Search online books: title, author, topic" aria-label="Search online books">
+      </div>
+      <button type="button" class="btn primary ol-add" data-ol-add><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="ol-add-n">Add a book</span></button>
+    </div>
+    <div class="filters ol-genres" id="ol-genres" role="group" aria-label="Genre"></div>
+    <div id="ol-mine"></div>
+    <div id="ol-body"></div>
   </section>
 
   <section id="view-me" aria-label="My books" hidden>
@@ -1793,6 +1902,18 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
   </section>
 
   <!-- ================= ACTIVITY: who did what, newest first ================= -->
+  <section id="view-olmod" role="tabpanel" aria-labelledby="tab-olmod" hidden>
+    <div class="panel">
+      <div class="toolbar">
+        <input class="search" id="olm-search" type="search" autocomplete="off" placeholder="Search online books: title, author, topic" aria-label="Search online books">
+        <button class="btn" type="button" data-olm-add>Add a book</button>
+      </div>
+      <p class="hint">Readers share PDFs here. Open each one before making it public: only books that are free to share (public domain, or the author allows it) should go on the shelf.</p>
+      <div class="filters" id="olm-filters" role="group" aria-label="Status" style="margin-bottom:14px"></div>
+      <div id="olm-body"></div>
+    </div>
+  </section>
+
   <section id="view-log" role="tabpanel" aria-labelledby="tab-log" hidden>
     <div class="panel">
       <div class="toolbar">
@@ -1946,6 +2067,110 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // English strings are the keys. t() returns the Uzbek text when Uzbek is selected and falls back to English.
 // Switching language saves the choice and reloads, so every label, message and date is built in one language.
 const UZ = {
+  "A few words about it (optional)": "Kitob haqida bir-ikki gap (ixtiyoriy)",
+  "About the book": "Kitob haqida",
+  "Add an online book": "Onlayn kitob qo‘shish",
+  "Added at the desk": "Kutubxonachi qo‘shgan",
+  "Arts": "San’at",
+  "Author": "Muallif",
+  "Book and file deleted.": "Kitob va fayl o‘chirildi.",
+  "Books I shared": "Men ulashgan kitoblar",
+  "Books readers share appear here.": "O‘quvchilar ulashgan kitoblar shu yerda chiqadi.",
+  "Books readers shared as PDFs, checked by the librarian. Read them here on any device, or share your own.": "Kitobxonlar PDF qilib ulashgan, kutubxonachi tekshirgan kitoblar. Istalgan qurilmada shu yerda o‘qing yoki o‘zingiz ham kitob qo‘shing.",
+  "Choose a genre.": "Janrni tanlang.",
+  "Choose the PDF file": "PDF faylni tanlang",
+  "Choose…": "Tanlang…",
+  "Click again to delete": "O‘chirish uchun yana bosing",
+  "Continue from page {n}": "{n}-sahifadan davom etish",
+  "Delete": "O‘chirish",
+  "English": "Ingliz tili",
+  "Every book readers shared has been checked.": "Kitobxonlar ulashgan hamma kitob tekshirildi.",
+  "File": "Fayl",
+  "For children": "Bolalar uchun",
+  "Genre": "Janr",
+  "Have a good book as a PDF? Share it, and after the librarian checks it the whole school can read it here.": "Yaxshi kitobingiz PDF’da bormi? Ulashing — kutubxonachi tekshirgach, butun maktab shu yerda o‘qiy oladi.",
+  "History": "Tarix",
+  "I may share this book: it is free to share (public domain, the author allows it, or I wrote it). The librarian may turn it down.": "Bu kitobni ulashishga haqqim bor: u erkin tarqatiladi (mualliflik muddati o‘tgan, muallif ruxsat bergan yoki o‘zim yozganman). Kutubxonachi uni qabul qilmasligi mumkin.",
+  "Languages": "Tillar",
+  "Librarian:": "Kutubxonachi:",
+  "Make public": "Ochiq qilish",
+  "No books in this genre yet": "Bu janrda hali kitob yo‘q",
+  "No online books yet": "Hali onlayn kitob yo‘q",
+  "Not accepted": "Qabul qilinmadi",
+  "Nothing found for “{q}”": "“{q}” bo‘yicha hech narsa topilmadi",
+  "Nothing here": "Bu yer bo‘sh",
+  "Nothing waiting": "Kutayotgan kitob yo‘q",
+  "Online": "Onlayn",
+  "Online book deleted": "Onlayn kitob o‘chirildi",
+  "Online book made public": "Onlayn kitob ochiq qilindi",
+  "Online book shared": "Onlayn kitob ulashildi",
+  "Online book turned down": "Onlayn kitob qabul qilinmadi",
+  "Online books": "Onlayn kitoblar",
+  "Online books need the library server": "Onlayn kitoblar uchun kutubxona serveri kerak",
+  "Open the site from its internet address to read and share books.": "Kitob o‘qish va ulashish uchun saytni internet manzilidan oching.",
+  "Other": "Boshqa",
+  "Other language": "Boshqa til",
+  "PDF file": "PDF fayl",
+  "PDF, up to {n} MB. Fields marked * are needed.": "PDF, {n} MB gacha. * belgili maydonlar majburiy.",
+  "Pages": "Sahifalar",
+  "Public": "Ochiq",
+  "Publish": "Joylash",
+  "Readers share PDFs here. Open each one before making it public: only books that are free to share (public domain, or the author allows it) should go on the shelf.": "Kitobxonlar PDF’larni shu yerga yuboradi. Ochiq qilishdan oldin har birini ochib ko‘ring: javonga faqat erkin tarqatiladigan kitoblar (mualliflik muddati o‘tgan yoki muallif ruxsat bergan) qo‘yilsin.",
+  "Reason:": "Sabab:",
+  "Religion": "Din",
+  "Removed.": "Olib tashlandi.",
+  "School subjects": "Maktab fanlari",
+  "Science": "Fan",
+  "Search online books": "Onlayn kitoblarni qidirish",
+  "Search online books: title, author, topic": "Onlayn kitob qidiring: nomi, muallifi, mavzusi",
+  "Self-development": "O‘zini rivojlantirish",
+  "Send": "Yuborish",
+  "Send to the librarian": "Kutubxonachiga yuborish",
+  "Sent to the librarian!": "Kutubxonachiga yuborildi!",
+  "Share a book": "Kitob ulashish",
+  "Share another book": "Yana kitob ulashish",
+  "Share the first book": "Birinchi kitobni ulashing",
+  "Shared by": "Ulashgan",
+  "Show all": "Hammasini ko‘rsatish",
+  "Show more": "Yana ko‘rsatish",
+  "Sign in again, then try once more.": "Qayta kiring va yana urinib ko‘ring.",
+  "Sign in first, then share your book.": "Avval kiring, keyin kitobingizni ulashing.",
+  "Sign in to read": "O‘qish uchun kiring",
+  "Society": "Jamiyat",
+  "Take off the shelf": "Javondan olish",
+  "Taken off the shelf.": "Javondan olindi.",
+  "That did not work. Check the internet and try again.": "Bo‘lmadi. Internetni tekshirib, yana urinib ko‘ring.",
+  "That is 10 books for today. Share the rest tomorrow.": "Bugun uchun 10 ta kitob bo‘ldi. Qolganini ertaga ulashing.",
+  "The PDF is larger than 50 MB.": "PDF 50 MB dan katta.",
+  "The book could not be sent. Check the internet and try again.": "Kitob yuborilmadi. Internetni tekshirib, yana urinib ko‘ring.",
+  "The book is public": "Kitob ochiq qilindi",
+  "The file did not arrive. Try again.": "Fayl yetib kelmadi. Yana urinib ko‘ring.",
+  "The librarian checks each book before it is public. This usually takes a day or two.": "Har bir kitobni kutubxonachi tekshiradi, keyin u ochiq bo‘ladi. Odatda bir-ikki kun oladi.",
+  "The online shelf is full. Ask the librarian.": "Onlayn javon to‘lgan. Kutubxonachiga murojaat qiling.",
+  "The year should be a number like 2024.": "Yil 2024 kabi son bo‘lsin.",
+  "This book is no longer there.": "Bu kitob endi yo‘q.",
+  "Tick the box to confirm you may share this book.": "Bu kitobni ulasha olishingizni tasdiqlash uchun belgini qo‘ying.",
+  "Try another word, or share the book yourself.": "Boshqa so‘z bilan qidiring yoki kitobni o‘zingiz ulashing.",
+  "Turn down": "Rad etish",
+  "Turned down. The reader will see it.": "Rad etildi. Kitobxon buni ko‘radi.",
+  "Type the title of the book.": "Kitob nomini yozing.",
+  "Type who wrote the book.": "Kitobni kim yozganini kiriting.",
+  "Uzbek literature": "O‘zbek adabiyoti",
+  "Waiting": "Kutmoqda",
+  "Waiting for the librarian": "Kutubxonachi tekshiruvida",
+  "What is it about? Who would like it?": "Nima haqida? Kimga yoqadi?",
+  "Why? The reader sees this (optional)": "Nega? Kitobxon buni ko‘radi (ixtiyoriy)",
+  "World literature": "Jahon adabiyoti",
+  "Year": "Yil",
+  "Year (optional)": "Yil (ixtiyoriy)",
+  "You already have 5 books waiting for the librarian. Wait until they are checked.": "Sizda kutubxonachi tekshiruvini kutayotgan 5 ta kitob bor. Ular tekshirilguncha kuting.",
+  "e.g. Abdulla Qodiriy": "masalan, Abdulla Qodiriy",
+  "or drag it here": "yoki shu yerga sudrab tashlang",
+  "{n} books": "{n} ta kitob",
+  "{n} pages": "{n} sahifa",
+  "“{title}” is on the Online books shelf now.": "“{title}” endi Onlayn kitoblar javonida.",
+  "“{title}” is public now.": "“{title}” endi hammaga ochiq.",
+  "“{title}” will appear on the shelf after the librarian checks it. You can follow it under “Books I shared”.": "“{title}” kutubxonachi tekshirgach javonda paydo bo‘ladi. Holatini “Men ulashgan kitoblar” bo‘limida kuzatib boring.",
   "Staff member": "Xodim",
   "days": "kun",
   "times": "marta",
@@ -3009,6 +3234,110 @@ const UZ = {
 };
 // Russian: counted nouns are short forms (дн., кн., экз.), because the page cannot change a word's ending after a number.
 const RU = {
+  "A few words about it (optional)": "Пара слов о книге (необязательно)",
+  "About the book": "О книге",
+  "Add an online book": "Добавить онлайн-книгу",
+  "Added at the desk": "Добавил библиотекарь",
+  "Arts": "Искусство",
+  "Author": "Автор",
+  "Book and file deleted.": "Книга и файл удалены.",
+  "Books I shared": "Книги, которыми я поделился",
+  "Books readers share appear here.": "Здесь появятся книги, которыми делятся читатели.",
+  "Books readers shared as PDFs, checked by the librarian. Read them here on any device, or share your own.": "Книги в PDF, которыми поделились читатели и которые проверил библиотекарь. Читайте здесь на любом устройстве или добавьте свою.",
+  "Choose a genre.": "Выберите жанр.",
+  "Choose the PDF file": "Выберите PDF-файл",
+  "Choose…": "Выберите…",
+  "Click again to delete": "Нажмите ещё раз, чтобы удалить",
+  "Continue from page {n}": "Продолжить со страницы {n}",
+  "Delete": "Удалить",
+  "English": "Английский",
+  "Every book readers shared has been checked.": "Все книги читателей проверены.",
+  "File": "Файл",
+  "For children": "Детям",
+  "Genre": "Жанр",
+  "Have a good book as a PDF? Share it, and after the librarian checks it the whole school can read it here.": "Есть хорошая книга в PDF? Поделитесь ею — после проверки библиотекарем её сможет читать вся школа.",
+  "History": "История",
+  "I may share this book: it is free to share (public domain, the author allows it, or I wrote it). The librarian may turn it down.": "Я вправе делиться этой книгой: она свободна для распространения (общественное достояние, автор разрешил или я её автор). Библиотекарь может её отклонить.",
+  "Languages": "Языки",
+  "Librarian:": "Библиотекарь:",
+  "Make public": "Опубликовать",
+  "No books in this genre yet": "В этом жанре пока нет книг",
+  "No online books yet": "Онлайн-книг пока нет",
+  "Not accepted": "Отклонена",
+  "Nothing found for “{q}”": "По запросу «{q}» ничего не найдено",
+  "Nothing here": "Здесь пусто",
+  "Nothing waiting": "Ничего не ждёт проверки",
+  "Online": "Онлайн",
+  "Online book deleted": "Онлайн-книга удалена",
+  "Online book made public": "Онлайн-книга опубликована",
+  "Online book shared": "Добавлена онлайн-книга",
+  "Online book turned down": "Онлайн-книга отклонена",
+  "Online books": "Онлайн-книги",
+  "Online books need the library server": "Для онлайн-книг нужен сервер библиотеки",
+  "Open the site from its internet address to read and share books.": "Откройте сайт по его интернет-адресу, чтобы читать и добавлять книги.",
+  "Other": "Другое",
+  "Other language": "Другой язык",
+  "PDF file": "PDF-файл",
+  "PDF, up to {n} MB. Fields marked * are needed.": "PDF, до {n} МБ. Поля со * обязательны.",
+  "Pages": "Страниц",
+  "Public": "Опубликована",
+  "Publish": "Опубликовать",
+  "Readers share PDFs here. Open each one before making it public: only books that are free to share (public domain, or the author allows it) should go on the shelf.": "Сюда читатели присылают PDF. Перед публикацией откройте каждую: на полку должны попадать только свободные книги (общественное достояние или с разрешения автора).",
+  "Reason:": "Причина:",
+  "Religion": "Религия",
+  "Removed.": "Удалено.",
+  "School subjects": "Школьные предметы",
+  "Science": "Наука",
+  "Search online books": "Поиск онлайн-книг",
+  "Search online books: title, author, topic": "Поиск онлайн-книг: название, автор, тема",
+  "Self-development": "Саморазвитие",
+  "Send": "Отправка",
+  "Send to the librarian": "Отправить библиотекарю",
+  "Sent to the librarian!": "Отправлено библиотекарю!",
+  "Share a book": "Поделиться книгой",
+  "Share another book": "Добавить ещё книгу",
+  "Share the first book": "Добавить первую книгу",
+  "Shared by": "Поделился",
+  "Show all": "Показать все",
+  "Show more": "Показать ещё",
+  "Sign in again, then try once more.": "Войдите снова и попробуйте ещё раз.",
+  "Sign in first, then share your book.": "Сначала войдите, затем поделитесь книгой.",
+  "Sign in to read": "Войдите, чтобы читать",
+  "Society": "Общество",
+  "Take off the shelf": "Снять с полки",
+  "Taken off the shelf.": "Снято с полки.",
+  "That did not work. Check the internet and try again.": "Не получилось. Проверьте интернет и попробуйте снова.",
+  "That is 10 books for today. Share the rest tomorrow.": "На сегодня это 10 книг. Остальные добавьте завтра.",
+  "The PDF is larger than 50 MB.": "PDF больше 50 МБ.",
+  "The book could not be sent. Check the internet and try again.": "Книгу не удалось отправить. Проверьте интернет и попробуйте снова.",
+  "The book is public": "Книга опубликована",
+  "The file did not arrive. Try again.": "Файл не дошёл. Попробуйте снова.",
+  "The librarian checks each book before it is public. This usually takes a day or two.": "Библиотекарь проверяет каждую книгу перед публикацией. Обычно это день-два.",
+  "The online shelf is full. Ask the librarian.": "Онлайн-полка заполнена. Обратитесь к библиотекарю.",
+  "The year should be a number like 2024.": "Год должен быть числом, например 2024.",
+  "This book is no longer there.": "Этой книги больше нет.",
+  "Tick the box to confirm you may share this book.": "Отметьте галочку, что вы вправе делиться этой книгой.",
+  "Try another word, or share the book yourself.": "Попробуйте другое слово или добавьте книгу сами.",
+  "Turn down": "Отклонить",
+  "Turned down. The reader will see it.": "Отклонено. Читатель это увидит.",
+  "Type the title of the book.": "Введите название книги.",
+  "Type who wrote the book.": "Укажите автора книги.",
+  "Uzbek literature": "Узбекская литература",
+  "Waiting": "Ждут",
+  "Waiting for the librarian": "На проверке у библиотекаря",
+  "What is it about? Who would like it?": "О чём она? Кому понравится?",
+  "Why? The reader sees this (optional)": "Почему? Читатель это увидит (необязательно)",
+  "World literature": "Мировая литература",
+  "Year": "Год",
+  "Year (optional)": "Год (необязательно)",
+  "You already have 5 books waiting for the librarian. Wait until they are checked.": "У вас уже 5 книг ждут проверки. Подождите, пока их проверят.",
+  "e.g. Abdulla Qodiriy": "например, Абдулла Кадыри",
+  "or drag it here": "или перетащите сюда",
+  "{n} books": "Книг: {n}",
+  "{n} pages": "{n} стр.",
+  "“{title}” is on the Online books shelf now.": "«{title}» теперь на полке онлайн-книг.",
+  "“{title}” is public now.": "«{title}» теперь доступна всем.",
+  "“{title}” will appear on the shelf after the librarian checks it. You can follow it under “Books I shared”.": "«{title}» появится на полке после проверки библиотекарем. Следите за ней в разделе «Книги, которыми я поделился».",
   "Staff member": "Сотрудник",
   "days": "дней",
   "times": "раз",
@@ -5211,12 +5540,300 @@ function ebookShelves() {
   setHtml(cat, bd.filter === 'PDF' ? `<section class="aushelf"><div class="augrid">${all.map(ebookCard).join('')}</div></section>` : '');
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-ebook-all]')) { bd.filter = 'PDF'; const go = $('[data-go="catalog"]'); if (go) go.click(); } });
+// ================================================================ Online books: any reader shares a PDF (title, author, a few words); the librarian checks it; then everyone reads it here
+const olBooks = [];   // the library's list: at the desk every book, on the readers' side only the public ones
+const OL_GENRES = [['uzlit', 'Uzbek literature'], ['world', 'World literature'], ['kids', 'For children'], ['science', 'Science'], ['history', 'History'], ['school', 'School subjects'], ['english', 'English'], ['lang', 'Languages'], ['self', 'Self-development'], ['arts', 'Arts'], ['society', 'Society'], ['religion', 'Religion'], ['other', 'Other']];
+const OL_LANGS = [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English'], ['other', 'Other language']];
+const OL_HUE = { uzlit: [196, 38], world: [222, 262], kids: [28, 340], science: [168, 205], history: [24, 44], school: [212, 190], english: [350, 12], lang: [262, 292], self: [146, 88], arts: [312, 344], society: [200, 236], religion: [44, 152], other: [218, 240] };
+const ol = { q: '', g: 'ALL', limit: 24, mine: [], mineFor: null, busy: null, file: null, pages: 0, dq: '', df: 'pending' };
+const olGenre = (k) => t((OL_GENRES.find((g) => g[0] === k) || OL_GENRES[OL_GENRES.length - 1])[1]);
+const olLang = (k) => { const x = OL_LANGS.find((g) => g[0] === k); return x ? (k === 'other' ? t(x[1]) : x[1]) : ''; };
+const olPseudo = (o) => ({ id: o.id, title: o.title, author: o.author, ebook: { v: o.v, size: o.size } });   // what the PDF reader needs: it keeps the page and an offline copy under this id
+const olHash = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
+const olIco = {
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+};
+/** A cover drawn from the book itself: the colour of its genre, the title set like a real one, the author at the foot. */
+function olCover(o, big) {
+  const [a, b] = OL_HUE[o.genre] || OL_HUE.other, h = olHash(o.id), shift = (h % 24) - 12, pat = h % 4;
+  const len = [...o.title].length, size = len > 60 ? 'xs' : len > 34 ? 's' : len > 16 ? 'm' : 'l';
+  return `<span class="olcv p${pat}${big ? ' big' : ''}" style="--o1:${a + shift};--o2:${b + shift}" aria-hidden="true"><i class="olcv-sp"></i><i class="olcv-pt"></i>
+    <span class="olcv-top">${esc(olGenre(o.genre))}</span><span class="olcv-tt ${size}">${esc(o.title)}</span><i class="olcv-rule"></i><span class="olcv-au">${esc(o.author)}</span></span>`;
+}
+const olWho = (o) => { const p = o.by && studentById(o.by); return p ? p.name : ''; };
+function olCard(o) {
+  const pr = rdPosGet(olPseudo(o)), meta = pr && pr.n ? t('Page {a} of {b}', { a: pr.page, b: pr.n }) : [o.pages && t('{n} pages', { n: o.pages }), olLang(o.lang)].filter(Boolean).join(' · ');
+  return `<button type="button" class="aucard olcard" data-ol-view="${esc(o.id)}" aria-label="${esc(`${o.title}, ${o.author}`)}">
+    <span class="aucard-cv">${olCover(o)}<span class="aucard-play read">${rdIco.book}</span></span>
+    <span class="aucard-tx"><b>${esc(o.title)}</b><small>${esc(o.author)}</small><small class="aucard-meta">${esc(meta)}</small>${pr && pr.n > 1 ? `<i class="aucard-bar"><i style="width:${Math.round(((pr.page - 1) / (pr.n - 1)) * 100)}%"></i></i>` : ''}</span></button>`;
+}
+const olStatus = (o) => (o.status === 'approved' ? `<span class="pill ok">${t('Public')}</span>` : o.status === 'rejected' ? `<span class="pill bad">${t('Not accepted')}</span>` : `<span class="pill warn">${t('Waiting for the librarian')}</span>`);
+const olPublic = () => olBooks.filter((o) => o.status === 'approved');
+const olMatch = (o, k) => !k || norm(`${o.title} ${o.author} ${o.desc || ''} ${olGenre(o.genre)}`).includes(k);
+/** The readers' page: search, genres, the reader's own books, and the shelf. */
+function olRender() {
+  const sec = $('#view-online'); if (!sec) return;
+  const add = $('#ol-add-n'); if (add) add.textContent = t('Add a book');
+  if (!ebookOn()) { setHtml($('#ol-genres'), ''); setHtml($('#ol-mine'), ''); setHtml($('#ol-body'), `<div class="olz">${olIco.globe}<h3>${t('Online books need the library server')}</h3><p>${t('Open the site from its internet address to read and share books.')}</p></div>`); return; }
+  const all = olPublic(), k = norm(ol.q);
+  const present = OL_GENRES.filter(([g]) => all.some((o) => o.genre === g));
+  if (ol.g !== 'ALL' && !present.some(([g]) => g === ol.g)) ol.g = 'ALL';
+  setHtml($('#ol-genres'), present.length > 1 ? [['ALL', t('All')], ...present.map(([g, l]) => [g, t(l)])].map(([g, l]) => `<button type="button" class="chip solid" data-ol-g="${g}" aria-pressed="${ol.g === g}">${esc(l)}${g === 'ALL' ? ` <span class="ol-n">${all.length}</span>` : ''}</button>`).join('') : '');
+  // the reader's own books, with where each one stands
+  if (me && me.token && ol.mineAsked !== me.id && !viewAs && current === 'online') { ol.mineAsked = me.id; setTimeout(olPullMine, 0); }
+  const mine = me && ol.mineFor === me.id ? ol.mine : [];
+  setHtml($('#ol-mine'), mine.length ? `<section class="ol-mine panel"><div class="sec-head"><div><h2>${t('Books I shared')}</h2><p>${t('The librarian checks each book before it is public. This usually takes a day or two.')}</p></div></div>
+    <ul class="ol-mine-list">${mine.map((o) => `<li class="ol-mrow">${olCover(o)}<div class="ol-mtx"><b>${esc(o.title)}</b><small>${esc(o.author)} · ${fmtDate(String(o.at).slice(0, 10))}</small>${olStatus(o)}${o.status === 'rejected' && o.note ? `<small class="ol-note">${t('Librarian:')} ${esc(o.note)}</small>` : ''}</div>
+      <div class="ol-mact"><button type="button" class="btn small" data-ol-read="${esc(o.id)}">${t('Open')}</button>${o.status !== 'approved' ? `<button type="button" class="btn small quiet" data-ol-drop="${esc(o.id)}">${o.status === 'rejected' ? t('Remove') : t('Withdraw')}</button>` : ''}</div></li>`).join('')}</ul></section>` : '');
+  const rows = all.filter((o) => (ol.g === 'ALL' || o.genre === ol.g) && olMatch(o, k));
+  if (!all.length) {
+    setHtml($('#ol-body'), `<div class="olz big"><div class="olz-ic">${olIco.up}</div><h3>${t('No online books yet')}</h3><p>${t('Have a good book as a PDF? Share it, and after the librarian checks it the whole school can read it here.')}</p><button type="button" class="btn primary" data-ol-add>${olIco.plus}${t('Share the first book')}</button></div>`);
+    return;
+  }
+  if (!rows.length) {
+    setHtml($('#ol-body'), `<div class="olz"><h3>${ol.q ? t('Nothing found for “{q}”', { q: esc(ol.q) }) : t('No books in this genre yet')}</h3><p>${t('Try another word, or share the book yourself.')}</p><div class="actions" style="justify-content:center"><button type="button" class="btn" data-ol-clear>${t('Show all')}</button><button type="button" class="btn primary" data-ol-add>${olIco.plus}${t('Add a book')}</button></div></div>`);
+    return;
+  }
+  const fresh = !k && ol.g === 'ALL' ? [...rows].sort((x, y) => (x.at < y.at ? 1 : -1)) : rows;
+  const shown = fresh.slice(0, ol.limit);
+  setHtml($('#ol-body'), `<p class="hint ol-count">${t('{n} books', { n: rows.length })}</p><div class="augrid ol-grid">${shown.map(olCard).join('')}</div>${rows.length > shown.length ? `<div class="more"><button type="button" class="btn" data-ol-more>${t('Show more')}</button></div>` : ''}`);
+}
+/** The reader's own books, waiting ones included: they are not in the public copy of the library. */
+async function olPullMine() {
+  if (!API || !me || !me.token || viewAs) { ol.mine = []; ol.mineFor = null; return; }
+  try {
+    const res = await fetch(`${API}/online?op=mine`, { headers: { authorization: `Reader ${me.token}` }, cache: 'no-store' });
+    if (!res.ok) return;
+    const d = await res.json(); ol.mine = Array.isArray(d.mine) ? d.mine : []; ol.mineFor = me.id; olRender();
+  } catch (_) { /* shown next time */ }
+}
+/** Open one online book: a signed link from the server, then the reader inside the site (or a copy already on this device). */
+async function olRead(o, opener, desk) {
+  const auth = desk ? (remote.token ? { authorization: `Bearer ${remote.token}` } : null) : ebookAuth();
+  if (!auth) { openSignin(); return; }
+  const b = olPseudo(o), local = await offGet(offKey.pdf(b));
+  if (local) { if (!(await rdOpen(b, local, opener))) window.open(URL.createObjectURL(local), '_blank', 'noopener'); return; }
+  try {
+    const res = await fetch(`${API}/online?id=${encodeURIComponent(o.id)}`, { headers: auth, cache: 'no-store' });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.url) return toast(res.status === 401 ? t('Sign in again to read the PDF.') : res.status === 404 ? t('This book is no longer there.') : t('The PDF could not be opened right now. Try again in a minute.'));
+    if (!(await rdOpen(b, d.url, opener))) window.open(d.url, '_blank', 'noopener');
+  } catch (_) { toast(t('The PDF could not be opened right now. Try again in a minute.')); }
+}
+const olFind = (id) => olBooks.find((o) => o.id === id) || ol.mine.find((o) => o.id === id);
+/** A book opened from the shelf: its cover, what it is about, who shared it, and Read. */
+function olView(o, opener) {
+  if (!$('#ol-view')) {
+    document.body.insertAdjacentHTML('beforeend', '<dialog id="ol-view" class="ol-dlg" aria-labelledby="olv-h"><div id="olv-body"></div></dialog>');
+    $('#ol-view').addEventListener('click', (e) => { if (e.target.closest('[data-signin]')) $('#ol-view').close(); else if (e.target === e.currentTarget || e.target.closest('[data-olv-close]')) olClose($('#ol-view')); });
+  }
+  const who = olWho(o), pr = rdPosGet(olPseudo(o)), signed = !!ebookAuth();
+  const facts = [[t('Genre'), olGenre(o.genre)], [t('Language'), olLang(o.lang)], o.year && [t('Year'), String(o.year)], o.pages && [t('Pages'), String(o.pages)], [t('File'), `PDF · ${fmtSize(o.size || 0)}`], who && [t('Shared by'), who]].filter(Boolean);
+  $('#olv-body').innerHTML = `<button type="button" class="rd-ib olv-x" data-olv-close aria-label="${t('Close')}">${olIco.no}</button>
+    <div class="olv"><div class="olv-cv">${olCover(o, true)}</div><div class="olv-tx"><h2 id="olv-h">${esc(o.title)}</h2><p class="olv-au">${esc(o.author)}</p>
+      <dl class="olv-facts">${facts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      ${o.desc ? `<p class="olv-desc">${esc(o.desc)}</p>` : ''}
+      <div class="actions">${signed ? `<button type="button" class="btn primary" data-ol-read="${esc(o.id)}">${rdIco.book}${pr && pr.page > 1 ? t('Continue from page {n}', { n: pr.page }) : t('Read')}</button>` : `<button type="button" class="btn primary" data-signin>${t('Sign in to read')}</button>`}</div></div></div>`;
+  ol.viewOpener = opener || null;
+  $('#ol-view').showModal();
+}
+/** Dialogs leave with a short fade instead of vanishing. */
+function olClose(dlg) {
+  if (!dlg || !dlg.open) return;
+  dlg.classList.add('out');
+  setTimeout(() => { dlg.classList.remove('out'); dlg.close(); }, 150);
+}
+// ---------------------------------------------------------------- sharing a book
+function olAddOpen(desk) {
+  if (!ebookOn()) return toast(t('Online books need the library server'));
+  if (!desk && !(me && me.token)) { openSignin(); toast(t('Sign in first, then share your book.')); return; }
+  if (!$('#ol-dlg')) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog id="ol-dlg" class="ol-dlg ol-add" aria-labelledby="ola-h"><form id="ola-form" novalidate></form></dialog>`);
+    const dlg = $('#ol-dlg');
+    dlg.addEventListener('cancel', (e) => { if (ol.busy) e.preventDefault(); });
+    dlg.addEventListener('click', (e) => {
+      if (e.target.closest('[data-ola-close]') && !ol.busy) olClose(dlg);
+      if (e.target.closest('[data-ola-another]')) olAddOpen(dlg.dataset.desk === '1');
+      if (e.target.closest('[data-ola-swap]')) { ol.file = null; ol.pages = 0; olAddPaint(); }
+    });
+    dlg.addEventListener('change', (e) => { if (e.target.id === 'ola-file' && e.target.files[0]) olPick(e.target.files[0]); });
+    dlg.addEventListener('dragover', (e) => { const z = e.target.closest('.ol-drop'); if (z) { e.preventDefault(); z.classList.add('over'); } });
+    dlg.addEventListener('dragleave', (e) => { const z = e.target.closest('.ol-drop'); if (z) z.classList.remove('over'); });
+    dlg.addEventListener('drop', (e) => { const z = e.target.closest('.ol-drop'); if (!z) return; e.preventDefault(); z.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) olPick(f); });
+    $('#ola-form').addEventListener('submit', (e) => { e.preventDefault(); olSend(); });
+  }
+  const dlg = $('#ol-dlg'); dlg.dataset.desk = desk ? '1' : '0';
+  ol.file = null; ol.pages = 0; ol.busy = null; ol.done = null; ol.draft = { title: '', author: '', genre: '', lang: 'uz', year: '', desc: '', rights: false };
+  olAddPaint(); if (!dlg.open) dlg.showModal();
+}
+function olAddPaint() {
+  const f = $('#ola-form'), d = ol.draft, desk = $('#ol-dlg').dataset.desk === '1';
+  if (ol.done) {
+    f.innerHTML = `<div class="ola-done"><div class="olz-ic ok">${olIco.ok}</div><h2 id="ola-h">${desk ? t('The book is public') : t('Sent to the librarian!')}</h2>
+      <p>${desk ? t('“{title}” is on the Online books shelf now.', { title: esc(ol.done.title) }) : t('“{title}” will appear on the shelf after the librarian checks it. You can follow it under “Books I shared”.', { title: esc(ol.done.title) })}</p>
+      <div class="actions" style="justify-content:center"><button type="button" class="btn" data-ola-another>${t('Share another book')}</button><button type="button" class="btn primary" data-ola-close>${t('Done')}</button></div></div>`;
+    return;
+  }
+  const busy = ol.busy, steps = [t('PDF file'), t('About the book'), t('Send')], at = !ol.file ? 0 : busy ? 2 : 1;
+  const opt = (list, cur) => list.map(([k, l]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(k === 'other' || list === OL_GENRES ? t(l) : l)}</option>`).join('');
+  f.innerHTML = `<header class="ola-head"><div><h2 id="ola-h">${desk ? t('Add an online book') : t('Share a book')}</h2><p class="hint">${t('PDF, up to {n} MB. Fields marked * are needed.', { n: EBOOK_MB })}</p></div><button type="button" class="rd-ib" data-ola-close aria-label="${t('Close')}"${busy ? ' disabled' : ''}>${olIco.no}</button></header>
+    <ol class="ola-steps" aria-hidden="true">${steps.map((s, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><i>${i < at ? olIco.ok : i + 1}</i><span>${s}</span></li>`).join('')}</ol>
+    ${ol.file ? `<div class="ol-file">${olIco.file}<div><b>${esc(ol.file.name)}</b><small>${fmtSize(ol.file.size)}${ol.pages ? ` · ${t('{n} pages', { n: ol.pages })}` : ''}</small></div>${busy ? '' : `<button type="button" class="btn small quiet" data-ola-swap>${t('Change')}</button>`}</div>`
+      : `<label class="ol-drop" for="ola-file"><span class="ol-drop-ic">${olIco.up}</span><b>${t('Choose the PDF file')}</b><small>${t('or drag it here')}</small><input type="file" id="ola-file" accept="application/pdf,.pdf" class="vh"></label>`}
+    <fieldset class="ola-fields"${ol.file && !busy ? '' : ' disabled'}>
+      <div class="ola-grid">
+        <div class="wide"><label class="field-label" for="ola-title">${t('Title')} *</label><input class="ctl" id="ola-title" maxlength="140" autocomplete="off" value="${esc(d.title)}" required></div>
+        <div class="wide"><label class="field-label" for="ola-author">${t('Author')} *</label><input class="ctl" id="ola-author" maxlength="90" autocomplete="off" value="${esc(d.author)}" placeholder="${t('e.g. Abdulla Qodiriy')}" required></div>
+        <div><label class="field-label" for="ola-genre">${t('Genre')} *</label><select class="ctl" id="ola-genre" required><option value="">${t('Choose…')}</option>${opt(OL_GENRES, d.genre)}</select></div>
+        <div><label class="field-label" for="ola-lang">${t('Language')}</label><select class="ctl" id="ola-lang">${opt(OL_LANGS, d.lang)}</select></div>
+        <div><label class="field-label" for="ola-year">${t('Year (optional)')}</label><input class="ctl" id="ola-year" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(d.year)}" placeholder="2024"></div>
+        <div class="wide"><label class="field-label" for="ola-desc">${t('A few words about it (optional)')}</label><textarea class="ctl" id="ola-desc" rows="3" maxlength="600" placeholder="${t('What is it about? Who would like it?')}">${esc(d.desc)}</textarea></div>
+      </div>
+      ${desk ? '' : `<label class="ola-rights"><input type="checkbox" id="ola-rights"${d.rights ? ' checked' : ''}><span>${t('I may share this book: it is free to share (public domain, the author allows it, or I wrote it). The librarian may turn it down.')}</span></label>`}
+    </fieldset>
+    ${busy ? `<div class="ola-prog" role="status"><div class="ola-bar"><i style="width:${busy.pct}%"></i></div><span>${busy.pct < 100 ? t('Uploading… {n}%', { n: busy.pct }) : t('Saving…')}</span></div>` : ''}
+    <p class="field-msg" id="ola-msg" role="alert"></p>
+    <div class="actions"><button class="btn primary" type="submit"${ol.file && !busy ? '' : ' disabled'}>${desk ? t('Publish') : t('Send to the librarian')}</button><button class="btn" type="button" data-ola-close${busy ? ' disabled' : ''}>${t('Cancel')}</button></div>`;
+  const calm = () => { const m = $('#ola-msg'); if (m && m.dataset.kind === 'error') { m.textContent = ''; m.dataset.kind = ''; } };
+  f.querySelectorAll('input:not([type=file]):not([type=checkbox]), select, textarea').forEach((el) => el.addEventListener('input', () => { ol.draft[el.id.slice(4)] = el.value; calm(); }));
+  const r = $('#ola-rights'); if (r) r.addEventListener('change', () => { ol.draft.rights = r.checked; calm(); });
+  if (ol.file && !busy && !d.title) setTimeout(() => { const el = $('#ola-title'); if (el) el.focus(); }, 60);
+}
+/** A file was chosen: is it a PDF, is it small enough; the title is guessed from its name and the pages are counted. */
+async function olPick(file) {
+  const msg = (s) => { const m = $('#ola-msg'); if (m) { m.textContent = s; m.dataset.kind = 'error'; } };
+  if (file.size > EBOOK_MB * 1048576) return msg(t('The PDF is larger than {n} MB.', { n: EBOOK_MB }));
+  if (file.size < 100) return msg(t('That file is not a PDF.'));
+  const head = new Uint8Array(await file.slice(0, 1024).arrayBuffer()); let text = ''; head.forEach((c) => { text += String.fromCharCode(c); });
+  if (!text.includes('%PDF-')) return msg(t('That file is not a PDF.'));
+  ol.file = file; ol.pages = 0;
+  if (!ol.draft.title) ol.draft.title = file.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+  olAddPaint();
+  try {   // counting pages reads the whole file in this browser; a big book may take a moment, and nothing waits for it
+    const lib = await rdLib(), pdf = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    if (ol.file === file) { ol.pages = pdf.numPages; if (!ol.busy) { const s = $('#ol-dlg .ol-file small'); if (s) s.textContent = `${fmtSize(file.size)} · ${t('{n} pages', { n: ol.pages })}`; } }
+    pdf.destroy();
+  } catch (_) { /* a PDF the reader cannot count still goes up */ }
+}
+/** Check the form, send the file straight to storage, then describe it to the library. */
+async function olSend() {
+  if (ol.busy || !ol.file) return;
+  const desk = $('#ol-dlg').dataset.desk === '1', d = ol.draft, m = $('#ola-msg');
+  const bad = (s, id) => { m.textContent = s; m.dataset.kind = 'error'; const el = $(`#${id}`); if (el) el.focus(); };
+  d.title = d.title.trim(); d.author = d.author.trim();
+  if (!d.title) return bad(t('Type the title of the book.'), 'ola-title');
+  if (!d.author) return bad(t('Type who wrote the book.'), 'ola-author');
+  if (!d.genre) return bad(t('Choose a genre.'), 'ola-genre');
+  const year = d.year.trim() ? Number(d.year) : 0;
+  if (d.year.trim() && !(Number.isInteger(year) && year > 0 && year <= new Date().getFullYear() + 1)) return bad(t('The year should be a number like 2024.'), 'ola-year');
+  if (!desk && !d.rights) return bad(t('Tick the box to confirm you may share this book.'), 'ola-rights');
+  const auth = desk ? { authorization: `Bearer ${remote.token}` } : me && me.token ? { authorization: `Reader ${me.token}` } : null;
+  if (!auth) { olClose($('#ol-dlg')); openSignin(); return; }
+  ol.busy = { pct: 0 }; olAddPaint();
+  const fail = (s) => { ol.busy = null; olAddPaint(); const mm = $('#ola-msg'); mm.textContent = s; mm.dataset.kind = 'error'; };
+  let grant;
+  try {
+    const res = await fetch(`${API}/online?op=grant`, { method: 'POST', headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ size: ol.file.size }) });
+    grant = await res.json().catch(() => ({}));
+    if (!res.ok) return fail(OL_WHY[grant.error] ? t(OL_WHY[grant.error]) : res.status === 401 ? t('Sign in again, then try once more.') : grant.error === 'no-storage' ? t('PDF storage is not connected yet. See the setup steps in the README.') : t('The PDF could not be uploaded. Check the internet and try again.'));
+    await new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest(), form = new FormData();
+      form.append('cacheControl', '3600'); form.append('', ol.file);
+      x.open('PUT', grant.upload);
+      if (grant.key) x.setRequestHeader('apikey', grant.key);
+      x.upload.onprogress = (ev) => { if (!ev.lengthComputable || !ol.busy) return; ol.busy.pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100)); const bar = $('#ol-dlg .ola-bar i'), s = $('#ol-dlg .ola-prog span'); if (bar) bar.style.width = `${ol.busy.pct}%`; if (s) s.textContent = t('Uploading… {n}%', { n: ol.busy.pct }); };
+      x.onload = () => (x.status >= 200 && x.status < 300 ? resolve() : reject(new Error(`upload ${x.status}`)));
+      x.onerror = () => reject(new Error('network'));
+      x.send(form);
+    });
+  } catch (_) { return fail(t('The PDF could not be uploaded. Check the internet and try again.')); }
+  ol.busy.pct = 100; olAddPaint();
+  const item = { v: grant.v, title: d.title, author: d.author, genre: d.genre, lang: d.lang || 'uz', desc: d.desc.trim(), size: ol.file.size, ...(year ? { year } : {}), ...(ol.pages ? { pages: ol.pages } : {}) };
+  if (desk) {   // the librarian's own book is public at once and saved with the library like any other change
+    olBooks.unshift({ ...item, id: `o${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`, at: new Date().toISOString(), status: 'approved' });
+    record('online-add', d.title, d.author); save(); renderAll();
+  } else {
+    const r = await readerStep('/online?op=add', { ...item, rights: true }, () => ({ why: 'net' }));
+    if (r.why) return fail(OL_WHY[r.why] ? t(OL_WHY[r.why]) : r.why === 'auth' ? t('Sign in again, then try once more.') : t('The book could not be sent. Check the internet and try again.'));
+    olPullMine(); renderAll();
+  }
+  ol.busy = null; ol.done = { title: d.title }; olAddPaint();
+}
+const OL_WHY = { 'online-many': 'You already have 5 books waiting for the librarian. Wait until they are checked.', 'online-day': 'That is 10 books for today. Share the rest tomorrow.', 'online-full': 'The online shelf is full. Ask the librarian.', 'online-nofile': 'The file did not arrive. Try again.', wait: 'Too many tries. Wait a few minutes and try again.', size: 'The PDF is larger than 50 MB.' };
+async function olDrop(o, btn) {
+  if (!armed(btn, o.status === 'rejected' ? t('Click again to remove') : t('Click again to withdraw'))) return;
+  const r = await readerStep('/online?op=drop', { id: o.id }, () => ({ why: 'net' }));
+  if (r.why) return toast(t('That did not work. Check the internet and try again.'));
+  ol.mine = ol.mine.filter((x) => x.id !== o.id); renderAll(); toast(t('Removed.'));
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-ol-view],[data-ol-read],[data-ol-add],[data-ol-g],[data-ol-more],[data-ol-clear],[data-ol-drop]'); if (!el) return;
+  if (el.dataset.olAdd !== undefined) return olAddOpen(false);
+  if (el.dataset.olG) { ol.g = el.dataset.olG; ol.limit = 24; return olRender(); }
+  if (el.dataset.olMore !== undefined) { ol.limit += 24; return olRender(); }
+  if (el.dataset.olClear !== undefined) { ol.q = ''; ol.g = 'ALL'; const s = $('#ol-search'); if (s) s.value = ''; return olRender(); }
+  const o = olFind(el.dataset.olView || el.dataset.olRead || el.dataset.olDrop); if (!o) return;
+  if (el.dataset.olView) return olView(o, el);
+  if (el.dataset.olDrop) return olDrop(o, el);
+  if ($('#ol-view') && $('#ol-view').open) $('#ol-view').close();
+  olRead(o, el, false);
+});
+$('#ol-search').addEventListener('input', (e) => { ol.q = e.target.value.trim(); ol.limit = 24; olRender(); });
+$('#olm-search').addEventListener('input', (e) => { ol.dq = e.target.value.trim(); olDeskRender(); });
+// ---------------------------------------------------------------- at the desk: check what readers shared
+function olDeskRender() {
+  const n = olBooks.filter((o) => o.status === 'pending').length, c = $('#olm-count');
+  if (c) { c.hidden = !n; c.textContent = String(n); }
+  const body = $('#olm-body'); if (!body || $('#view-olmod').hidden) return;
+  const k = norm(ol.dq), list = olBooks.filter((o) => (ol.df === 'all' || o.status === ol.df) && olMatch(o, k));
+  const counts = { pending: n, approved: olBooks.filter((o) => o.status === 'approved').length, rejected: olBooks.filter((o) => o.status === 'rejected').length };
+  setHtml($('#olm-filters'), [['pending', t('Waiting')], ['approved', t('Public')], ['rejected', t('Not accepted')], ['all', t('All')]].map(([f, l]) => `<button type="button" class="chip solid" data-olm-f="${f}" aria-pressed="${ol.df === f}">${l}${f !== 'all' ? ` <span class="ol-n">${counts[f]}</span>` : ''}</button>`).join(''));
+  setHtml(body, list.length ? `<ul class="olm-list">${list.map((o) => { const who = o.by ? studentById(o.by) : null; return `<li class="olm-row">${olCover(o)}<div class="olm-tx">
+      <b>${esc(o.title)}</b><small>${esc(o.author)} · ${esc(olGenre(o.genre))} · ${esc(olLang(o.lang))}${o.year ? ` · ${o.year}` : ''}${o.pages ? ` · ${t('{n} pages', { n: o.pages })}` : ''} · ${fmtSize(o.size || 0)}</small>
+      <small>${who ? `${t('Shared by')} <b>${esc(who.name)}</b>${who.no ? ` <span class="mono">${esc(who.no)}</span>` : ''}` : t('Added at the desk')} · ${fmtDateTime(new Date(o.at))}</small>
+      ${o.desc ? `<p class="olm-desc">${esc(o.desc)}</p>` : ''}${olStatus(o)}${o.note ? `<small class="ol-note">${t('Reason:')} ${esc(o.note)}</small>` : ''}
+      ${ol.rejecting === o.id ? `<form class="olm-why" data-olm-why="${esc(o.id)}"><input class="ctl" id="olm-note" maxlength="200" placeholder="${t('Why? The reader sees this (optional)')}" autocomplete="off"><button class="btn small" type="submit">${t('Turn down')}</button><button class="btn small quiet" type="button" data-olm-cancel>${t('Cancel')}</button></form>` : ''}</div>
+      <div class="olm-act"><button type="button" class="btn small" data-olm-open="${esc(o.id)}">${t('Open')}</button>
+        ${o.status !== 'approved' ? `<button type="button" class="btn small ok" data-olm-yes="${esc(o.id)}">${olIco.ok}${t('Make public')}</button>` : `<button type="button" class="btn small" data-olm-hide="${esc(o.id)}">${t('Take off the shelf')}</button>`}
+        ${o.status === 'pending' ? `<button type="button" class="btn small" data-olm-no="${esc(o.id)}">${t('Turn down')}</button>` : ''}
+        <button type="button" class="btn small quiet" data-olm-del="${esc(o.id)}">${t('Delete')}</button></div></li>`; }).join('')}</ul>`
+    : `<div class="olz"><div class="olz-ic">${olIco.ok}</div><h3>${ol.df === 'pending' ? t('Nothing waiting') : t('Nothing here')}</h3><p>${ol.df === 'pending' ? t('Every book readers shared has been checked.') : t('Books readers share appear here.')}</p></div>`);
+}
+const olGone = (v) => fetch(`${API}/online?v=${encodeURIComponent(v)}`, { method: 'DELETE', headers: { authorization: `Bearer ${remote.token}` } }).catch(() => {});
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-olm-f],[data-olm-open],[data-olm-yes],[data-olm-no],[data-olm-hide],[data-olm-del],[data-olm-cancel],[data-olm-add]'); if (!el) return;
+  if (el.dataset.olmAdd !== undefined) return olAddOpen(true);
+  if (el.dataset.olmF) { ol.df = el.dataset.olmF; return olDeskRender(); }
+  if (el.dataset.olmCancel !== undefined) { ol.rejecting = null; return olDeskRender(); }
+  const o = olBooks.find((x) => x.id === (el.dataset.olmOpen || el.dataset.olmYes || el.dataset.olmNo || el.dataset.olmHide || el.dataset.olmDel)); if (!o) return;
+  if (el.dataset.olmOpen) return olRead(o, el, true);
+  if (el.dataset.olmNo) { ol.rejecting = o.id; olDeskRender(); const n = $('#olm-note'); if (n) n.focus(); return; }
+  if (el.dataset.olmYes) { o.status = 'approved'; delete o.note; record('online-yes', o.title, o.author); save(); renderAll(); return toast(t('“{title}” is public now.', { title: o.title })); }
+  if (el.dataset.olmHide) { o.status = 'rejected'; o.note = ''; record('online-no', o.title, 'taken off'); save(); renderAll(); return toast(t('Taken off the shelf.')); }
+  if (el.dataset.olmDel) {
+    if (!armed(el, t('Click again to delete'))) return;
+    olBooks.splice(olBooks.indexOf(o), 1); record('online-del', o.title, o.author); save(); renderAll(); olGone(o.v); toast(t('Book and file deleted.'));
+  }
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('[data-olm-why]'); if (!f) return; e.preventDefault();
+  const o = olBooks.find((x) => x.id === f.dataset.olmWhy); if (!o) return;
+  o.status = 'rejected'; o.note = ($('#olm-note').value || '').trim().slice(0, 200); ol.rejecting = null;
+  record('online-no', o.title, o.note || o.author); save(); renderAll(); toast(t('Turned down. The reader will see it.'));
+});
 // ================================================================ The app on a phone: a bar of sections at the bottom, installing, offline books
 const tbIco = {
   board: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   catalog: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6.500a2 2 0 0 1 1.500 1.500V20a2 2 0 0 0-1.500-1H4zM20 5h-6.500A2 2 0 0 0 12 6.500V20a2 2 0 0 1 1.500-1H20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   listen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="14" width="5" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   ranking: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  online: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9l5 5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V6a1.5 1.5 0 0 1 1-1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 4.5V10h5M8 14h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   me: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.200" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.200" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
   install: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -5230,6 +5847,7 @@ function appShell() {
   $('#tabbar').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tb]'); if (!b) return; const k = b.dataset.tb;
     if (k === 'listen') { bd.filter = 'AUDIO'; show('catalog', false); }
+    else if (k === 'online') show('online', false);
     else if (k === 'me' && !me) { openSignin(); return; }
     else { if (k === 'catalog' && bd.filter === 'AUDIO') bd.filter = 'ALL'; show(k, false); }
     renderAll(); window.scrollTo({ top: 0 });
@@ -5257,7 +5875,7 @@ function paintTabbar() {
   if (!on) return;
   const audio = ebookOn() && books.some((b) => audioTracks(b).length);
   const lit = current === 'catalog' && bd.filter === 'AUDIO' ? 'listen' : current === 'assign' ? 'me' : current;
-  const items = [['board', t('Home')], ['catalog', t('Books')], ...(audio ? [['listen', t('Listen')]] : []), ['ranking', t('Ranking')], ['me', me ? t('My books') : t('Sign in')]];
+  const items = [['board', t('Home')], ['catalog', t('Books')], ...(ebookOn() ? [['online', t('Online')]] : audio ? [['listen', t('Listen')]] : []), ['ranking', t('Ranking')], ['me', me ? t('My books') : t('Sign in')]];
   const html = items.map(([k, label]) => `<button type="button" data-tb="${k}"${k === lit ? ' aria-current="page"' : ''}>${tbIco[k]}<span>${label}</span></button>`).join('');
   if (bar.dataset.html !== html) { bar.dataset.html = html; bar.innerHTML = html; }
 }
@@ -5292,6 +5910,7 @@ async function offTidy() {
   try {
     const c = await caches.open(OFF), keep = new Set();
     books.forEach((b) => { if (b.ebook && b.ebook.v) keep.add(offKey.pdf(b)); audioTracks(b).forEach((x) => keep.add(offKey.au(b, x))); });
+    [...olBooks, ...ol.mine].forEach((o) => keep.add(offKey.pdf(olPseudo(o))));
     for (const req of await c.keys()) { const p = new URL(req.url).pathname; if (!keep.has(p)) await c.delete(req); }
   } catch (_) { /* nothing to tidy */ }
 }
@@ -5605,9 +6224,9 @@ function bulkButton() {
   tb.insertAdjacentHTML('beforeend', `<button class="btn" type="button" id="bulk-open">${t('Add many files')}</button>`);
   $('#bulk-open').addEventListener('click', bulkOpen);
 }
-const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev, settings });
+const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, online: olBooks, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev, settings });
 /** The lists a backup file or a saved copy may carry, old files included (they simply have fewer). */
-const pickData = (d) => ({ settings: d.settings, people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, picRev: d.picRev });
+const pickData = (d) => ({ settings: d.settings, people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, online: d.online, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, picRev: d.picRev });
 const refill = (list, items) => { const next = items.slice(); list.length = 0; for (let i = 0; i < next.length; i++) list.push(next[i]); };
 const validData = (d) => !!d && [d.people, d.books, d.copies, d.loans, d.reservations].every(Array.isArray);
 function applyData(d) {
@@ -5621,6 +6240,7 @@ function applyData(d) {
   refill(requests, Array.isArray(d.requests) ? d.requests : []);
   refill(assignments, Array.isArray(d.assignments) ? d.assignments : []);
   refill(likes, Array.isArray(d.likes) ? d.likes : []);
+  refill(olBooks, Array.isArray(d.online) ? d.online.filter((o) => o && o.id && o.v && o.title) : []);
   refill(activity, Array.isArray(d.log) ? d.log : []);
   reservations.forEach((r, i) => { if (r.id === undefined || r.id === null) r.id = `o${i + 1}`; });
   nextLoanId = d.nextLoanId || loans.reduce((n, l) => Math.max(n, l.id), 0) + 1;
@@ -7569,6 +8189,7 @@ async function readerStep(path, body, local) {
   if (r.status === 401) return { why: 'auth' };
   if (r.status === 429) return { why: path === '/act' ? 'wait' : 'busy' };
   if (r.status === 409 && r.data && HOLD_WHY[r.data.error]) return { why: r.data.error };
+  if (path.startsWith('/online') && r.data && r.data.error && (r.status === 409 || r.status === 400 || r.status === 404)) return { why: r.data.error };
   if (path === '/act' && (r.status === 409 || r.status === 400) && r.data && ACT_WHY[r.data.error]) return { why: r.data.error };
   return { why: r.status === 503 ? 'busy' : 'net' };
 }
@@ -8162,7 +8783,7 @@ const LOG_LABEL = {
   issue: 'Issued', return: 'Returned', extend: 'Loan extended', reserve: 'Reserved on the site', 'hold-cancel': 'Reservation cancelled', 'hold-days': 'Reservation length changed', pic: 'Profile picture changed',
   'renew-ask': 'Asked for more days', 'renew-drop': 'Request withdrawn', 'renew-yes': 'More days approved', 'renew-no': 'More days declined',
   assign: 'Reading set for classes', unassign: 'Class reading removed', 'book-add': 'Book added', 'book-edit': 'Book changed', 'book-del': 'Book removed',
-  feature: 'Featured book changed', cover: 'Cover picture changed', ebook: 'PDF e-book changed', audio: 'Audiobook changed', settings: 'Loan policy changed', copy: 'Copy status changed', 'person-add': 'Person added', 'person-edit': 'Person changed', 'person-del': 'Person removed',
+  feature: 'Featured book changed', cover: 'Cover picture changed', ebook: 'PDF e-book changed', audio: 'Audiobook changed', settings: 'Loan policy changed', 'online-add': 'Online book shared', 'online-yes': 'Online book made public', 'online-no': 'Online book turned down', 'online-del': 'Online book deleted', copy: 'Copy status changed', 'person-add': 'Person added', 'person-edit': 'Person changed', 'person-del': 'Person removed',
   'person-off': 'Card switched off', 'person-on': 'Card switched on', pin: 'Code changed at the desk', 'pin-self': 'Code changed by the reader',
   'loan-del': 'Removed from history', year: 'New school year', data: 'Backup file loaded',
 };
@@ -8522,9 +9143,9 @@ $('#year-up').addEventListener('click', (e) => {
   dataMsg(t('New school year: {a} moved up a class, {b} finished school. Their cards are switched off and their history stays.', { a: plural(up, 'student'), b: plural(left, 'student') }), 'info');
 });
 // ================================================================ shell
-const VIEWS = ['checkout', 'return', 'loans', 'holds', 'titles', 'students', 'roster', 'classread', 'log'];
-const PUBLIC = ['board', 'catalog', 'ranking', 'me', 'assign'];   // what readers see: Home, Books, Ranking, once signed in My books, and for a teacher Class reading
-const MAIN_FIELD = { board: () => $('#home-search') || $('#bd-search'), catalog: () => $('#bd-search'), ranking: () => $('#bd-search'), me: () => $('#bd-search'), holds: () => $('#hd-search'), checkout: () => (co.student ? coEls.copy : coEls.student), return: () => rtInput, loans: () => $('#ln-search'), titles: () => $('#tt-search'), students: () => $('#st-search'), roster: () => $('#rs-search'), assign: () => $('#as-book'), classread: () => $('#cr-book'), log: () => $('#lg-search') };
+const VIEWS = ['checkout', 'return', 'loans', 'holds', 'titles', 'students', 'roster', 'classread', 'olmod', 'log'];
+const PUBLIC = ['board', 'catalog', 'online', 'ranking', 'me', 'assign'];   // what readers see: Home, Books, Ranking, once signed in My books, and for a teacher Class reading
+const MAIN_FIELD = { board: () => $('#home-search') || $('#bd-search'), catalog: () => $('#bd-search'), online: () => $('#ol-search'), olmod: () => $('#olm-search'), ranking: () => $('#bd-search'), me: () => $('#bd-search'), holds: () => $('#hd-search'), checkout: () => (co.student ? coEls.copy : coEls.student), return: () => rtInput, loans: () => $('#ln-search'), titles: () => $('#tt-search'), students: () => $('#st-search'), roster: () => $('#rs-search'), assign: () => $('#as-book'), classread: () => $('#cr-book'), log: () => $('#lg-search') };
 let current = 'board';
 function show(view, focus = true) {
   if (!PUBLIC.includes(view) && !unlocked) return askPasscode(view);   // every way into the desk passes through here
@@ -8532,10 +9153,10 @@ function show(view, focus = true) {
   if (!PUBLIC.includes(view) && viewAs) endViewAs(false);
   current = view;
   const board = PUBLIC.includes(view), home = view === 'board';
-  $('#view-board').hidden = !home; $('#view-catalog').hidden = view !== 'catalog'; $('#view-ranking').hidden = view !== 'ranking'; $('#view-me').hidden = view !== 'me'; $('#view-assign').hidden = view !== 'assign';
+  $('#view-board').hidden = !home; $('#view-catalog').hidden = view !== 'catalog'; $('#view-ranking').hidden = view !== 'ranking'; $('#view-me').hidden = view !== 'me'; $('#view-assign').hidden = view !== 'assign'; $('#view-online').hidden = view !== 'online'; $('#hero').classList.toggle('no-search', view === 'online');
   $('#hero').hidden = !board || home; $('#hero-shelf').hidden = !board || home; $('#site-nav').hidden = !board; $('#desk-tabs').hidden = board; $('#desk-controls').hidden = board;   // the front page speaks for itself, so the band's search hero is for the other pages
-  $('#hero-h').textContent = home ? t('What will you read next?') : view === 'ranking' ? t('Reading ranking') : view === 'me' ? t('My books') : view === 'assign' ? t('Reading for classes') : t('All the books in the library');
-  $('#hero-p').textContent = home ? t('See what is on the shelf right now, who has the rest, and when each book is back.') : view === 'ranking' ? t('Who has read the most. Every finished book earns points.') : view === 'me' ? t('What you have, what is reserved for you, and your points.') : view === 'assign' ? t('Choose a book, the classes and the dates. The students see it on their front page.') : t('Every book, how many copies there are, and how many are on the shelf.');
+  $('#hero-h').textContent = home ? t('What will you read next?') : view === 'ranking' ? t('Reading ranking') : view === 'me' ? t('My books') : view === 'assign' ? t('Reading for classes') : view === 'online' ? t('Online books') : t('All the books in the library');
+  $('#hero-p').textContent = home ? t('See what is on the shelf right now, who has the rest, and when each book is back.') : view === 'ranking' ? t('Who has read the most. Every finished book earns points.') : view === 'me' ? t('What you have, what is reserved for you, and your points.') : view === 'assign' ? t('Choose a book, the classes and the dates. The students see it on their front page.') : view === 'online' ? t('Books readers shared as PDFs, checked by the librarian. Read them here on any device, or share your own.') : t('Every book, how many copies there are, and how many are on the shelf.');
   $$('#site-nav [data-go]').forEach((b) => { if (b.dataset.go === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#brand-h').textContent = board ? 'Mutolaaxona' : t('Circulation Desk');
   paintShared(); paintMe();
@@ -8543,11 +9164,13 @@ function show(view, focus = true) {
   if (home) mqInit();
   document.title = board ? 'Mutolaaxona' : t('Library Circulation Desk');
   VIEWS.forEach((v) => { $(`#view-${v}`).hidden = v !== view; const tab = $(`#tab-${v}`); tab.setAttribute('aria-selected', String(v === view)); tab.tabIndex = v === view ? 0 : -1; });
+  if (view === 'olmod') olDeskRender();
+  if (view === 'online') { olRender(); olPullMine(); }
   try { history.replaceState(null, '', home ? location.pathname + location.search : view === 'catalog' ? '#books' : `#${view}`); } catch (_) { /* hash is a convenience */ }
   paintTabbar();
   if (focus && !board) { const el = MAIN_FIELD[view](); if (!el.closest('[hidden]')) el.focus({ preventScroll: true }); else coFocusNext(); }
 }
-function renderAll(animate) { appShell(); camButtons(); bulkButton(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); paintTabbar(); paintPolicy(); }
+function renderAll(animate) { appShell(); camButtons(); bulkButton(); touch(); renderPublic(animate); coRender(); rtRender(); lnRender(); hdRender(); ttRender(); stRender(); rsRender(); renderLog(); lgRender(); deskAssign.render(); olRender(); olDeskRender(); paintTabbar(); paintPolicy(); }
 
 $('.tabs').addEventListener('click', (e) => { const tab = e.target.closest('.tab'); if (tab) show(tab.dataset.view); });
 $('.tabs').addEventListener('keydown', (e) => {
@@ -8713,7 +9336,7 @@ setInterval(() => { if (unlocked && !unsaved() && (!PUBLIC.includes(current) || 
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
   if (PUBLIC.includes(current) && (h === 'desk' || VIEWS.includes(h))) show(h === 'desk' ? 'checkout' : h);
-  else if (PUBLIC.includes(current) && (h === 'books' || h === 'ranking' || h === 'me' || h === 'assign' || h === '')) show(h === 'books' ? 'catalog' : h === 'ranking' || h === 'me' || h === 'assign' ? h : 'board', false);
+  else if (PUBLIC.includes(current) && (h === 'books' || h === 'online' || h === 'ranking' || h === 'me' || h === 'assign' || h === '')) show(h === 'books' ? 'catalog' : h === 'online' || h === 'ranking' || h === 'me' || h === 'assign' ? h : 'board', false);
   else if (!PUBLIC.includes(current) && VIEWS.includes(h) && h !== current) show(h);   // a typed desk address switches tabs
 });
 // ---- library data: backup file, restore, reset
@@ -8826,7 +9449,7 @@ const start = (location.hash || '').slice(1);
 const wantsDesk = start === 'desk' || VIEWS.includes(start);   // 'ranking' and 'books' are public pages
 if (!wantsDesk) setUnlocked(false);          // a fresh visit to the student page never carries an open desk
 if (API && !remote.cached) document.body.classList.add('booting');   // nothing to show until the library arrives
-show(start === 'books' ? 'catalog' : start === 'ranking' || start === 'me' || start === 'assign' ? start : 'board', false);
+show(start === 'books' ? 'catalog' : start === 'online' || start === 'ranking' || start === 'me' || start === 'assign' ? start : 'board', false);
 if (API) bootRemote(wantsDesk ? (start === 'desk' ? 'checkout' : start) : '');
 else if (wantsDesk) show(start === 'desk' ? 'checkout' : start);
 })();

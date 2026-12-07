@@ -39,7 +39,7 @@ const WAIT_SECONDS = 30;              // kept short: a whole school often shares
 const PUBLIC_CACHE_SECONDS = 10;      // how long Netlify's CDN may reuse the public answer
 const READER_DAYS = 90;               // how long a reader stays signed in on a device
 const ZONE_HOURS = 5;                 // the school's clock: Asia/Samarkand, UTC+5, no daylight saving
-const SERVER_VER = 14;                 // raise with every change the page relies on: the desk warns when the page is newer than this file
+const SERVER_VER = 15;                 // raise with every change the page relies on: the desk warns when the page is newer than this file
 const JOURNAL = 1000;                 // how many recent steps are remembered for a desk that saves late (likes are steps too)
 const COVER_BYTES = 200_000;          // a cover picture is a small JPEG the page has already cut to size
 const AVATAR_BYTES = 80_000;          // a profile picture: 320 x 320, cut by the page
@@ -2034,12 +2034,13 @@ function withStart(doc) {
 // journal: one line per revision, newest last: { rev, op: 'reserve' | 'cancel' | 'act', … } for a reader's step, { rev, op: 'desk', by } for a desk save.
 const LISTS = ['people', 'books', 'copies', 'loans', 'reservations'];
 const validData = (d) => !!d && typeof d === 'object' && LISTS.every((k) => Array.isArray(d[k]));
-const MORE = ['requests', 'assignments', 'likes', 'log'];   // lists added later: a library saved before them simply has none yet
-const cleanData = (d) => ({ ...Object.fromEntries(LISTS.map((k) => [k, d[k]])), ...Object.fromEntries(MORE.map((k) => [k, Array.isArray(d[k]) ? d[k] : []])), nextLoanId: Number(d.nextLoanId) || 1, seed: Number(d.seed) || 0, pinSeed: Number(d.pinSeed) || 0, houseSeed: Number(d.houseSeed) || 0, catSeed: Number(d.catSeed) || 0, picRev: Number(d.picRev) || 0, settings: cleanSettings(d.settings) });
+const MORE = ['requests', 'assignments', 'likes', 'log', 'online'];   // lists added later: a library saved before them simply has none yet
+const cleanData = (d) => ({ ...Object.fromEntries(LISTS.map((k) => [k, d[k]])), ...Object.fromEntries(MORE.map((k) => [k, Array.isArray(d[k]) ? (k === 'online' ? d[k].map(onlineClean).filter(Boolean).slice(0, ONLINE_MAX) : d[k]) : []])), nextLoanId: Number(d.nextLoanId) || 1, seed: Number(d.seed) || 0, pinSeed: Number(d.pinSeed) || 0, houseSeed: Number(d.houseSeed) || 0, catSeed: Number(d.catSeed) || 0, picRev: Number(d.picRev) || 0, settings: cleanSettings(d.settings) });
 /** What readers get: only the people who have borrowed, reserved or asked for something, with name, class and house, and no e-mail
     addresses or card codes. The activity log stays with the desk. Houses are given as sizes only: how many students each one has. */
 function publicData(d) {
   const borrowers = new Set([...d.loans, ...d.reservations, ...(d.requests || [])].map((x) => x.studentId));
+  (d.online || []).forEach((o) => { if (o.by && o.status === 'approved') borrowers.add(o.by); });   // who shared a book is named on it
   const shown = ({ id, kind, no, enName, uzName, cls, active, goal, house, grad, hide, job }) => ({ id, kind, no, enName, uzName, cls, active, goal, house, grad, hide, ...(job ? { job } : {}) });   // nor which picture they have: that is for signed-in readers (see pics)   // never the code, the e-mail or the card
   const loan = ({ id, copyId, studentId, issuedAt, dueDate, returnedAt, status, renewals, daysLate, conditionIn, conditionOut }) => ({ id, copyId, studentId, issuedAt, dueDate, returnedAt, status, renewals, daysLate, ...(conditionIn === 'DAMAGED' && conditionOut !== 'DAMAGED' ? { pen: true } : {}) });   // no override reasons, fines or condition notes: only that points were taken off for damage
   const { log, ...rest } = d;
@@ -2047,7 +2048,8 @@ function publicData(d) {
   const classes = {};   // and each class: the ranking shows every class with its size, not only the readers the page knows
   d.people.forEach((p) => { if (p.kind === 'student' && p.house && p.active !== false) houses[p.house] = (houses[p.house] || 0) + 1; });
   d.people.forEach((p) => { if (p.kind === 'student' && p.cls && p.active !== false) classes[p.cls] = (classes[p.cls] || 0) + 1; });
-  return { ...rest, people: d.people.filter((p) => borrowers.has(p.id) || p.goal || p.hide).map(shown), loans: d.loans.map(loan), houses, classes };
+  const online = (d.online || []).filter((o) => o.status === 'approved').map(({ note, seenAt, ...o }) => o);   // only what the librarian made public; a reader sees their own waiting books through /online?op=mine
+  return { ...rest, online, people: d.people.filter((p) => borrowers.has(p.id) || p.goal || p.hide).map(shown), loans: d.loans.map(loan), houses, classes };
 }
 /** The library as it stands today: holds nobody collected in time have lapsed. Nothing is saved by looking. */
 function current(stored) {
@@ -2159,6 +2161,13 @@ function replay(d, steps, day) {
       const r = d.reservations.find((x) => String(x.id) === String(e.id) && x.studentId === e.personId);
       if (r && holdCancel(d, r, day)) logAdd(d, e.at, actName(d, e.personId), 'hold-cancel', actTitle(d, r.bookId), '');
     } else if (e.op === 'act') actApply(d, e.personId, e, day, e.at);   // refuses by itself what no longer makes sense
+    else if (e.op === 'online' && e.item) {   // a book a reader shared while the desk had its copy open
+      if (!Array.isArray(d.online)) d.online = [];
+      const item = onlineClean(e.item);
+      if (item && !d.online.some((o) => o.id === item.id)) { d.online.unshift(item); logAdd(d, e.at, actName(d, e.personId), 'online-add', item.title, item.author); }
+    } else if (e.op === 'online-drop') {
+      if (Array.isArray(d.online)) d.online = d.online.filter((o) => !(o.id === e.id && o.by === e.personId && o.status !== 'approved'));
+    }
   }
   holdSweep(d, day); actSweep(d, day);
   if (Array.isArray(d.log)) d.log.sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0));   // the readers' lines go back to their place in time
@@ -2345,6 +2354,121 @@ async function ebook(req, url, s) {
   return json({ error: 'method' }, 405);
 }
 
+
+// ---- Online books: any signed-in reader may share a PDF with a title, an author and a few words about it. It waits for the librarian, who
+// opens it, then makes it public or turns it down; only then do other readers see and read it. The file goes from the reader's browser straight
+// to the private "ebooks" bucket (the same one as the library's own PDFs), under online-<v>.pdf; the library keeps the description in data.online.
+const ONLINE_MAX = 2000;                               // books in the list
+const ONLINE_PENDING = 5;                              // waiting at once, per reader
+const ONLINE_DAY = 10;                                 // shared per reader per day
+const ONLINE_GENRES = ['uzlit', 'world', 'kids', 'science', 'history', 'school', 'english', 'lang', 'religion', 'arts', 'society', 'self', 'other'];
+const ONLINE_LANGS = ['uz', 'ru', 'en', 'other'];
+const onlinePath = (v) => `online-${v}.pdf`;
+const oneLine = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+/** The one shape an online book may have, whoever sent it: anything else is dropped. */
+function onlineClean(o) {
+  if (!o || typeof o !== 'object' || !/^o[a-z0-9-]{4,40}$/.test(String(o.id || '')) || !ebookVer(o.v)) return null;
+  const title = oneLine(o.title, 140), author = oneLine(o.author, 90);
+  if (!title || !author) return null;
+  const year = Number(o.year), pages = Number(o.pages), size = Number(o.size), by = Number(o.by);
+  return {
+    id: o.id, v: o.v, title, author,
+    genre: ONLINE_GENRES.includes(o.genre) ? o.genre : 'other',
+    lang: ONLINE_LANGS.includes(o.lang) ? o.lang : 'uz',
+    ...(Number.isInteger(year) && year > 0 && year <= 2100 ? { year } : {}),
+    ...(Number.isInteger(pages) && pages > 0 && pages < 20000 ? { pages } : {}),
+    size: Number.isFinite(size) && size > 0 ? Math.round(size) : 0,
+    desc: String(o.desc == null ? '' : o.desc).replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 600),
+    ...(Number.isInteger(by) && by > 0 ? { by } : {}),
+    at: typeof o.at === 'string' ? o.at.slice(0, 30) : new Date().toISOString(),
+    status: ['pending', 'approved', 'rejected'].includes(o.status) ? o.status : 'pending',
+    ...(o.note ? { note: oneLine(o.note, 200) } : {}),
+    ...(typeof o.seenAt === 'string' ? { seenAt: o.seenAt.slice(0, 30) } : {}),
+  };
+}
+const onlineAdd = (d, me, body, day, rev) => {
+  if (!Array.isArray(d.online)) d.online = [];
+  const mine = d.online.filter((o) => o.by === me.id);
+  if (mine.filter((o) => o.status === 'pending').length >= ONLINE_PENDING) return { error: 'online-many' };
+  if (mine.filter((o) => String(o.at).slice(0, 10) === day).length >= ONLINE_DAY) return { error: 'online-day' };
+  if (d.online.length >= ONLINE_MAX) return { error: 'online-full' };
+  if (body.rights !== true) return { error: 'bad' };
+  const item = onlineClean({ ...body, id: `o${rev}-${randomBytes(3).toString('hex')}`, by: me.id, at: new Date().toISOString(), status: 'pending', note: '' });
+  if (!item) return { error: 'bad' };
+  if (d.online.some((o) => o.v === item.v)) return { error: 'bad' };
+  d.online.unshift(item);
+  logAdd(d, item.at, actName(d, me.id), 'online-add', item.title, item.author);
+  return { entry: { op: 'online', personId: me.id, id: item.id, item }, hold: { online: item.id } };
+};
+const onlineDrop = (d, me, body) => {
+  const o = (d.online || []).find((x) => x.id === body.id && x.by === me.id);
+  if (!o) return { error: 'none' };
+  if (o.status === 'approved') return { error: 'bad' };   // a public book is taken down by the librarian
+  d.online = d.online.filter((x) => x !== o);
+  return { entry: { op: 'online-drop', personId: me.id, id: o.id }, hold: { v: o.v } };
+};
+async function online(req, url, s) {
+  const cfg = ebookCfg();
+  if (!cfg) return json({ error: 'no-storage' }, 503);
+  const op = url.searchParams.get('op') || '';
+  const desk = await signedIn(req, s);
+  if (req.method === 'GET') {   // open a book: the desk always, a reader a public one or their own
+    const doc = withStart(await s.get('doc', { type: 'json' })), who = desk ? null : readerOf(req, doc.data, await secret(s));
+    if (!desk && !who) return json({ error: 'auth' }, 401);
+    if (op === 'mine') return json({ mine: who ? (doc.data.online || []).filter((o) => o.by === who.id) : [] }, 200, { 'cache-control': 'no-store' });
+    const o = (doc.data.online || []).find((x) => x.id === url.searchParams.get('id'));
+    if (!o || !(desk || o.status === 'approved' || o.by === who.id)) return json({ error: 'none' }, 404);
+    const r = await sb(cfg, 'POST', `/object/sign/${EBOOK_BUCKET}/${onlinePath(o.v)}`, { expiresIn: 900 });
+    const link = r.ok && r.data && (r.data.signedURL || r.data.signedUrl);
+    if (!link) return r.status === 404 || r.status === 400 ? json({ error: 'gone' }, 404) : json({ error: 'storage' }, 502);
+    return json({ url: ebookUrl(cfg, link) });
+  }
+  if (req.method === 'POST' && op === 'grant') {   // a one-time upload link, before the book is described
+    if (!desk) {
+      const doc = withStart(await s.get('doc', { type: 'json' })), who = readerOf(req, doc.data, await secret(s));
+      if (!who) return json({ error: 'auth' }, 401);
+      const mine = (doc.data.online || []).filter((o) => o.by === who.id);
+      if (mine.filter((o) => o.status === 'pending').length >= ONLINE_PENDING) return json({ error: 'online-many' }, 409);
+      if (mine.filter((o) => String(o.at).slice(0, 10) === today()).length >= ONLINE_DAY) return json({ error: 'online-day' }, 409);
+      const wait = await countTry(s, `online-${who.id}`, { free: 30, wait: () => 600, window: 3600 * 1000 }, Date.now());
+      if (wait) return json({ error: 'wait', wait }, 429);
+    }
+    let body = null; try { body = await req.json(); } catch (_) { /* not JSON */ }
+    const size = Number(body && body.size);
+    if (!Number.isFinite(size) || size < 100 || size > EBOOK_MB * 1024 * 1024) return json({ error: 'size', max: EBOOK_MB }, 400);
+    if (!(await ebookBucket(cfg))) return json({ error: 'storage', step: 'bucket', why: sbWhy(sbLast || { status: 0 }), code: (sbLast || {}).status || 0 }, 502);
+    const v = Date.now().toString(36) + randomBytes(2).toString('hex');
+    const r = await sb(cfg, 'POST', `/object/upload/sign/${EBOOK_BUCKET}/${onlinePath(v)}`, {});
+    const link = r.ok && r.data && r.data.url;
+    if (!link) { console.error('online book upload link failed:', r.status, JSON.stringify(r.data)); return json({ error: 'storage', step: 'link', why: sbWhy(r), code: r.status }, 502); }
+    const key = env('SUPABASE_PUBLISHABLE_KEY').trim();
+    return json({ v, upload: ebookUrl(cfg, link), ...(key ? { key } : {}) });
+  }
+  if (req.method === 'POST' && op === 'add') {   // the file is up: the reader describes it and it waits for the librarian
+    let body = null; try { body = await req.clone().json(); } catch (_) { /* not JSON */ }
+    if (!body || !ebookVer(body.v)) return json({ error: 'bad' }, 400);
+    const r = await sb(cfg, 'POST', `/object/sign/${EBOOK_BUCKET}/${onlinePath(body.v)}`, { expiresIn: 60 });   // the file must really be there
+    if (!(r.ok && r.data && (r.data.signedURL || r.data.signedUrl))) return json({ error: 'online-nofile' }, 409);
+    return await readerStep(req, url, s, onlineAdd);
+  }
+  if (req.method === 'POST' && op === 'drop') {   // the reader takes back a book that is still waiting (or was turned down)
+    let body = null; try { body = await req.clone().json(); } catch (_) { /* not JSON */ }
+    const doc = withStart(await s.get('doc', { type: 'json' })), who = readerOf(req, doc.data, await secret(s));
+    const o = who && body && (doc.data.online || []).find((x) => x.id === body.id && x.by === who.id);
+    const res = await readerStep(req, url, s, onlineDrop);
+    if (res.status === 200 && o && ebookVer(o.v)) await sb(cfg, 'DELETE', `/object/${EBOOK_BUCKET}/${onlinePath(o.v)}`);
+    return res;
+  }
+  if (req.method === 'DELETE') {   // the desk removes the file of a book it turned down or took off
+    if (!desk) return json({ error: 'auth' }, 401);
+    const v = url.searchParams.get('v');
+    if (!ebookVer(v)) return json({ error: 'bad' }, 400);
+    const r = await sb(cfg, 'DELETE', `/object/${EBOOK_BUCKET}/${onlinePath(v)}`);
+    return r.ok || r.status === 404 ? json({ ok: true }) : json({ error: 'storage' }, 502);
+  }
+  return json({ error: 'method' }, 405);
+}
+
 // ---- Audiobooks. Same idea as the PDFs, in a second private bucket: every chapter is one audio file the librarian's browser sends straight
 // to Supabase. The book remembers book.audio = { tracks: [{ v, title, size, dur }], at }; a file's name in the bucket is made from the
 // book's number and v. A reader gets a link for one chapter that stays valid for four hours, so a long chapter keeps playing.
@@ -2406,6 +2530,7 @@ export default async (req, context) => {
     if (url.pathname.endsWith('/reader/login')) return await post(() => readerLogin(req, context, s));
     if (url.pathname.endsWith('/ebook')) return await ebook(req, url, s);
     if (url.pathname.endsWith('/audio')) return await audio(req, url, s);
+    if (url.pathname.endsWith('/online')) return await online(req, url, s);
     if (url.pathname.endsWith('/cover')) return await cover(req, url, s);
     if (url.pathname.endsWith('/avatar')) return await avatar(req, url, s);
     if (url.pathname.endsWith('/pics')) return await picsList(req, s);
@@ -2422,4 +2547,4 @@ export default async (req, context) => {
   }
 };
 
-export const config = { path: ['/api/library', '/api/library/login', '/api/library/reader/login', '/api/library/reserve', '/api/library/unreserve', '/api/library/act', '/api/library/cover', '/api/library/ebook', '/api/library/audio', '/api/library/avatar', '/api/library/pics'] };
+export const config = { path: ['/api/library', '/api/library/login', '/api/library/reader/login', '/api/library/reserve', '/api/library/unreserve', '/api/library/act', '/api/library/cover', '/api/library/ebook', '/api/library/audio', '/api/library/online', '/api/library/avatar', '/api/library/pics'] };

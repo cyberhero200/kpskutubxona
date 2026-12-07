@@ -182,6 +182,17 @@ Bilib qo‘ying:
 
 **Qoidalar:** Kitob berish → «Kitob berish qoidalari» → «O‘zgartirish». Odatiy muddat, eng uzun muddat (0 = cheklov yo‘q), uzaytirish kunlari va soni, bron javonda necha kun turishi, bir kishining bronlari soni va bron qilishda so‘rash mumkin bo‘lgan eng uzun muddat. Qoidalar kutubxona bilan birga serverda saqlanadi. Kitob berishda tezkor tugmalar: 7 va 14 kun, 1, 3, 6 oy, 1 yil, o‘quv yili oxirigacha (31-may), yoki istalgan sana.
 
+### Onlayn kitoblar (kitobxonlar ulashadigan PDF kitoblar)
+
+Saytda «Onlayn» bo‘limi bor. Har qanday kirgan kitobxon «Kitob qo‘shish» tugmasini bosib PDF faylni tanlaydi (yoki sudrab tashlaydi), nomi, muallifi, janri, tili, yili va qisqa tavsifini yozadi, «bu kitobni ulashishga haqqim bor» belgisini qo‘yib kutubxonachiga yuboradi. Fayl 50 MB gacha, sahifalar soni o‘zi sanaladi.
+
+- Kitob darhol hammaga chiqmaydi: avval kutubxonachi panelidagi «Onlayn kitoblar» bo‘limiga tushadi (yonida kutayotganlar soni). Kutubxonachi kitobni ochib ko‘radi, keyin «Ochiq qilish» yoki «Rad etish» (sababini yozsa bo‘ladi, kitobxon uni ko‘radi). Ochiq kitobni «Javondan olish» yoki butunlay «O‘chirish» mumkin. Kutubxonachi o‘zi ham kitob qo‘sha oladi, u darhol ochiq bo‘ladi.
+- Kitobxon o‘z kitoblarini «Men ulashgan kitoblar»da ko‘radi: kutilmoqda / ochiq / qabul qilinmadi. Kutayotgan yoki rad etilgan kitobini qaytarib olishi mumkin.
+- Ochiq kitoblarni kirgan kitobxonlar sayt ichidagi o‘quvchida o‘qiydi (qolgan sahifa eslab qolinadi, internetsiz ham ochiladi). Qidiruv va janr bo‘yicha saralash bor.
+- Cheklovlar: bir kitobxonda bir vaqtda 5 tadan ortiq kutayotgan kitob bo‘lmaydi, kuniga 10 tagacha.
+- Fayllar o‘sha `ebooks` bucket’ida (`online-….pdf`) saqlanadi, Supabase sozlamasi PDF kitoblar bilan bir xil.
+- **Muhim:** mualliflik huquqi bilan himoyalangan kitoblarni ochiq qilmang. Faqat erkin tarqatiladigan (mualliflik muddati o‘tgan, muallif ruxsat bergan yoki o‘quvchining o‘z asari) kitoblar javonga chiqsin.
+
 ### Kamera bilan skanerlash va ko‘p fayl yuklash
 
 **Kamera.** Kitob berish va qaytarish oynasida maydon yonida kamera tugmasi bor. Telefon kamerasi QR va shtrix-kodlarni o‘qiydi (o‘quvchi kartasi, kitobdagi raqam). Kitob berishda ketma-ketlik: o‘quvchi → kitob → bitta «Kitobni berish» tugmasi, keyin «Keyingi o‘quvchi». Qaytarishda: kitobni skanerlash → «Qaytarishni tasdiqlash». Kamera bo‘lmasa yoki ruxsat berilmasa, raqamni shu oynaning o‘zida yozish mumkin. Kod o‘qish uchun `vendor/zxing/` (ZXing, Apache-2.0) ishlatiladi, telefonda o‘rnatilgan o‘quvchi bo‘lsa o‘sha.
@@ -190,7 +201,7 @@ Bilib qo‘ying:
 
 ### Telefon ilovasi (PWA)
 
-Telefonda pastda bo‘limlar paneli chiqadi (Bosh sahifa, Kitoblar, Tinglash, Reyting, Javonim). Til va tungi rejim tepadagi sozlamalar tugmasida turadi. Saytni ilova kabi o‘rnatish mumkin: Android/Chrome’da «Ilovani o‘rnatish» tugmasi, iPhone’da «Ulashish → Bosh ekranga qo‘shish».
+Telefonda pastda bo‘limlar paneli chiqadi (Bosh sahifa, Kitoblar, Onlayn, Reyting, Javonim). Til va tungi rejim tepadagi sozlamalar tugmasida turadi. Saytni ilova kabi o‘rnatish mumkin: Android/Chrome’da «Ilovani o‘rnatish» tugmasi, iPhone’da «Ulashish → Bosh ekranga qo‘shish».
 
 Internetsiz: sahifa ochiladi (oxirgi ko‘rilgan kitoblar ro‘yxati bilan), ochilgan PDF kitoblar qurilmada saqlanadi va internetsiz ham ochiladi, audiokitobni pleyerdagi «Internetsiz uchun saqlash» tugmasi bilan yuklab olish mumkin. Kitob fayli almashtirilsa, eski nusxa o‘zi o‘chadi.
 
