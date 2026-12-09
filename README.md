@@ -196,7 +196,7 @@ Kitoblar maktabning ikki ro‘yxatidan olingan va saytda alohida ko‘rinadi:
 
 ### Onlayn kitoblar (kitobxonlar ulashadigan PDF kitoblar)
 
-Saytda «Onlayn» bo‘limi bor. Har qanday kirgan kitobxon «Kitob qo‘shish» tugmasini bosib PDF faylni tanlaydi (yoki sudrab tashlaydi), nomi, muallifi, janri, tili, yili va qisqa tavsifini yozadi, «bu kitobni ulashishga haqqim bor» belgisini qo‘yib kutubxonachiga yuboradi. Fayl 50 MB gacha, sahifalar soni o‘zi sanaladi.
+Saytda «Onlayn» bo‘limi bor: unda kutubxonaning PDF kitoblari, audiokitoblar va kitobxonlar ulashgan kitoblar bir joyda, alohida javonlarda turadi (filtr: Hammasi / Kutubxona elektron kitoblari / Kitobxonlar ulashgan / Audiokitoblar). Har qanday kirgan kitobxon «Kitob qo‘shish» tugmasini bosib PDF faylni tanlaydi (yoki sudrab tashlaydi), nomi, muallifi, janri, tili, yili va qisqa tavsifini yozadi, «bu kitobni ulashishga haqqim bor» belgisini qo‘yib kutubxonachiga yuboradi. Fayl 50 MB gacha, sahifalar soni o‘zi sanaladi.
 
 - Kitob darhol hammaga chiqmaydi: avval kutubxonachi panelidagi «Onlayn kitoblar» bo‘limiga tushadi (yonida kutayotganlar soni). Kutubxonachi kitobni ochib ko‘radi, keyin «Ochiq qilish» yoki «Rad etish» (sababini yozsa bo‘ladi, kitobxon uni ko‘radi). Ochiq kitobni «Javondan olish» yoki butunlay «O‘chirish» mumkin. Kutubxonachi o‘zi ham kitob qo‘sha oladi, u darhol ochiq bo‘ladi.
 - Kitobxon o‘z kitoblarini «Men ulashgan kitoblar»da ko‘radi: kutilmoqda / ochiq / qabul qilinmadi. Kutayotgan yoki rad etilgan kitobini qaytarib olishi mumkin.

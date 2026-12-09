@@ -1422,6 +1422,12 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 #bd-active:empty { display: none; } #bd-active { margin-top: 8px; }
 @media (max-width: 640px) { .fundp { padding: 16px; } .fundp-head { flex-direction: column; } .fundc b { font-size: 25px; } .fundp-cards { grid-template-columns: 1fr 1fr; } }
 /* ---------------- Online books */
+
+#ol-genres.ol-genres { display: block; }
+.ol-srcrow, .ol-grow { display: flex; flex-wrap: wrap; gap: 8px; } .ol-grow { margin-top: 10px; }
+.chip.ol-gchip { height: 30px; padding: 0 12px; font-size: 13px; }
+.ol-shelf { margin-bottom: 26px; } .ol-shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 12px; }
+.ol-shead h2 { margin: 0; font: 600 21px var(--font-display); } .ol-shead .ol-n { font-weight: 700; color: var(--muted); } .ol-shead p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 14px; }
 .site-nav button { white-space: nowrap; }
 @media (max-width: 1200px) and (min-width: 721px) { .site-nav button { padding: 0 11px; font-size: 14px; } }
 .hero.no-search .hero-search { display: none; }
@@ -2107,6 +2113,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // English strings are the keys. t() returns the Uzbek text when Uzbek is selected and falls back to English.
 // Switching language saves the choice and reloads, so every label, message and date is built in one language.
 const UZ = {
+  "E-books, audiobooks and books readers shared, all in one place. Read and listen on any device, or share your own.": "Elektron kitoblar, audiokitoblar va kitobxonlar ulashgan kitoblar — hammasi bir joyda. Istalgan qurilmada o‘qing va tinglang yoki o‘zingiz ham kitob qo‘shing.",
+  "Library e-books": "Kutubxona elektron kitoblari",
+  "Shared by readers": "Kitobxonlar ulashgan",
+  "All genres": "Barcha janrlar",
+  "Show all {n}": "Hammasini ko‘rsatish ({n})",
+  "PDF books the library put online. They open right here, on the page where you stopped.": "Kutubxona joylagan PDF kitoblar. Shu yerning o‘zida, to‘xtagan sahifangizdan ochiladi.",
+  "Books students and teachers shared, checked by the librarian.": "O‘quvchi va o‘qituvchilar ulashgan, kutubxonachi tekshirgan kitoblar.",
+  "Listen with the player; it remembers the chapter and the minute.": "Pleyerda tinglang: u bob va daqiqani eslab qoladi.",
   "Fiction (Cyrillic script)": "Badiiy adabiyot (kirill yozuvida)",
   "Fiction (Latin script)": "Badiiy adabiyot (lotin yozuvida)",
   "Political literature": "Siyosiy adabiyotlar",
@@ -3303,6 +3317,14 @@ const UZ = {
 };
 // Russian: counted nouns are short forms (дн., кн., экз.), because the page cannot change a word's ending after a number.
 const RU = {
+  "E-books, audiobooks and books readers shared, all in one place. Read and listen on any device, or share your own.": "Электронные книги, аудиокниги и книги от читателей — всё в одном месте. Читайте и слушайте на любом устройстве или добавьте свою.",
+  "Library e-books": "Электронные книги библиотеки",
+  "Shared by readers": "Добавлены читателями",
+  "All genres": "Все жанры",
+  "Show all {n}": "Показать все ({n})",
+  "PDF books the library put online. They open right here, on the page where you stopped.": "PDF-книги, выложенные библиотекой. Открываются прямо здесь, с той страницы, где вы остановились.",
+  "Books students and teachers shared, checked by the librarian.": "Книги от учеников и учителей, проверенные библиотекарем.",
+  "Listen with the player; it remembers the chapter and the minute.": "Слушайте в плеере: он запоминает главу и минуту.",
   "Fiction (Cyrillic script)": "Художественная литература (кириллица)",
   "Fiction (Latin script)": "Художественная литература (латиница)",
   "Political literature": "Политическая литература",
@@ -5644,7 +5666,7 @@ const olBooks = [];   // the library's list: at the desk every book, on the read
 const OL_GENRES = [['uzlit', 'Uzbek literature'], ['world', 'World literature'], ['kids', 'For children'], ['science', 'Science'], ['history', 'History'], ['school', 'School subjects'], ['english', 'English'], ['lang', 'Languages'], ['self', 'Self-development'], ['arts', 'Arts'], ['society', 'Society'], ['religion', 'Religion'], ['other', 'Other']];
 const OL_LANGS = [['uz', 'O‘zbekcha'], ['ru', 'Русский'], ['en', 'English'], ['other', 'Other language']];
 const OL_HUE = { uzlit: [196, 38], world: [222, 262], kids: [28, 340], science: [168, 205], history: [24, 44], school: [212, 190], english: [350, 12], lang: [262, 292], self: [146, 88], arts: [312, 344], society: [200, 236], religion: [44, 152], other: [218, 240] };
-const ol = { q: '', g: 'ALL', limit: 24, mine: [], mineFor: null, busy: null, file: null, pages: 0, dq: '', df: 'pending' };
+const ol = { q: '', g: 'ALL', src: 'ALL', limit: 24, mine: [], mineFor: null, busy: null, file: null, pages: 0, dq: '', df: 'pending' };
 const olGenre = (k) => t((OL_GENRES.find((g) => g[0] === k) || OL_GENRES[OL_GENRES.length - 1])[1]);
 const olLang = (k) => { const x = OL_LANGS.find((g) => g[0] === k); return x ? (k === 'other' ? t(x[1]) : x[1]) : ''; };
 const olPseudo = (o) => ({ id: o.id, title: o.title, author: o.author, ebook: { v: o.v, size: o.size } });   // what the PDF reader needs: it keeps the page and an offline copy under this id
@@ -5680,28 +5702,49 @@ function olRender() {
   const sec = $('#view-online'); if (!sec) return;
   const add = $('#ol-add-n'); if (add) add.textContent = t('Add a book');
   if (!ebookOn()) { setHtml($('#ol-genres'), ''); setHtml($('#ol-mine'), ''); setHtml($('#ol-body'), `<div class="olz">${olIco.globe}<h3>${t('Online books need the library server')}</h3><p>${t('Open the site from its internet address to read and share books.')}</p></div>`); return; }
-  const all = olPublic(), k = norm(ol.q);
-  const present = OL_GENRES.filter(([g]) => all.some((o) => o.genre === g));
+  // everything that can be read or heard online, in one place: the library's own PDFs, books readers shared, and audiobooks
+  const libGenre = (b) => (b.cat === 'cambridge' ? 'school' : OL_GENRES.some(([g]) => g === b.cat) ? b.cat : 'other');
+  const k = norm(ol.q), going = (b) => { const p = rdPosGet(b); return p && p.page > 1 && p.page < p.n ? p.at || 1 : 0; };
+  const items = [
+    ...olPublic().map((o) => ({ src: 'shared', g: o.genre, key: `${o.title} ${o.author} ${o.desc || ''}`, at: o.at, html: () => olCard(o) })),
+    ...books.filter((b) => b.ebook).map((b) => ({ src: 'pdf', g: libGenre(b), key: `${b.title} ${b.author || ''} ${b.enTitle || ''}`, at: going(b) ? `~${going(b)}` : `${b.ebook.at || ''}`, html: () => ebookCard(b), name: b.title })),
+    ...books.filter((b) => audioTracks(b).length).map((b) => ({ src: 'audio', g: libGenre(b), key: `${b.title} ${b.author || ''} ${b.enTitle || ''}`, at: audioProgress(b) ? '~' : '', html: () => audioCard(b), name: b.title })),
+  ];
+  const SRC = [['ALL', t('All')], ['pdf', t('Library e-books')], ['shared', t('Shared by readers')], ['audio', t('Audiobooks')]];
+  const bySrc = (x) => ol.src === 'ALL' || x.src === ol.src;
+  const cnt = (src) => items.filter((x) => src === 'ALL' || x.src === src).length;
+  if (ol.src !== 'ALL' && !cnt(ol.src)) ol.src = 'ALL';
+  const pool = items.filter(bySrc), present = OL_GENRES.filter(([g]) => pool.some((x) => x.g === g));
   if (ol.g !== 'ALL' && !present.some(([g]) => g === ol.g)) ol.g = 'ALL';
-  setHtml($('#ol-genres'), present.length > 1 ? [['ALL', t('All')], ...present.map(([g, l]) => [g, t(l)])].map(([g, l]) => `<button type="button" class="chip solid" data-ol-g="${g}" aria-pressed="${ol.g === g}">${esc(l)}${g === 'ALL' ? ` <span class="ol-n">${all.length}</span>` : ''}</button>`).join('') : '');
-  // the reader's own books, with where each one stands
+  const srcChips = SRC.filter(([sc]) => sc === 'ALL' || cnt(sc)).map(([sc, l]) => `<button type="button" class="chip solid ol-src" data-ol-src="${sc}" aria-pressed="${ol.src === sc}">${esc(l)} <span class="ol-n">${cnt(sc)}</span></button>`).join('');
+  const genreChips = present.length > 1 ? [['ALL', t('All genres')], ...present.map(([g, l]) => [g, t(l)])].map(([g, l]) => `<button type="button" class="chip solid ol-gchip" data-ol-g="${g}" aria-pressed="${ol.g === g}">${esc(l)}</button>`).join('') : '';
+  setHtml($('#ol-genres'), `<div class="ol-srcrow">${srcChips}</div>${genreChips ? `<div class="ol-grow">${genreChips}</div>` : ''}`);
   if (me && me.token && ol.mineAsked !== me.id && !viewAs && current === 'online') { ol.mineAsked = me.id; setTimeout(olPullMine, 0); }
   const mine = me && ol.mineFor === me.id ? ol.mine : [];
-  setHtml($('#ol-mine'), mine.length ? `<section class="ol-mine panel"><div class="sec-head"><div><h2>${t('Books I shared')}</h2><p>${t('The librarian checks each book before it is public. This usually takes a day or two.')}</p></div></div>
+  setHtml($('#ol-mine'), mine.length && (ol.src === 'ALL' || ol.src === 'shared') ? `<section class="ol-mine panel"><div class="sec-head"><div><h2>${t('Books I shared')}</h2><p>${t('The librarian checks each book before it is public. This usually takes a day or two.')}</p></div></div>
     <ul class="ol-mine-list">${mine.map((o) => `<li class="ol-mrow">${olCover(o)}<div class="ol-mtx"><b>${esc(o.title)}</b><small>${esc(o.author)} · ${fmtDate(String(o.at).slice(0, 10))}</small>${olStatus(o)}${o.status === 'rejected' && o.note ? `<small class="ol-note">${t('Librarian:')} ${esc(o.note)}</small>` : ''}</div>
       <div class="ol-mact"><button type="button" class="btn small" data-ol-read="${esc(o.id)}">${t('Open')}</button>${o.status !== 'approved' ? `<button type="button" class="btn small quiet" data-ol-drop="${esc(o.id)}">${o.status === 'rejected' ? t('Remove') : t('Withdraw')}</button>` : ''}</div></li>`).join('')}</ul></section>` : '');
-  const rows = all.filter((o) => (ol.g === 'ALL' || o.genre === ol.g) && olMatch(o, k));
-  if (!all.length) {
+  if (!items.length) {
     setHtml($('#ol-body'), `<div class="olz big"><div class="olz-ic">${olIco.up}</div><h3>${t('No online books yet')}</h3><p>${t('Have a good book as a PDF? Share it, and after the librarian checks it the whole school can read it here.')}</p><button type="button" class="btn primary" data-ol-add>${olIco.plus}${t('Share the first book')}</button></div>`);
     return;
   }
+  const rows = pool.filter((x) => (ol.g === 'ALL' || x.g === ol.g) && (!k || norm(x.key).includes(k)));
   if (!rows.length) {
     setHtml($('#ol-body'), `<div class="olz"><h3>${ol.q ? t('Nothing found for “{q}”', { q: esc(ol.q) }) : t('No books in this genre yet')}</h3><p>${t('Try another word, or share the book yourself.')}</p><div class="actions" style="justify-content:center"><button type="button" class="btn" data-ol-clear>${t('Show all')}</button><button type="button" class="btn primary" data-ol-add>${olIco.plus}${t('Add a book')}</button></div></div>`);
     return;
   }
-  const fresh = !k && ol.g === 'ALL' ? [...rows].sort((x, y) => (x.at < y.at ? 1 : -1)) : rows;
-  const shown = fresh.slice(0, ol.limit);
-  setHtml($('#ol-body'), `<p class="hint ol-count">${t('{n} books', { n: rows.length })}</p><div class="augrid ol-grid">${shown.map(olCard).join('')}</div>${rows.length > shown.length ? `<div class="more"><button type="button" class="btn" data-ol-more>${t('Show more')}</button></div>` : ''}`);
+  // what the reader was in the middle of comes first, then the newest; library books without a date by title
+  const order = (a, b) => ((b.at || '').startsWith('~') - (a.at || '').startsWith('~')) || (a.src === 'shared' && b.src === 'shared' ? (a.at < b.at ? 1 : -1) : String(a.name || '').localeCompare(String(b.name || '')));
+  const shelf = (title, sub, list, n) => `<section class="ol-shelf"><div class="ol-shead"><h2>${title}</h2><span class="ol-n">${n}</span>${sub ? `<p>${sub}</p>` : ''}</div><div class="augrid ol-grid">${list.map((x) => x.html()).join('')}</div></section>`;
+  if (ol.src === 'ALL' && !k && ol.g === 'ALL') {   // the whole online library, shelf by shelf
+    const part = (src) => rows.filter((x) => x.src === src).sort(order);
+    const head = { pdf: [t('Library e-books'), t('PDF books the library put online. They open right here, on the page where you stopped.')], shared: [t('Shared by readers'), t('Books students and teachers shared, checked by the librarian.')], audio: [t('Audiobooks'), t('Listen with the player; it remembers the chapter and the minute.')] };
+    const cap = 12;
+    setHtml($('#ol-body'), ['pdf', 'shared', 'audio'].map((src) => { const l = part(src); if (!l.length) return ''; return shelf(head[src][0], head[src][1], l.slice(0, cap), l.length) + (l.length > cap ? `<div class="more"><button type="button" class="btn" data-ol-src="${src}">${t('Show all {n}', { n: l.length })}</button></div>` : ''); }).join(''));
+    return;
+  }
+  const list = rows.sort(order), shown = list.slice(0, ol.limit);
+  setHtml($('#ol-body'), `<p class="hint ol-count">${t('{n} books', { n: list.length })}</p><div class="augrid ol-grid">${shown.map((x) => x.html()).join('')}</div>${list.length > shown.length ? `<div class="more"><button type="button" class="btn" data-ol-more>${t('Show more')}</button></div>` : ''}`);
 }
 /** The reader's own books, waiting ones included: they are not in the public copy of the library. */
 async function olPullMine() {
@@ -5872,11 +5915,12 @@ async function olDrop(o, btn) {
   ol.mine = ol.mine.filter((x) => x.id !== o.id); renderAll(); toast(t('Removed.'));
 }
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-ol-view],[data-ol-read],[data-ol-add],[data-ol-g],[data-ol-more],[data-ol-clear],[data-ol-drop]'); if (!el) return;
+  const el = e.target.closest('[data-ol-view],[data-ol-read],[data-ol-add],[data-ol-g],[data-ol-src],[data-ol-more],[data-ol-clear],[data-ol-drop]'); if (!el) return;
   if (el.dataset.olAdd !== undefined) return olAddOpen(false);
+  if (el.dataset.olSrc) { ol.src = el.dataset.olSrc; ol.g = 'ALL'; ol.limit = 24; olRender(); return $('#view-online').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   if (el.dataset.olG) { ol.g = el.dataset.olG; ol.limit = 24; return olRender(); }
   if (el.dataset.olMore !== undefined) { ol.limit += 24; return olRender(); }
-  if (el.dataset.olClear !== undefined) { ol.q = ''; ol.g = 'ALL'; const s = $('#ol-search'); if (s) s.value = ''; return olRender(); }
+  if (el.dataset.olClear !== undefined) { ol.q = ''; ol.g = 'ALL'; ol.src = 'ALL'; const s = $('#ol-search'); if (s) s.value = ''; return olRender(); }
   const o = olFind(el.dataset.olView || el.dataset.olRead || el.dataset.olDrop); if (!o) return;
   if (el.dataset.olView) return olView(o, el);
   if (el.dataset.olDrop) return olDrop(o, el);
@@ -8947,7 +8991,7 @@ $('#view-ranking').addEventListener('click', (e) => {
   const again = b.dataset.rk ? `[data-rk="${rk.tab}"]` : b.dataset.period ? `[data-period="${rk.period}"]` : b.dataset.house !== undefined || b.dataset.openHouse !== undefined ? `#rk-houses [aria-pressed="true"]` : `#rk-classes [aria-pressed="true"]`;
   const el = $(again); if (el) el.focus();
 });
-const renderPublic = (animate) => { touch(); bdRender(animate); catRender(animate); rkRender(animate); meRender(); myAssign.render(); paintBell(); paintViewAs(); };
+const renderPublic = (animate) => { touch(); bdRender(animate); catRender(animate); rkRender(animate); meRender(); myAssign.render(); olRender(); paintBell(); paintViewAs(); };
 // typing in the big search always looks through every book, so it opens the Books page
 $('#bd-search').addEventListener('input', (e) => { bd.q = e.target.value.trim(); bd.limit = PAGE; if (bd.q && current !== 'catalog') show('catalog', false); catRender(); });
 $('#view-catalog').addEventListener('click', (e) => {
@@ -9349,7 +9393,7 @@ function show(view, focus = true) {
   $('#view-board').hidden = !home; $('#view-catalog').hidden = view !== 'catalog'; $('#view-ranking').hidden = view !== 'ranking'; $('#view-me').hidden = view !== 'me'; $('#view-assign').hidden = view !== 'assign'; $('#view-online').hidden = view !== 'online'; $('#hero').classList.toggle('no-search', view === 'online');
   $('#hero').hidden = !board || home; $('#hero-shelf').hidden = !board || home; $('#site-nav').hidden = !board; $('#desk-tabs').hidden = board; $('#desk-controls').hidden = board;   // the front page speaks for itself, so the band's search hero is for the other pages
   $('#hero-h').textContent = home ? t('What will you read next?') : view === 'ranking' ? t('Reading ranking') : view === 'me' ? t('My books') : view === 'assign' ? t('Reading for classes') : view === 'online' ? t('Online books') : t('All the books in the library');
-  $('#hero-p').textContent = home ? t('See what is on the shelf right now, who has the rest, and when each book is back.') : view === 'ranking' ? t('Who has read the most. Every finished book earns points.') : view === 'me' ? t('What you have, what is reserved for you, and your points.') : view === 'assign' ? t('Choose a book, the classes and the dates. The students see it on their front page.') : view === 'online' ? t('Books readers shared as PDFs, checked by the librarian. Read them here on any device, or share your own.') : t('Every book, how many copies there are, and how many are on the shelf.');
+  $('#hero-p').textContent = home ? t('See what is on the shelf right now, who has the rest, and when each book is back.') : view === 'ranking' ? t('Who has read the most. Every finished book earns points.') : view === 'me' ? t('What you have, what is reserved for you, and your points.') : view === 'assign' ? t('Choose a book, the classes and the dates. The students see it on their front page.') : view === 'online' ? t('E-books, audiobooks and books readers shared, all in one place. Read and listen on any device, or share your own.') : t('Every book, how many copies there are, and how many are on the shelf.');
   $$('#site-nav [data-go]').forEach((b) => { if (b.dataset.go === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#brand-h').textContent = board ? 'Mutolaaxona' : t('Circulation Desk');
   paintShared(); paintMe();
