@@ -3391,7 +3391,15 @@ function current(stored) {
 async function read(req, url, s) {
   const full = url.searchParams.get('full') === '1', zip = url.searchParams.get('z') === '1', since = url.searchParams.get('since');
   if (full && !(await signedIn(req, s))) return json({ error: 'auth' }, 401);
-  const doc = current(await s.get('doc', { type: 'json' })), rev = doc.rev;
+  let stored = await s.getWithMetadata('doc', { type: 'json' });
+  if (stored && stored.data && stored.data.data && (stored.data.data.fundSeed || 0) < FUND_SEED) {
+    // the school's lists just arrived: they are saved once as a revision of their own, so every device sees a new revision and fetches them
+    const old = stored.data, seeded = withStart(old), savedAt = new Date().toISOString(), next = { rev: old.rev + 1, savedAt, data: cleanData(seeded.data), journal: [...(old.journal || []), { rev: old.rev + 1, at: savedAt, op: 'lists' }].slice(-JOURNAL) };
+    await keepSnapshot(s, old);
+    const put = await s.setJSON('doc', next, { onlyIfMatch: stored.etag });
+    if (!put || put.modified !== false) stored = { data: next };
+  }
+  const doc = current(stored ? stored.data : null), rev = doc.rev;
   if (full) return since !== null && Number(since) === rev ? json({ app: 'library-circulation', rev, unchanged: true, full: true }) : json({ app: 'library-circulation', ver: SERVER_VER, rev, data: doc.data, full: true }, 200, {}, zip);
   const cache = { 'cache-control': 'public, max-age=0, must-revalidate', 'netlify-cdn-cache-control': `public, max-age=${PUBLIC_CACHE_SECONDS}` };
   if (since !== null && Number(since) === rev) return json({ app: 'library-circulation', rev, unchanged: true }, 200, cache);
