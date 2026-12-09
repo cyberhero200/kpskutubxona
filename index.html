@@ -1384,6 +1384,43 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .au { animation: none; } .au-eq b, .au-spin { animation-duration: 3s; } }
 </style>
 <style id="online-css">
+
+/* ---------------- Library fund: the two funds and the kinds of book from the school's lists */
+.fundp { margin-bottom: 18px; padding: 20px 22px; }
+.fundp-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.fundp-head h2 { margin: 0; font: 600 21px var(--font-display); } .fundp-head p { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; max-width: 70ch; }
+.fundp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 4px; }
+.fundc { display: grid; gap: 2px; text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; color: var(--fg); position: relative; overflow: hidden; transition: transform .16s cubic-bezier(.34,1.56,.64,1), border-color .2s, box-shadow .2s; }
+.fundc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--muted); }
+.fundc.U::before { background: #1f5fd6; } .fundc.B::before { background: #c2932f; } .fundc.X::before { background: #8a8f98; } .fundc.ALL::before { background: linear-gradient(#1f5fd6, #c2932f); }
+.fundc small { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.fundc b { font: 700 30px/1.1 var(--font-display); font-variant-numeric: tabular-nums; } .fundc span { font-size: 13px; color: var(--muted); }
+.fundc:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); } .fundc.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.fundp.shut .fundp-cards { margin-bottom: 0; }
+.fundp-tw { overflow-x: auto; margin-top: 12px; }
+.fundp-t { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+.fundp-t th, .fundp-t td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.fundp-t thead th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+.fundp-t .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .fundp-t td.num small { display: block; font-size: 11.5px; color: var(--muted); }
+.fundp-t .tot { font-weight: 700; } .fundp-t tbody th { font-weight: 600; }
+.fundp-t tbody tr { cursor: pointer; transition: background .15s; } .fundp-t tbody tr:hover, .fundp-t tbody tr:focus-visible { background: var(--accent-soft); outline: none; } .fundp-t tbody tr.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.fundp-t tfoot th, .fundp-t tfoot td { border-bottom: 0; font-weight: 700; padding-top: 12px; }
+.fundp-t td.bar { width: 22%; min-width: 120px; } .fundp-t td.bar > i { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--sunken); }
+.fundp-t td.bar i i { display: block; height: 100%; } .fundp-t td.bar .u, .fundp-key .u { background: #1f5fd6; } .fundp-t td.bar .b, .fundp-key .b { background: #c2932f; }
+.fundp-key { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .fundp-key .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; }
+.gdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; background: var(--muted); vertical-align: 0; }
+.g-badiiy { --g: #2f7d6b; } .g-cambridge { --g: #1f5fd6; } .g-ingliz { --g: #b5404b; } .g-oquv { --g: #7a52c7; } .g-mahalliy { --g: #c2932f; } .g-siyosiy { --g: #4d6178; } .g-elektron { --g: #1e9bb0; } .g-none { --g: #8a8f98; }
+.gdot[class*="g-"] { background: var(--g); }
+.fund-line { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.pill.nashr { background: color-mix(in srgb, var(--g, #888) 14%, transparent); color: color-mix(in srgb, var(--g, #888) 75%, var(--fg)); border-color: color-mix(in srgb, var(--g, #888) 35%, transparent); }
+.pill.nashr::before { background: var(--g, #888); }
+.fund-line .fs::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; background: #8a8f98; }
+.fund-line .fs.U::before { background: #1f5fd6; } .fund-line .fs.B::before { background: #c2932f; } .fund-line .fs b { color: var(--fg); }
+.fundp-t th, .fundp-t td { background: none !important; border-radius: 0 !important; box-shadow: none; }
+.fundp-t tbody th, .fundp-t tfoot th { text-transform: none !important; letter-spacing: normal !important; font-size: 14.5px !important; color: var(--fg) !important; }
+.fundp-t tbody tr.on th { box-shadow: inset 3px 0 0 var(--accent); }
+#bd-active:empty { display: none; } #bd-active { margin-top: 8px; }
+@media (max-width: 640px) { .fundp { padding: 16px; } .fundp-head { flex-direction: column; } .fundc b { font-size: 25px; } .fundp-cards { grid-template-columns: 1fr 1fr; } }
 /* ---------------- Online books */
 .site-nav button { white-space: nowrap; }
 @media (max-width: 1200px) and (min-width: 721px) { .site-nav button { padding: 0 11px; font-size: 14px; } }
@@ -1580,6 +1617,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
   </section>
 
   <section id="view-catalog" aria-label="All books" hidden>
+    <div id="fund-panel"></div>
     <div class="board-bar">
       <div class="filters" id="bd-filters" role="group" aria-label="Filter books"></div>
       <p class="hint" id="cat-count"></p>
@@ -1793,6 +1831,8 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
           <div><label class="field-label" for="ab-author">Author (optional)</label><input class="ctl" id="ab-author" autocomplete="off" maxlength="80"></div>
           <div><label class="field-label" for="ab-shelf">Shelf (optional)</label><input class="ctl" id="ab-shelf" autocomplete="off" maxlength="20"></div>
           <div><label class="field-label" for="ab-isbn">ISBN (optional)</label><input class="ctl" id="ab-isbn" autocomplete="off" spellcheck="false" inputmode="text" maxlength="20" placeholder="9781108744539" style="font-family:var(--font-mono)"></div>
+          <div><label class="field-label" for="ab-nashr">Kind of book</label><select class="ctl" id="ab-nashr"></select></div>
+          <div><label class="field-label" for="ab-fund">Fund</label><select class="ctl" id="ab-fund"></select></div>
           <div><label class="field-label" for="ab-copies">How many copies</label><input class="ctl" id="ab-copies" type="number" min="1" max="50" step="1" value="1" inputmode="numeric"></div>
           <div class="wide"><label class="field-label" for="ab-numbers">Numbers on the copies (separate with commas)</label><input class="ctl" id="ab-numbers" autocomplete="off" spellcheck="false" maxlength="400" style="font-family:var(--font-mono)"></div>
         </div>
@@ -2067,6 +2107,35 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // English strings are the keys. t() returns the Uzbek text when Uzbek is selected and falls back to English.
 // Switching language saves the choice and reloads, so every label, message and date is built in one language.
 const UZ = {
+  "Fiction (Cyrillic script)": "Badiiy adabiyot (kirill yozuvida)",
+  "Fiction (Latin script)": "Badiiy adabiyot (lotin yozuvida)",
+  "Political literature": "Siyosiy adabiyotlar",
+  "Books with digital resources": "Elektron darsliklar",
+  "Cambridge textbooks and resources": "Cambridge darsligi va o‘quv resursi",
+  "Oxford publications": "Oxford nashri",
+  "Local textbooks": "Mahalliy darsliklar",
+  "English-language books": "Ingliz tilidagi adabiyotlar",
+  "Study guides": "O‘quv qo‘llanmalar",
+  "Language guides and dictionaries": "Til o‘rganish qo‘llanmasi va lug‘atlar",
+  "Science and study guides": "Fan va o‘quv qo‘llanmalari",
+  "Fiction": "Badiiy adabiyotlar",
+  "Cambridge textbooks": "Cambridge darsliklari",
+  "General fund": "Umumiy fond",
+  "Donated fund": "Beg‘araz berilgan kitoblar",
+  "Not in the lists": "Ro‘yxatlardan tashqari",
+  "Kind not set": "Turi belgilanmagan",
+  "Library fund": "Kutubxona fondi",
+  "As the school’s lists count it: the general fund (inventory of 31 May 2026) and donated books (report of 30 November 2026).": "Maktab ro‘yxatlari bo‘yicha: umumiy fond (31.05.2026 holatiga) va beg‘araz berilgan kitoblar (30.11.2026 hisoboti).",
+  "Hide": "Yashirish",
+  "Show": "Ko‘rsatish",
+  "copies": "dona",
+  "{n} titles": "{n} nom",
+  "Whole library": "Butun kutubxona",
+  "Kind of book": "Nashr turi",
+  "Click a line to see only those books.": "Faqat o‘sha kitoblarni ko‘rish uchun qatorni bosing.",
+  "Fund of the new copies": "Yangi nusxalar fondi",
+  "Fund": "Fond",
+  "Not set": "Belgilanmagan",
   "A few words about it (optional)": "Kitob haqida bir-ikki gap (ixtiyoriy)",
   "About the book": "Kitob haqida",
   "Add an online book": "Onlayn kitob qo‘shish",
@@ -3234,6 +3303,35 @@ const UZ = {
 };
 // Russian: counted nouns are short forms (дн., кн., экз.), because the page cannot change a word's ending after a number.
 const RU = {
+  "Fiction (Cyrillic script)": "Художественная литература (кириллица)",
+  "Fiction (Latin script)": "Художественная литература (латиница)",
+  "Political literature": "Политическая литература",
+  "Books with digital resources": "Электронные учебники",
+  "Cambridge textbooks and resources": "Учебники и ресурсы Cambridge",
+  "Oxford publications": "Издания Oxford",
+  "Local textbooks": "Местные учебники",
+  "English-language books": "Литература на английском",
+  "Study guides": "Учебные пособия",
+  "Language guides and dictionaries": "Пособия по языкам и словари",
+  "Science and study guides": "Научные и учебные пособия",
+  "Fiction": "Художественная литература",
+  "Cambridge textbooks": "Учебники Cambridge",
+  "General fund": "Общий фонд",
+  "Donated fund": "Безвозмездно переданные",
+  "Not in the lists": "Вне списков",
+  "Kind not set": "Вид не указан",
+  "Library fund": "Фонд библиотеки",
+  "As the school’s lists count it: the general fund (inventory of 31 May 2026) and donated books (report of 30 November 2026).": "По спискам школы: общий фонд (на 31.05.2026) и безвозмездно переданные книги (отчёт на 30.11.2026).",
+  "Hide": "Скрыть",
+  "Show": "Показать",
+  "copies": "экз.",
+  "{n} titles": "{n} назв.",
+  "Whole library": "Вся библиотека",
+  "Kind of book": "Вид издания",
+  "Click a line to see only those books.": "Нажмите на строку, чтобы увидеть только эти книги.",
+  "Fund of the new copies": "Фонд новых экземпляров",
+  "Fund": "Фонд",
+  "Not set": "Не указан",
   "A few words about it (optional)": "Пара слов о книге (необязательно)",
   "About the book": "О книге",
   "Add an online book": "Добавить онлайн-книгу",
@@ -4831,6 +4929,7 @@ const log = [];
 let nextLoanId = 1;
 let seenHolds = null;   // reservations the desk has already been told about (see noteHolds)
 let seed = 0;   // which CATALOG the library already contains (see mergeCatalog)
+let fundSeed = 0;   // set by the server once the two funds of the school's lists are in the library; only carried along here
 let pinSeed = 0;   // set by the server once the codes from the paper slips are in the library; only carried along here
 let houseSeed = 0;   // which list of houses the people already carry (see seedHouses)
 let houseTotals = null;   // readers' pages: how many students each house has, as told by the server (the page itself only knows the readers who borrowed)
@@ -6224,9 +6323,9 @@ function bulkButton() {
   tb.insertAdjacentHTML('beforeend', `<button class="btn" type="button" id="bulk-open">${t('Add many files')}</button>`);
   $('#bulk-open').addEventListener('click', bulkOpen);
 }
-const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, online: olBooks, log: activity, nextLoanId, seed, pinSeed, houseSeed, picRev, settings });
+const snapshot = () => ({ people: students, books, copies, loans, reservations, requests, assignments, likes, online: olBooks, log: activity, nextLoanId, seed, pinSeed, houseSeed, fundSeed, picRev, settings });
 /** The lists a backup file or a saved copy may carry, old files included (they simply have fewer). */
-const pickData = (d) => ({ settings: d.settings, people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, online: d.online, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, picRev: d.picRev });
+const pickData = (d) => ({ settings: d.settings, people: d.people, books: d.books, copies: d.copies, loans: d.loans, reservations: d.reservations, requests: d.requests, assignments: d.assignments, likes: d.likes, online: d.online, log: d.log, nextLoanId: d.nextLoanId, seed: d.seed, pinSeed: d.pinSeed, houseSeed: d.houseSeed, fundSeed: d.fundSeed, picRev: d.picRev });
 const refill = (list, items) => { const next = items.slice(); list.length = 0; for (let i = 0; i < next.length; i++) list.push(next[i]); };
 const validData = (d) => !!d && [d.people, d.books, d.copies, d.loans, d.reservations].every(Array.isArray);
 function applyData(d) {
@@ -6244,7 +6343,7 @@ function applyData(d) {
   refill(activity, Array.isArray(d.log) ? d.log : []);
   reservations.forEach((r, i) => { if (r.id === undefined || r.id === null) r.id = `o${i + 1}`; });
   nextLoanId = d.nextLoanId || loans.reduce((n, l) => Math.max(n, l.id), 0) + 1;
-  seed = d.seed || 0; pinSeed = d.pinSeed || 0; houseSeed = d.houseSeed || 0; picRev = Number(d.picRev) || 0;
+  seed = d.seed || 0; pinSeed = d.pinSeed || 0; houseSeed = d.houseSeed || 0; fundSeed = d.fundSeed || 0; picRev = Number(d.picRev) || 0;
   if (API && me && me.token && picRev !== picsRev) setTimeout(pullPics, 0);   // someone changed a picture: ask which ones there are now
   if ('houses' in d) houseTotals = d.houses && typeof d.houses === 'object' && !Array.isArray(d.houses) ? d.houses : null;
   dataGen++; touch();
@@ -7249,6 +7348,7 @@ $('#tt-search').addEventListener('input', (e) => { tt.q = e.target.value.trim();
 /** ISBN: keep only digits (and a final X for the old 10-digit kind); returns '' when empty, null when it is not 10 or 13 characters. */
 const cleanIsbn = (raw) => { const v = String(raw || '').replace(/[\s\-–—]/g, '').toUpperCase(); if (!v) return ''; return /^(\d{13}|\d{9}[\dX])$/.test(v) ? v : null; };
 const isbnOwner = (isbn, exceptId) => books.find((b) => b.id !== exceptId && b.isbn && cleanIsbn(b.isbn) === isbn);
+queueMicrotask(() => { $('#ab-nashr').innerHTML = nashrOptions(''); $('#ab-fund').innerHTML = fundOptions(''); });   // the lists of kinds and funds are defined further down
 const ab = { form: $('#ab-form'), open: $('#ab-open'), title: $('#ab-title'), author: $('#ab-author'), shelf: $('#ab-shelf'), isbn: $('#ab-isbn'), copies: $('#ab-copies'), numbers: $('#ab-numbers'), msg: $('#ab-msg') };
 function abToggle(show) {
   ab.form.hidden = !show; ab.open.setAttribute('aria-expanded', String(show)); ab.msg.textContent = '';
@@ -7285,7 +7385,9 @@ ab.form.addEventListener('submit', (e) => {
   if (isNew) { book = makeBook({ id: books.reduce((n, b) => Math.max(n, b.id), 0) + 1, isbn: isbn || null, enTitle: title, enAuthor: author, uzTitle: title, uzAuthor: author, addedOn: today() }); books.push(book); }
   if (isbn && !book.isbn) { book.isbn = isbn; dataGen++; }
   let lastId = copies.reduce((n, x) => Math.max(n, x.id), 0);
-  for (let i = 0; i < count; i++) copies.push({ id: ++lastId, bookId: book.id, barcode: numbers[i], status: 'AVAILABLE', condition: 'GOOD', shelf });
+  const fund = $('#ab-fund').value, nashr = $('#ab-nashr').value;
+  if (nashr && !book.nashr) book.nashr = nashr;
+  for (let i = 0; i < count; i++) copies.push({ id: ++lastId, bookId: book.id, barcode: numbers[i], status: 'AVAILABLE', condition: 'GOOD', shelf, ...(fund ? { fund } : {}) });
   record('book-add', book.enTitle, `${count} × ${numbers.join(', ')}`.slice(0, 200)); save(); tt.open = book.id; tt.q = ''; $('#tt-search').value = ''; tt.filter = 'ALL';
   abToggle(false); renderAll();
   toast(t(isNew ? 'Added “{title}” with {copies}.' : 'Added {copies} to “{title}”.', { title: book.title, copies: plural(count, 'copy', 'copies') }));
@@ -7539,7 +7641,7 @@ function stRender() {
 }
 
 // ================================================================ STUDENT PAGE (read-only, names and classes only)
-const bd = { q: '', filter: 'ALL', limit: PAGE };
+const bd = { q: '', filter: 'ALL', limit: PAGE, fund: 'ALL', grp: 'ALL' };
 const inDays = (n) => (n === 0 ? t('today') : n === 1 ? t('tomorrow') : t('in {n} days', { n }));
 /** When can someone walking in today get this title? Copies due back first go to readers already waiting. */
 function freeToBorrow(a) {
@@ -8105,8 +8207,92 @@ function bdRender(animate) {
   mqInit(); fanStart();
   $('#bd-updated').textContent = t('As of {time}. To borrow or reserve a book, ask at the library desk.', { time: fmtDateTime(new Date()) });
 }
+// ---- The library's two funds and the kind of every book, as the school's own lists have them (the column "Nashrlar nomi").
+// U: the general fund (Umumiy kitoblar), copies K<row>-<n>. B: the donated fund (beg‘araz berilgan kitoblar), copies B<line>-<n>.
+// A copy without a fund was typed in at the desk and is in neither list yet.
+const NASHR = { 'badiiy-k': ['Fiction (Cyrillic script)', 'badiiy'], 'badiiy-l': ['Fiction (Latin script)', 'badiiy'], siyosiy: ['Political literature', 'siyosiy'], elektron: ['Books with digital resources', 'elektron'], cambridge: ['Cambridge textbooks and resources', 'cambridge'], oxford: ['Oxford publications', 'cambridge'], mahalliy: ['Local textbooks', 'mahalliy'], ingliz: ['English-language books', 'ingliz'], oquv: ['Study guides', 'oquv'], til: ['Language guides and dictionaries', 'oquv'], fan: ['Science and study guides', 'oquv'] };
+const NASHR_GROUPS = [['badiiy', 'Fiction'], ['cambridge', 'Cambridge textbooks'], ['ingliz', 'English-language books'], ['oquv', 'Study guides'], ['mahalliy', 'Local textbooks'], ['siyosiy', 'Political literature'], ['elektron', 'Books with digital resources']];
+const FUNDS = [['U', 'General fund'], ['B', 'Donated fund']];
+const nashrGroup = (k) => (NASHR[k] ? NASHR[k][1] : '');
+const nashrName = (k) => (NASHR[k] ? t(NASHR[k][0]) : '');
+const groupName = (g) => { const x = NASHR_GROUPS.find(([k]) => k === g); return x ? t(x[1]) : t('Kind not set'); };
+const fundName = (f) => (f === 'U' ? t('General fund') : f === 'B' ? t('Donated fund') : t('Not in the lists'));
+let fundMemo = null;
+/** Copies and titles by fund and by kind, counted the way the lists count them: every copy still in the library (lost and written-off ones left out). */
+function fundTally() {
+  const key = `${dataGen}|${copies.length}|${books.length}|${copies.reduce((n, c) => n + (c.status === 'LOST' || c.status === 'WITHDRAWN' ? 1 : 0), 0)}`;
+  if (fundMemo && fundMemo.key === key) return fundMemo;
+  const z = () => ({ U: 0, B: 0, X: 0 }), groups = new Map([...NASHR_GROUPS.map(([g]) => [g, { copies: z(), titles: z() }]), ['', { copies: z(), titles: z() }]]);
+  const fund = z(), titles = z(), ofBook = new Map(), seen = new Set();
+  for (const c of copies) {
+    if (c.status === 'LOST' || c.status === 'WITHDRAWN') continue;
+    const b = bookById(c.bookId); if (!b) continue;
+    const f = c.fund === 'U' || c.fund === 'B' ? c.fund : 'X', g = copyGroup(c, b), row = groups.get(g) || groups.get('');
+    fund[f]++; row.copies[f]++;
+    let mine = ofBook.get(b.id); if (!mine) { mine = { U: 0, B: 0, X: 0, groups: new Set() }; ofBook.set(b.id, mine); }
+    mine[f]++; mine.groups.add(g);
+    const tk = `${b.id}|${f}`; if (!seen.has(tk)) { seen.add(tk); titles[f]++; }
+    const gk = `${b.id}|${f}|${g}`; if (!seen.has(gk)) { seen.add(gk); row.titles[f]++; }
+  }
+  fundMemo = { key, groups, fund, titles, ofBook, total: fund.U + fund.B + fund.X, titlesAll: ofBook.size };
+  return fundMemo;
+}
+const copyGroup = (c, b) => nashrGroup(c.nashr || (b && b.nashr));
+let fundOpen = true;
+try { fundOpen = localStorage.getItem('kps-fund-open') !== '0'; } catch (_) { /* private mode */ }
+/** The panel at the top of Books: the two funds side by side, then every kind of book with its copies in each fund. */
+function fundPanel() {
+  const el = $('#fund-panel'); if (!el) return;
+  const f = fundTally();
+  if (!f.total) { setHtml(el, ''); return; }
+  const n = (x) => fmtNum(x), pct = (a, b) => (b ? Math.max(a ? 1.5 : 0, (a / b) * 100) : 0);
+  const card = (k, label, copiesN, titlesN, extra) => `<button type="button" class="fundc ${k}${bd.fund === k ? ' on' : ''}" data-fund="${k}" aria-pressed="${bd.fund === k}">
+      <small>${label}</small><b>${n(copiesN)}</b><span>${t('copies')} · ${t('{n} titles', { n: n(titlesN) })}</span>${extra || ''}</button>`;
+  const rows = [...NASHR_GROUPS.map(([g]) => g), ''].map((g) => [g, f.groups.get(g)]).filter(([, r]) => r.copies.U + r.copies.B + r.copies.X > 0);
+  const max = Math.max(...rows.map(([, r]) => r.copies.U + r.copies.B + r.copies.X), 1);
+  const showX = f.fund.X > 0;
+  setHtml(el, `<section class="fundp panel${fundOpen ? '' : ' shut'}">
+    <div class="fundp-head"><div><h2>${t('Library fund')}</h2><p>${t('As the school’s lists count it: the general fund (inventory of 31 May 2026) and donated books (report of 30 November 2026).')}</p></div>
+      <button type="button" class="btn small" data-fund-toggle aria-expanded="${fundOpen}">${fundOpen ? t('Hide') : t('Show')}</button></div>
+    <div class="fundp-cards">${card('U', t('General fund'), f.fund.U, f.titles.U)}${card('B', t('Donated fund'), f.fund.B, f.titles.B)}${showX ? card('X', t('Not in the lists'), f.fund.X, f.titles.X) : ''}
+      ${card('ALL', t('Whole library'), f.total, f.titlesAll)}</div>
+    ${fundOpen ? `<div class="fundp-tw"><table class="fundp-t"><thead><tr><th>${t('Kind of book')}</th><th class="num">${t('General fund')}</th><th class="num">${t('Donated fund')}</th>${showX ? `<th class="num">${t('Not in the lists')}</th>` : ''}<th class="num">${t('Total')}</th><th class="bar" aria-hidden="true"></th></tr></thead>
+      <tbody>${rows.map(([g, r]) => { const all = r.copies.U + r.copies.B + r.copies.X; return `<tr class="${bd.grp === g ? 'on' : ''}" data-grp="${g || 'NONE'}" tabindex="0" role="button" aria-pressed="${bd.grp === g}">
+        <th scope="row"><i class="gdot g-${g || 'none'}"></i>${esc(groupName(g))}</th>
+        <td class="num">${n(r.copies.U)}<small>${t('{n} titles', { n: n(r.titles.U) })}</small></td><td class="num">${n(r.copies.B)}<small>${t('{n} titles', { n: n(r.titles.B) })}</small></td>${showX ? `<td class="num">${n(r.copies.X)}</td>` : ''}<td class="num tot">${n(all)}</td>
+        <td class="bar" aria-hidden="true"><i style="width:${(all / max) * 100}%"><i class="u" style="width:${pct(r.copies.U, all)}%"></i><i class="b" style="width:${pct(r.copies.B, all)}%"></i></i></td></tr>`; }).join('')}</tbody>
+      <tfoot><tr><th scope="row">${t('Total')}</th><td class="num">${n(f.fund.U)}</td><td class="num">${n(f.fund.B)}</td>${showX ? `<td class="num">${n(f.fund.X)}</td>` : ''}<td class="num tot">${n(f.total)}</td><td></td></tr></tfoot></table></div>
+      <p class="hint fundp-key"><i class="sw u"></i>${t('General fund')} <i class="sw b"></i>${t('Donated fund')} · ${t('Click a line to see only those books.')}</p>` : ''}
+  </section>`);
+}
+/** The fund and kind of one title, written under its name in the list of books. */
+function fundLine(b) {
+  const f = fundTally().ofBook.get(b.id); if (!f && !b.nashr) return '';
+  const parts = f ? [['U', f.U], ['B', f.B], ['X', f.X]].filter(([, x]) => x).map(([k, x]) => `<span class="fs ${k}">${fundName(k)}: <b>${x}</b> ${t('copies')}</span>`) : [];
+  return `<span class="fund-line">${b.nashr ? `<span class="pill nashr g-${nashrGroup(b.nashr)}">${esc(nashrName(b.nashr))}</span>` : ''}${parts.join('')}</span>`;
+}
+const fundFits = (b) => {
+  if (bd.fund === 'ALL' && bd.grp === 'ALL') return true;
+  const f = fundTally().ofBook.get(b.id); if (!f) return false;
+  if (bd.fund !== 'ALL' && !f[bd.fund]) return false;
+  return bd.grp === 'ALL' || f.groups.has(bd.grp === 'NONE' ? '' : bd.grp);
+};
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#view-catalog')) return;
+  const tg = e.target.closest('[data-fund-toggle]');
+  if (tg) { fundOpen = !fundOpen; try { localStorage.setItem('kps-fund-open', fundOpen ? '1' : '0'); } catch (_) { /* private mode */ } fundPanel(); return; }
+  const fd = e.target.closest('[data-fund]');
+  if (fd) { bd.fund = fd.dataset.fund === bd.fund ? 'ALL' : fd.dataset.fund; bd.limit = PAGE; catRender(true); return; }
+  const gr = e.target.closest('[data-grp]');
+  if (gr) { const g = gr.dataset.grp === 'NONE' ? 'NONE' : gr.dataset.grp; bd.grp = (g === 'NONE' ? 'NONE' : g) === bd.grp ? 'ALL' : g; bd.limit = PAGE; catRender(true); if (gr.dataset.grp !== undefined && gr.closest('#bd-active')) return; }
+});
+document.addEventListener('keydown', (e) => { const tr = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('tr[data-grp]'); if (tr) { e.preventDefault(); tr.click(); } });
+/** The fund and kind a librarian picks for a book and its new copies. */
+const nashrOptions = (cur) => `<option value="">${t('Not set')}</option>${Object.keys(NASHR).map((k) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(nashrName(k))}</option>`).join('')}`;
+const fundOptions = (cur) => `<option value=""${!cur ? ' selected' : ''}>${t('Not in the lists')}</option>${FUNDS.map(([k, l]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${t(l)}</option>`).join('')}`;
 /** Books: every title, how many copies there are, how many are on the shelf, who has the rest. */
 function catRender(animate) {
+  fundPanel();
   audioShelves();
   const all = ix().sorted.map(titleAvailability);
   const counts = { ALL: all.length, IN: all.filter((a) => a.available > 0).length, OUT: all.filter((a) => a.total > 0 && a.available === 0).length };
@@ -8119,14 +8305,14 @@ function catRender(animate) {
   $('#bd-filters').innerHTML = [['ALL', t('All books')], ['IN', t('On the shelf')], ...(counts.READ ? [['READ', t('Being read')]] : []), ['OUT', t('All out')], ...(counts.NEW ? [['NEW', t('New arrivals')]] : []), ...(counts.PDF ? [['PDF', t('E-books (PDF)')]] : []), ...(counts.AUDIO ? [['AUDIO', t('Audiobooks')]] : [])].map(([k, label]) =>
     `<button type="button" class="chip solid" data-filter="${k}" aria-pressed="${bd.filter === k}">${label} <span class="num">${counts[k]}</span></button>`).join('');
   const k = norm(bd.q);
-  const rows = all.filter((a) => (bd.filter === 'ALL' || (bd.filter === 'NEW' ? isFresh(a.book) : bd.filter === 'PDF' ? !!a.book.ebook : bd.filter === 'AUDIO' ? audioTracks(a.book).length > 0 : bd.filter === 'READ' ? a.borrowed > 0 : bd.filter === 'IN' ? a.available > 0 : a.total > 0 && a.available === 0)) && (!k || bookMatches(a.book, k)));
+  const rows = all.filter((a) => (bd.filter === 'ALL' || (bd.filter === 'NEW' ? isFresh(a.book) : bd.filter === 'PDF' ? !!a.book.ebook : bd.filter === 'AUDIO' ? audioTracks(a.book).length > 0 : bd.filter === 'READ' ? a.borrowed > 0 : bd.filter === 'IN' ? a.available > 0 : a.total > 0 && a.available === 0)) && fundFits(a.book) && (!k || bookMatches(a.book, k)));
   const shown = rows.slice(0, bd.limit);
   $('#cat-more').innerHTML = moreRow(shown.length, rows.length, 'cat');
   $('#cat-body').innerHTML = shown.map((a, i) => {
     const out = loansOutOf(a.book.id);
     return `<article class="cat-row ${a.available > 0 ? '' : 'out'}" style="--i:${Math.min(i, 16)}">
       ${miniCover(a.book, true)}
-      <div class="cat-main">${isFresh(a.book) ? `<span class="pill ink" style="margin-bottom:4px">${t('New')}</span>` : ''}<h3>${esc(a.book.title)}</h3>${origTitle(a.book)}<span class="sub">${esc(a.book.author)}</span>${ebookRow(a.book)}${audioRow(a.book)}</div>
+      <div class="cat-main">${isFresh(a.book) ? `<span class="pill ink" style="margin-bottom:4px">${t('New')}</span>` : ''}<h3>${esc(a.book.title)}</h3>${origTitle(a.book)}<span class="sub">${esc(a.book.author)}</span>${fundLine(a.book)}${ebookRow(a.book)}${audioRow(a.book)}</div>
       <dl class="cat-counts">
         <div><dt>${t('Total')}</dt><dd>${a.total}</dd></div>
         <div><dt>${t('On shelf')}</dt><dd class="${a.available ? 'yes' : 'no'}">${a.available}</dd></div>
@@ -8139,6 +8325,9 @@ function catRender(animate) {
   $('#cat-body').classList.toggle('anim', !!animate);
   const copiesTotal = rows.reduce((n, a) => n + a.total, 0);
   $('#cat-count').textContent = t('{books} · {copies}', { books: plural(rows.length, 'book'), copies: plural(copiesTotal, 'copy', 'copies') });
+  const act = [bd.fund !== 'ALL' && [fundName(bd.fund), 'data-fund', bd.fund], bd.grp !== 'ALL' && [groupName(bd.grp === 'NONE' ? '' : bd.grp), 'data-grp', bd.grp]].filter(Boolean);
+  let box = $('#bd-active'); if (!box) { $('#bd-filters').insertAdjacentHTML('afterend', '<div class="filters" id="bd-active" aria-label="Fund filter"></div>'); box = $('#bd-active'); }
+  setHtml(box, act.map(([label, attr, v]) => `<button type="button" class="chip solid" ${attr}="${v}" aria-pressed="true" title="${t('Show all')}">${esc(label)} ✕</button>`).join(''));
   const empty = $('#bd-empty'); empty.hidden = rows.length > 0;
   empty.textContent = t('No books match. Try part of the title or the author.');
 }
@@ -8816,7 +9005,9 @@ function titleTools(a) {
       <div class="wide"><label class="field-label" for="te-author">${t('Author (optional)')}</label><input class="ctl" id="te-author" autocomplete="off" maxlength="80" value="${esc(b.enAuthor || '')}" style="font-family:var(--font-ui)"></div>
       <div class="wide"><label class="field-label" for="te-isbn">${t('ISBN (optional)')}</label><input class="ctl" id="te-isbn" autocomplete="off" spellcheck="false" maxlength="20" value="${esc(b.isbn || '')}" style="font-family:var(--font-mono)"></div>
       <div class="wide"><span class="field-label">${t('Numbers on the copies')}</span><div class="nb-grid">${(ix().ofBook.get(b.id) || []).map((c, i) => `<div><label class="field-label" for="te-copy-${c.id}">${t('Copy {n}', { n: i + 1 })}</label><input class="ctl" id="te-copy-${c.id}" data-te-copy="${c.id}" autocomplete="off" spellcheck="false" maxlength="40" value="${esc(c.barcode)}" style="font-family:var(--font-mono)"></div>`).join('')}</div></div>
-      <div class="wide"><label class="field-label" for="te-new">${t('Add more copies (separate the numbers with commas)')}</label><input class="ctl" id="te-new" autocomplete="off" spellcheck="false" maxlength="400" style="font-family:var(--font-mono)"></div></div>
+      <div class="wide"><label class="field-label" for="te-new">${t('Add more copies (separate the numbers with commas)')}</label><input class="ctl" id="te-new" autocomplete="off" spellcheck="false" maxlength="400" style="font-family:var(--font-mono)"></div>
+      <div><label class="field-label" for="te-nashr">${t('Kind of book')}</label><select class="ctl" id="te-nashr">${nashrOptions(b.nashr)}</select></div>
+      <div><label class="field-label" for="te-fund">${t('Fund of the new copies')}</label><select class="ctl" id="te-fund">${fundOptions((ix().ofBook.get(b.id) || []).map((c) => c.fund).find(Boolean) || '')}</select></div></div>
       <p class="field-msg" id="te-msg" role="alert"></p><div class="actions"><button class="btn small" type="submit" style="background:var(--accent);color:var(--accent-fg);border-color:var(--accent)">${t('Save')}</button><button class="btn small" type="button" data-title-cancel>${t('Cancel')}</button></div></form>`;
   return `<div class="title-tools">
     <button type="button" class="chip solid" data-feature="week" data-book="${b.id}" aria-pressed="${!!b.week}">${t('Book of the Week')}</button>
@@ -8932,12 +9123,14 @@ $('#view-titles').addEventListener('submit', (e) => {
     if (clash && !moved) { fail(t('Number {n} is already used by “{title}”.', { n: clash.barcode, title: bookById(clash.bookId).title })); return $('#te-new').focus(); }
     seen.add(k);
   }
-  const was = b.enTitle;
+  const was = b.enTitle, nashr = $('#te-nashr').value;
   b.isbn = isbn || null;
+  if (nashr) b.nashr = nashr; else delete b.nashr;
   renames.forEach(([c, v]) => { record('copy', `${b.enTitle} [${c.barcode}]`, `number: ${c.barcode} → ${v}`.slice(0, 200)); c.barcode = v; });
   if (extra.length) {
     let lastId = copies.reduce((n, x) => Math.max(n, x.id), 0);
-    extra.forEach((n) => copies.push({ id: ++lastId, bookId: b.id, barcode: n, status: 'AVAILABLE', condition: 'GOOD', shelf: own[0] ? own[0].shelf || '' : '' }));
+    const fund = $('#te-fund').value;
+    extra.forEach((n) => copies.push({ id: ++lastId, bookId: b.id, barcode: n, status: 'AVAILABLE', condition: 'GOOD', shelf: own[0] ? own[0].shelf || '' : '', ...(fund ? { fund } : {}) }));
     record('book-add', b.enTitle, `${extra.length} × ${extra.join(', ')}`.slice(0, 200));
   }
   if (b.uzTitle === b.enTitle) b.uzTitle = title; b.enTitle = title;

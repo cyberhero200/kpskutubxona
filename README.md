@@ -182,6 +182,18 @@ Bilib qo‘ying:
 
 **Qoidalar:** Kitob berish → «Kitob berish qoidalari» → «O‘zgartirish». Odatiy muddat, eng uzun muddat (0 = cheklov yo‘q), uzaytirish kunlari va soni, bron javonda necha kun turishi, bir kishining bronlari soni va bron qilishda so‘rash mumkin bo‘lgan eng uzun muddat. Qoidalar kutubxona bilan birga serverda saqlanadi. Kitob berishda tezkor tugmalar: 7 va 14 kun, 1, 3, 6 oy, 1 yil, o‘quv yili oxirigacha (31-may), yoki istalgan sana.
 
+### Kutubxona fondi: umumiy fond va beg‘araz berilgan kitoblar
+
+Kitoblar maktabning ikki ro‘yxatidan olingan va saytda alohida ko‘rinadi:
+
+- **Umumiy fond** (“Umumiy kitoblar”, 31.05.2026 holatiga): 1571 qator, 7545 dona. Nusxa raqami `K<qator>-<nusxa>` (masalan `K489-03`).
+- **Beg‘araz berilgan kitoblar** (noyabr 2026 hisoboti, 30.11.2026): 1279 qator, 7597 dona. Nusxa raqami `B<qator>-<nusxa>`, qator raqami noyabr hisobotidagi tartib bo‘yicha.
+- Har bir kitobda **nashr turi** bor (ro‘yxatdagi “Nashrlar nomi” ustuni): badiiy adabiyot (kirill/lotin), Cambridge darsliklari, ingliz tilidagi adabiyot, o‘quv qo‘llanmalar, mahalliy darsliklar, siyosiy adabiyotlar, elektron darsliklar.
+- «Kitoblar» sahifasining tepasida **«Kutubxona fondi»** jadvali bor: har bir nashr turidan umumiy fondda va beg‘araz fondda necha dona va necha nom kitob borligi, jami. Qatorni yoki fond kartasini bossangiz, ro‘yxatda faqat o‘sha kitoblar qoladi. Har bir kitob ostida uning turi va qaysi fonddan necha dona ekani yozilgan.
+- Kutubxonachi kitob qo‘shganda yoki tahrirlaganda nashr turini va yangi nusxalar fondini tanlaydi. Fondi tanlanmagan nusxalar «Ro‘yxatlardan tashqari» bo‘lib ko‘rinadi.
+- Ro‘yxat kelishidan oldin qo‘lda kiritilgan nusxa beg‘araz ro‘yxatida xuddi shu nomdagi kitobga to‘g‘ri kelsa, ikki marta sanalmaydi: u beg‘araz fondiga qo‘shiladi.
+- Yangi oy hisobotini qo‘shish uchun ro‘yxat `netlify/functions/library.mjs` dagi `BEGARAZ` / `CATALOG` ga yoziladi va `FUND_SEED` bittaga oshiriladi: yetishmagan kitob va nusxalar qo‘shiladi, hech narsa o‘chirilmaydi.
+
 ### Onlayn kitoblar (kitobxonlar ulashadigan PDF kitoblar)
 
 Saytda «Onlayn» bo‘limi bor. Har qanday kirgan kitobxon «Kitob qo‘shish» tugmasini bosib PDF faylni tanlaydi (yoki sudrab tashlaydi), nomi, muallifi, janri, tili, yili va qisqa tavsifini yozadi, «bu kitobni ulashishga haqqim bor» belgisini qo‘yib kutubxonachiga yuboradi. Fayl 50 MB gacha, sahifalar soni o‘zi sanaladi.
