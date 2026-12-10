@@ -3659,9 +3659,8 @@ async function ebook(req, url, s) {
   if (!Number.isInteger(id) || id < 1) return json({ error: 'bad' }, 400);
   const cfg = ebookCfg();
   if (!cfg) return json({ error: 'no-storage' }, 503);
-  if (req.method === 'GET') {   // a reader (or the desk) opens a book
+  if (req.method === 'GET') {   // anyone opens a book: online books are open to every visitor, signed in or not
     const doc = withStart(await s.get('doc', { type: 'json' }));
-    if (!(await signedIn(req, s)) && !readerOf(req, doc.data, await secret(s))) return json({ error: 'auth' }, 401);
     const b = doc.data.books.find((x) => x.id === id);
     if (!b || !b.ebook || !ebookVer(b.ebook.v)) return json({ error: 'none' }, 404);
     const r = await sb(cfg, 'POST', `/object/sign/${EBOOK_BUCKET}/${ebookPath(id, b.ebook.v)}`, { expiresIn: 600 });
@@ -3751,10 +3750,10 @@ async function online(req, url, s) {
   const desk = await signedIn(req, s);
   if (req.method === 'GET') {   // open a book: the desk always, a reader a public one or their own
     const doc = withStart(await s.get('doc', { type: 'json' })), who = desk ? null : readerOf(req, doc.data, await secret(s));
-    if (!desk && !who) return json({ error: 'auth' }, 401);
+    if (op === 'mine' && !desk && !who) return json({ error: 'auth' }, 401);
     if (op === 'mine') return json({ mine: who ? (doc.data.online || []).filter((o) => o.by === who.id) : [] }, 200, { 'cache-control': 'no-store' });
     const o = (doc.data.online || []).find((x) => x.id === url.searchParams.get('id'));
-    if (!o || !(desk || o.status === 'approved' || o.by === who.id)) return json({ error: 'none' }, 404);
+    if (!o || !(desk || o.status === 'approved' || (who && o.by === who.id))) return json({ error: 'none' }, 404);   // public books for everyone, waiting ones only for whoever shared them
     const r = await sb(cfg, 'POST', `/object/sign/${EBOOK_BUCKET}/${onlinePath(o.v)}`, { expiresIn: 900 });
     const link = r.ok && r.data && (r.data.signedURL || r.data.signedUrl);
     if (!link) return r.status === 404 || r.status === 400 ? json({ error: 'gone' }, 404) : json({ error: 'storage' }, 502);
@@ -3829,8 +3828,7 @@ async function audio(req, url, s) {
   if (req.method === 'GET') {   // a reader (or the desk) plays one chapter
     const v = url.searchParams.get('v');
     if (!ebookVer(v)) return json({ error: 'bad' }, 400);
-    const doc = withStart(await s.get('doc', { type: 'json' }));
-    if (!(await signedIn(req, s)) && !readerOf(req, doc.data, await secret(s))) return json({ error: 'auth' }, 401);
+    const doc = withStart(await s.get('doc', { type: 'json' }));   // open to every visitor, like the PDFs
     const b = doc.data.books.find((x) => x.id === id);
     if (!b || !b.audio || !Array.isArray(b.audio.tracks) || !b.audio.tracks.some((t) => t && t.v === v)) return json({ error: 'none' }, 404);
     const r = await sb(cfg, 'POST', `/object/sign/${AUDIO_BUCKET}/${audioPath(id, v)}`, { expiresIn: 14400 });

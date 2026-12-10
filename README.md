@@ -200,7 +200,7 @@ Saytda «Onlayn» bo‘limi bor: unda kutubxonaning PDF kitoblari, audiokitoblar
 
 - Kitob darhol hammaga chiqmaydi: avval kutubxonachi panelidagi «Onlayn kitoblar» bo‘limiga tushadi (yonida kutayotganlar soni). Kutubxonachi kitobni ochib ko‘radi, keyin «Ochiq qilish» yoki «Rad etish» (sababini yozsa bo‘ladi, kitobxon uni ko‘radi). Ochiq kitobni «Javondan olish» yoki butunlay «O‘chirish» mumkin. Kutubxonachi o‘zi ham kitob qo‘sha oladi, u darhol ochiq bo‘ladi.
 - Kitobxon o‘z kitoblarini «Men ulashgan kitoblar»da ko‘radi: kutilmoqda / ochiq / qabul qilinmadi. Kutayotgan yoki rad etilgan kitobini qaytarib olishi mumkin.
-- Ochiq kitoblarni kirgan kitobxonlar sayt ichidagi o‘quvchida o‘qiydi (qolgan sahifa eslab qolinadi, internetsiz ham ochiladi). Qidiruv va janr bo‘yicha saralash bor.
+- Onlayn kitoblarni (PDF, audiokitob va ulashilgan kitoblar) saytga kirmagan mehmon ham o‘qiy va tinglay oladi; sayt ichidagi o‘quvchida ochiladi (qolgan sahifa eslab qolinadi, internetsiz ham ochiladi). Qidiruv va janr bo‘yicha saralash bor.
 - Cheklovlar: bir kitobxonda bir vaqtda 5 tadan ortiq kutayotgan kitob bo‘lmaydi, kuniga 10 tagacha.
 - Fayllar o‘sha `ebooks` bucket’ida (`online-….pdf`) saqlanadi, Supabase sozlamasi PDF kitoblar bilan bir xil.
 - **Muhim:** mualliflik huquqi bilan himoyalangan kitoblarni ochiq qilmang. Faqat erkin tarqatiladigan (mualliflik muddati o‘tgan, muallif ruxsat bergan yoki o‘quvchining o‘z asari) kitoblar javonga chiqsin.

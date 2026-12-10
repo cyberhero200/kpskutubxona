@@ -5086,7 +5086,8 @@ function storageWhy(err, fallback) {
   return fallback;
 }
 /** Who is asking: the desk (full view) or a signed-in reader. Null when nobody is signed in. */
-const ebookAuth = () => (remote.view === 'full' && remote.token ? { authorization: `Bearer ${remote.token}` } : me && me.token ? { authorization: `Reader ${me.token}` } : null);
+// Online books are open to everyone, signed in or not: a guest asks with no header at all (an empty object still counts as "may read")
+const ebookAuth = () => (remote.view === 'full' && remote.token ? { authorization: `Bearer ${remote.token}` } : me && me.token ? { authorization: `Reader ${me.token}` } : API ? {} : null);
 /** In the book list: "PDF" and a button to read it (or to sign in first). */
 function ebookRow(b) {
   if (!b.ebook || !ebookOn()) return '';
@@ -5311,7 +5312,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('[data-audio-al
 const AU = { b: null, v: null, open: false, speed: (() => { try { const s = Number(localStorage.getItem('audio-speed-v1')); return [0.75, 1, 1.25, 1.5, 1.75, 2].includes(s) ? s : 1; } catch (_) { return 1; } })(), sleep: null, sleepT: 0, urls: new Map(), lastSave: 0, opener: null, drag: false, list: false, loading: false };
 const auEl = new Audio(); auEl.preload = 'metadata';
 const AU_SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2], AU_SLEEP = [null, 15, 30, 45, 60, 'end'];
-const auWho = () => (me && me.id ? `r${me.id}` : 'desk');
+const auWho = () => (me && me.id ? `r${me.id}` : remote.token ? 'desk' : 'guest');   // a guest's place in a book is kept on this device
 const auPosAll = () => { try { return JSON.parse(localStorage.getItem('audio-pos-v1') || '{}') || {}; } catch (_) { return {}; } };
 const auPosGet = (b) => auPosAll()[`${auWho()}:${b.id}`] || null;
 function auPosSave() {
