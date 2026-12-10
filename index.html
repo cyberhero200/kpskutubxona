@@ -1423,6 +1423,12 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
 @media (max-width: 640px) { .fundp { padding: 16px; } .fundp-head { flex-direction: column; } .fundc b { font-size: 25px; } .fundp-cards { grid-template-columns: 1fr 1fr; } }
 /* ---------------- Online books */
 
+.qa-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+.qa-kind button { display: grid; justify-items: start; gap: 2px; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface-2); color: var(--fg); cursor: pointer; text-align: left; transition: border-color .2s, background .2s, transform .15s cubic-bezier(.34,1.56,.64,1); }
+.qa-kind button svg { width: 24px; height: 24px; color: var(--accent); margin-bottom: 4px; } .qa-kind button b { font-size: 15px; } .qa-kind button small { color: var(--muted); font-size: 12.5px; }
+.qa-kind button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; } .qa-kind button:active { transform: scale(.98); }
+#qa-hit { display: block; margin-top: 4px; min-height: 1em; }
+
 #ol-genres.ol-genres { display: block; }
 .ol-srcrow, .ol-grow { display: flex; flex-wrap: wrap; gap: 8px; } .ol-grow { margin-top: 10px; }
 .chip.ol-gchip { height: 30px; padding: 0 12px; font-size: 13px; }
@@ -1952,7 +1958,7 @@ html.rd-lock, html.rd-lock body { overflow: hidden; }
     <div class="panel">
       <div class="toolbar">
         <input class="search" id="olm-search" type="search" autocomplete="off" placeholder="Search online books: title, author, topic" aria-label="Search online books">
-        <button class="btn" type="button" data-olm-add>Add a book</button>
+        <button class="btn primary" type="button" data-olm-add>+ Add a PDF or audiobook</button>
       </div>
       <p class="hint">Readers share PDFs here. Open each one before making it public: only books that are free to share (public domain, or the author allows it) should go on the shelf.</p>
       <div class="filters" id="olm-filters" role="group" aria-label="Status" style="margin-bottom:14px"></div>
@@ -2113,6 +2119,24 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 // English strings are the keys. t() returns the Uzbek text when Uzbek is selected and falls back to English.
 // Switching language saves the choice and reloads, so every label, message and date is built in one language.
 const UZ = {
+  "+ Add a PDF or audiobook": "+ PDF yoki audiokitob qo‘shish",
+  "It is online!": "Onlaynga chiqdi!",
+  "“{title}” is on the Online page now, for every signed-in reader.": "“{title}” endi «Onlayn» sahifasida, kirgan har bir kitobxon uchun.",
+  "Add another": "Yana qo‘shish",
+  "Only the title is needed. The file goes online at once.": "Faqat kitob nomi kerak. Fayl darhol onlayn bo‘ladi.",
+  "What are you adding?": "Nima qo‘shyapsiz?",
+  "PDF book": "PDF kitob",
+  "up to {n} MB": "{n} MB gacha",
+  "one or more chapters (MP3, M4A…)": "bir yoki bir nechta bob (MP3, M4A…)",
+  "e.g. O‘tkan kunlar": "masalan, O‘tkan kunlar",
+  "Already in the library and already has a file: the new one replaces it.": "Bu kitob kutubxonada bor va fayli ham bor: yangisi eskisining o‘rniga qo‘yiladi.",
+  "Found in the library: the file is added to this book.": "Kutubxonada topildi: fayl shu kitobga qo‘shiladi.",
+  "A new book will be made with this title.": "Shu nom bilan yangi kitob yaratiladi.",
+  "Choose the audio files": "Audio fayllarni tanlang",
+  "Put online": "Onlaynga chiqarish",
+  "The file could not be uploaded. Check the internet and try again.": "Fayl yuklanmadi. Internetni tekshirib, yana urinib ko‘ring.",
+  "online book": "onlayn kitob",
+  "PDF, up to {n} MB. Only the title is needed; the rest helps readers find it.": "PDF, {n} MB gacha. Faqat nomi majburiy, qolgani kitobxonlarga topishda yordam beradi.",
   "E-books, audiobooks and books readers shared, all in one place. Read and listen on any device, or share your own.": "Elektron kitoblar, audiokitoblar va kitobxonlar ulashgan kitoblar — hammasi bir joyda. Istalgan qurilmada o‘qing va tinglang yoki o‘zingiz ham kitob qo‘shing.",
   "Library e-books": "Kutubxona elektron kitoblari",
   "Shared by readers": "Kitobxonlar ulashgan",
@@ -3317,6 +3341,24 @@ const UZ = {
 };
 // Russian: counted nouns are short forms (дн., кн., экз.), because the page cannot change a word's ending after a number.
 const RU = {
+  "+ Add a PDF or audiobook": "+ Добавить PDF или аудиокнигу",
+  "It is online!": "Книга онлайн!",
+  "“{title}” is on the Online page now, for every signed-in reader.": "«{title}» теперь на странице «Онлайн» для всех вошедших читателей.",
+  "Add another": "Добавить ещё",
+  "Only the title is needed. The file goes online at once.": "Нужно только название. Файл сразу появится онлайн.",
+  "What are you adding?": "Что вы добавляете?",
+  "PDF book": "PDF-книга",
+  "up to {n} MB": "до {n} МБ",
+  "one or more chapters (MP3, M4A…)": "одна или несколько глав (MP3, M4A…)",
+  "e.g. O‘tkan kunlar": "например, Минувшие дни",
+  "Already in the library and already has a file: the new one replaces it.": "Книга есть в библиотеке и у неё уже есть файл: новый заменит его.",
+  "Found in the library: the file is added to this book.": "Найдена в библиотеке: файл добавится к этой книге.",
+  "A new book will be made with this title.": "Будет создана новая книга с этим названием.",
+  "Choose the audio files": "Выберите аудиофайлы",
+  "Put online": "Выложить онлайн",
+  "The file could not be uploaded. Check the internet and try again.": "Файл не загрузился. Проверьте интернет и попробуйте снова.",
+  "online book": "онлайн-книга",
+  "PDF, up to {n} MB. Only the title is needed; the rest helps readers find it.": "PDF, до {n} МБ. Обязательно только название, остальное помогает найти книгу.",
   "E-books, audiobooks and books readers shared, all in one place. Read and listen on any device, or share your own.": "Электронные книги, аудиокниги и книги от читателей — всё в одном месте. Читайте и слушайте на любом устройстве или добавьте свою.",
   "Library e-books": "Электронные книги библиотеки",
   "Shared by readers": "Добавлены читателями",
@@ -5685,7 +5727,7 @@ function olCover(o, big) {
   const [a, b] = OL_HUE[o.genre] || OL_HUE.other, h = olHash(o.id), shift = (h % 24) - 12, pat = h % 4;
   const len = [...o.title].length, size = len > 60 ? 'xs' : len > 34 ? 's' : len > 16 ? 'm' : 'l';
   return `<span class="olcv p${pat}${big ? ' big' : ''}" style="--o1:${a + shift};--o2:${b + shift}" aria-hidden="true"><i class="olcv-sp"></i><i class="olcv-pt"></i>
-    <span class="olcv-top">${esc(olGenre(o.genre))}</span><span class="olcv-tt ${size}">${esc(o.title)}</span><i class="olcv-rule"></i><span class="olcv-au">${esc(o.author)}</span></span>`;
+    <span class="olcv-top">${esc(olGenre(o.genre))}</span><span class="olcv-tt ${size}">${esc(o.title)}</span>${o.author ? `<i class="olcv-rule"></i><span class="olcv-au">${esc(o.author)}</span>` : ''}</span>`;
 }
 const olWho = (o) => { const p = o.by && studentById(o.by); return p ? p.name : ''; };
 function olCard(o) {
@@ -5824,15 +5866,15 @@ function olAddPaint() {
   }
   const busy = ol.busy, steps = [t('PDF file'), t('About the book'), t('Send')], at = !ol.file ? 0 : busy ? 2 : 1;
   const opt = (list, cur) => list.map(([k, l]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${esc(k === 'other' || list === OL_GENRES ? t(l) : l)}</option>`).join('');
-  f.innerHTML = `<header class="ola-head"><div><h2 id="ola-h">${desk ? t('Add an online book') : t('Share a book')}</h2><p class="hint">${t('PDF, up to {n} MB. Fields marked * are needed.', { n: EBOOK_MB })}</p></div><button type="button" class="rd-ib" data-ola-close aria-label="${t('Close')}"${busy ? ' disabled' : ''}>${olIco.no}</button></header>
+  f.innerHTML = `<header class="ola-head"><div><h2 id="ola-h">${desk ? t('Add an online book') : t('Share a book')}</h2><p class="hint">${t('PDF, up to {n} MB. Only the title is needed; the rest helps readers find it.', { n: EBOOK_MB })}</p></div><button type="button" class="rd-ib" data-ola-close aria-label="${t('Close')}"${busy ? ' disabled' : ''}>${olIco.no}</button></header>
     <ol class="ola-steps" aria-hidden="true">${steps.map((s, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}"><i>${i < at ? olIco.ok : i + 1}</i><span>${s}</span></li>`).join('')}</ol>
     ${ol.file ? `<div class="ol-file">${olIco.file}<div><b>${esc(ol.file.name)}</b><small>${fmtSize(ol.file.size)}${ol.pages ? ` · ${t('{n} pages', { n: ol.pages })}` : ''}</small></div>${busy ? '' : `<button type="button" class="btn small quiet" data-ola-swap>${t('Change')}</button>`}</div>`
       : `<label class="ol-drop" for="ola-file"><span class="ol-drop-ic">${olIco.up}</span><b>${t('Choose the PDF file')}</b><small>${t('or drag it here')}</small><input type="file" id="ola-file" accept="application/pdf,.pdf" class="vh"></label>`}
     <fieldset class="ola-fields"${ol.file && !busy ? '' : ' disabled'}>
       <div class="ola-grid">
         <div class="wide"><label class="field-label" for="ola-title">${t('Title')} *</label><input class="ctl" id="ola-title" maxlength="140" autocomplete="off" value="${esc(d.title)}" required></div>
-        <div class="wide"><label class="field-label" for="ola-author">${t('Author')} *</label><input class="ctl" id="ola-author" maxlength="90" autocomplete="off" value="${esc(d.author)}" placeholder="${t('e.g. Abdulla Qodiriy')}" required></div>
-        <div><label class="field-label" for="ola-genre">${t('Genre')} *</label><select class="ctl" id="ola-genre" required><option value="">${t('Choose…')}</option>${opt(OL_GENRES, d.genre)}</select></div>
+        <div class="wide"><label class="field-label" for="ola-author">${t('Author (optional)')}</label><input class="ctl" id="ola-author" maxlength="90" autocomplete="off" value="${esc(d.author)}" placeholder="${t('e.g. Abdulla Qodiriy')}" required></div>
+        <div><label class="field-label" for="ola-genre">${t('Genre')}</label><select class="ctl" id="ola-genre"><option value="">${t('Choose…')}</option>${opt(OL_GENRES, d.genre)}</select></div>
         <div><label class="field-label" for="ola-lang">${t('Language')}</label><select class="ctl" id="ola-lang">${opt(OL_LANGS, d.lang)}</select></div>
         <div><label class="field-label" for="ola-year">${t('Year (optional)')}</label><input class="ctl" id="ola-year" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(d.year)}" placeholder="2024"></div>
         <div class="wide"><label class="field-label" for="ola-desc">${t('A few words about it (optional)')}</label><textarea class="ctl" id="ola-desc" rows="3" maxlength="600" placeholder="${t('What is it about? Who would like it?')}">${esc(d.desc)}</textarea></div>
@@ -5870,8 +5912,7 @@ async function olSend() {
   const bad = (s, id) => { m.textContent = s; m.dataset.kind = 'error'; const el = $(`#${id}`); if (el) el.focus(); };
   d.title = d.title.trim(); d.author = d.author.trim();
   if (!d.title) return bad(t('Type the title of the book.'), 'ola-title');
-  if (!d.author) return bad(t('Type who wrote the book.'), 'ola-author');
-  if (!d.genre) return bad(t('Choose a genre.'), 'ola-genre');
+  if (!d.genre) d.genre = 'other';
   const year = d.year.trim() ? Number(d.year) : 0;
   if (d.year.trim() && !(Number.isInteger(year) && year > 0 && year <= new Date().getFullYear() + 1)) return bad(t('The year should be a number like 2024.'), 'ola-year');
   if (!desk && !d.rights) return bad(t('Tick the box to confirm you may share this book.'), 'ola-rights');
@@ -5929,6 +5970,102 @@ document.addEventListener('click', (e) => {
 });
 $('#ol-search').addEventListener('input', (e) => { ol.q = e.target.value.trim(); ol.limit = 24; olRender(); });
 $('#olm-search').addEventListener('input', (e) => { ol.dq = e.target.value.trim(); olDeskRender(); });
+// ---------------------------------------------------------------- at the desk: put a PDF or an audiobook online with nothing but its title
+function qaOpen() {
+  if (!ebookOn() || !remote.token) return toast(t('Online books need the library server'));
+  if (!$('#qa-dlg')) {
+    document.body.insertAdjacentHTML('beforeend', `<dialog id="qa-dlg" class="ol-dlg ol-add" aria-labelledby="qa-h"><form id="qa-form" novalidate></form></dialog>`);
+    const dlg = $('#qa-dlg');
+    dlg.addEventListener('cancel', (e) => { if (qa.busy) e.preventDefault(); });
+    dlg.addEventListener('click', (e) => {
+      if (e.target.closest('[data-qa-close]') && !qa.busy) olClose(dlg);
+      const k = e.target.closest('[data-qa-kind]'); if (k && !qa.busy) { qa.kind = k.dataset.qaKind; qa.files = []; qaPaint(); }
+      if (e.target.closest('[data-qa-another]')) { qa.done = null; qa.files = []; qa.title = ''; qa.author = ''; qaPaint(); }
+    });
+    dlg.addEventListener('change', (e) => { if (e.target.id === 'qa-file') { qaPick([...e.target.files]); e.target.value = ''; } });
+    dlg.addEventListener('dragover', (e) => { const z = e.target.closest('.ol-drop'); if (z) { e.preventDefault(); z.classList.add('over'); } });
+    dlg.addEventListener('dragleave', (e) => { const z = e.target.closest('.ol-drop'); if (z) z.classList.remove('over'); });
+    dlg.addEventListener('drop', (e) => { const z = e.target.closest('.ol-drop'); if (!z) return; e.preventDefault(); z.classList.remove('over'); qaPick([...e.dataTransfer.files]); });
+    $('#qa-form').addEventListener('submit', (e) => { e.preventDefault(); qaSend(); });
+  }
+  qa.busy = false; qa.done = null; qa.files = []; qa.title = ''; qa.author = '';
+  qaPaint(); if (!$('#qa-dlg').open) $('#qa-dlg').showModal();
+  setTimeout(() => { const el = $('#qa-title'); if (el) el.focus(); }, 60);
+}
+const qa = { kind: 'pdf', files: [], title: '', author: '', busy: false, done: null };
+const qaMatch = () => { const k = norm(qa.title); return k ? books.find((b) => norm(b.enTitle) === k || norm(b.uzTitle) === k || norm(b.title) === k) : null; };
+function qaPaint() {
+  const f = $('#qa-form'), pdf = qa.kind === 'pdf';
+  if (qa.done) {
+    f.innerHTML = `<div class="ola-done"><div class="olz-ic ok">${olIco.ok}</div><h2 id="qa-h">${t('It is online!')}</h2>
+      <p>${t('“{title}” is on the Online page now, for every signed-in reader.', { title: esc(qa.done) })}</p>
+      <div class="actions" style="justify-content:center"><button type="button" class="btn" data-qa-another>${t('Add another')}</button><button type="button" class="btn primary" data-qa-close>${t('Done')}</button></div></div>`;
+    return;
+  }
+  const hit = qaMatch(), has = hit && (pdf ? hit.ebook : audioTracks(hit).length);
+  const size = qa.files.reduce((n, x) => n + x.size, 0);
+  f.innerHTML = `<header class="ola-head"><div><h2 id="qa-h">${t('Add an online book')}</h2><p class="hint">${t('Only the title is needed. The file goes online at once.')}</p></div><button type="button" class="rd-ib" data-qa-close aria-label="${t('Close')}"${qa.busy ? ' disabled' : ''}>${olIco.no}</button></header>
+    <div class="qa-kind" role="radiogroup" aria-label="${t('What are you adding?')}">
+      <button type="button" role="radio" aria-checked="${pdf}" data-qa-kind="pdf"${qa.busy ? ' disabled' : ''}>${olIco.file}<b>${t('PDF book')}</b><small>${t('up to {n} MB', { n: EBOOK_MB })}</small></button>
+      <button type="button" role="radio" aria-checked="${!pdf}" data-qa-kind="audio"${qa.busy ? ' disabled' : ''}>${audioIco.play}<b>${t('Audiobook')}</b><small>${t('one or more chapters (MP3, M4A…)')}</small></button>
+    </div>
+    <div class="ola-grid" style="margin-top:14px">
+      <div class="wide"><label class="field-label" for="qa-title">${t('Title')} *</label><input class="ctl" id="qa-title" maxlength="140" autocomplete="off" list="qa-titles" value="${esc(qa.title)}" placeholder="${t('e.g. O‘tkan kunlar')}"${qa.busy ? ' disabled' : ''}>
+        <datalist id="qa-titles"></datalist><small class="hint" id="qa-hit">${hit ? (has ? t('Already in the library and already has a file: the new one replaces it.') : t('Found in the library: the file is added to this book.')) : qa.title ? t('A new book will be made with this title.') : ''}</small></div>
+      <div class="wide"><label class="field-label" for="qa-author">${t('Author (optional)')}</label><input class="ctl" id="qa-author" maxlength="90" autocomplete="off" value="${esc(qa.author)}"${qa.busy || hit ? ' disabled' : ''}></div>
+    </div>
+    ${qa.files.length ? `<div class="ol-file">${pdf ? olIco.file : audioIco.play}<div><b>${esc(qa.files.length === 1 ? qa.files[0].name : t('{n} chapters', { n: qa.files.length }))}</b><small>${fmtSize(size)}</small></div>${qa.busy ? '' : `<button type="button" class="btn small quiet" data-qa-kind="${qa.kind}">${t('Change')}</button>`}</div>`
+      : `<label class="ol-drop" for="qa-file"><span class="ol-drop-ic">${olIco.up}</span><b>${pdf ? t('Choose the PDF file') : t('Choose the audio files')}</b><small>${t('or drag it here')}</small><input type="file" id="qa-file" class="vh" ${pdf ? 'accept="application/pdf,.pdf"' : 'accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac,.webm" multiple'}></label>`}
+    ${qa.busy ? `<div class="ola-prog" role="status"><span ${pdf ? 'data-ebook-prog' : 'data-audio-prog'}>${t('Uploading…')}</span></div>` : ''}
+    <p class="field-msg" id="qa-msg" role="alert"></p>
+    <div class="actions"><button class="btn primary" type="submit"${qa.busy ? ' disabled' : ''}>${qa.busy ? t('Uploading…') : t('Put online')}</button><button class="btn" type="button" data-qa-close${qa.busy ? ' disabled' : ''}>${t('Cancel')}</button></div>`;
+  const ti = $('#qa-title'), au = $('#qa-author');
+  ti.addEventListener('input', () => {
+    qa.title = ti.value; const h = qaMatch(), x = h && (qa.kind === 'pdf' ? h.ebook : audioTracks(h).length);
+    $('#qa-hit').textContent = h ? (x ? t('Already in the library and already has a file: the new one replaces it.') : t('Found in the library: the file is added to this book.')) : qa.title.trim() ? t('A new book will be made with this title.') : '';
+    au.disabled = !!h;
+    const k = norm(qa.title); if (k.length >= 2) $('#qa-titles').innerHTML = books.filter((b) => norm(b.title).includes(k)).slice(0, 8).map((b) => `<option value="${esc(b.title)}"></option>`).join('');
+    $('#qa-msg').textContent = '';
+  });
+  au.addEventListener('input', () => { qa.author = au.value; });
+}
+function qaPick(files) {
+  const m = (s) => { const el = $('#qa-msg'); if (el) { el.textContent = s; el.dataset.kind = 'error'; } };
+  if (!files.length) return;
+  if (qa.kind === 'pdf') {
+    const f = files[0];
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return m(t('That file is not a PDF.'));
+    if (f.size > EBOOK_MB * 1048576) return m(t('The PDF is larger than {n} MB.', { n: EBOOK_MB }));
+    qa.files = [f];
+    if (!qa.title.trim()) qa.title = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+  } else {
+    if (files.some((f) => !audioType(f))) return m(t('That file is not an audio file.'));
+    if (files.some((f) => f.size > AUDIO_MB * 1048576)) return m(t('The chapter is larger than {n} MB. Split it into shorter parts.', { n: AUDIO_MB }));
+    qa.files = files;
+  }
+  qaPaint();
+}
+async function qaSend() {
+  if (qa.busy) return;
+  const m = (s, id) => { const el = $('#qa-msg'); el.textContent = s; el.dataset.kind = 'error'; if (id && $(`#${id}`)) $(`#${id}`).focus(); };
+  const title = qa.title.trim().replace(/\s+/g, ' ');
+  if (!title) return m(t('Type the title of the book.'), 'qa-title');
+  if (!qa.files.length) return m(qa.kind === 'pdf' ? t('Choose the PDF file') : t('Choose the audio files'));
+  let b = qaMatch();
+  if (!b) {
+    const author = qa.author.trim();
+    b = makeBook({ id: books.reduce((n, x) => Math.max(n, x.id), 0) + 1, isbn: null, enTitle: title, enAuthor: author, uzTitle: title, uzAuthor: author, addedOn: today() });
+    books.push(b); record('add-title', title, t('online book')); save();
+  }
+  qa.busy = true; qaPaint();
+  const before = qa.kind === 'pdf' ? (b.ebook && b.ebook.v) : audioTracks(b).length;
+  if (qa.kind === 'pdf') await ebookUpload(b, qa.files[0]); else await audioUpload(b, qa.files);
+  qa.busy = false;
+  const after = qa.kind === 'pdf' ? (b.ebook && b.ebook.v) : audioTracks(b).length;
+  if (after && after !== before) { qa.done = b.title; ol.src = 'ALL'; } 
+  qaPaint();
+  if (!qa.done) m(t('The file could not be uploaded. Check the internet and try again.'));
+}
 // ---------------------------------------------------------------- at the desk: check what readers shared
 function olDeskRender() {
   const n = olBooks.filter((o) => o.status === 'pending').length, c = $('#olm-count');
@@ -5951,7 +6088,7 @@ function olDeskRender() {
 const olGone = (v) => fetch(`${API}/online?v=${encodeURIComponent(v)}`, { method: 'DELETE', headers: { authorization: `Bearer ${remote.token}` } }).catch(() => {});
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-olm-f],[data-olm-open],[data-olm-yes],[data-olm-no],[data-olm-hide],[data-olm-del],[data-olm-cancel],[data-olm-add]'); if (!el) return;
-  if (el.dataset.olmAdd !== undefined) return olAddOpen(true);
+  if (el.dataset.olmAdd !== undefined) return qaOpen();
   if (el.dataset.olmF) { ol.df = el.dataset.olmF; return olDeskRender(); }
   if (el.dataset.olmCancel !== undefined) { ol.rejecting = null; return olDeskRender(); }
   const o = olBooks.find((x) => x.id === (el.dataset.olmOpen || el.dataset.olmYes || el.dataset.olmNo || el.dataset.olmHide || el.dataset.olmDel)); if (!o) return;

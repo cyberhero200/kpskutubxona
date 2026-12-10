@@ -3706,7 +3706,7 @@ const oneLine = (x, n) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u00
 function onlineClean(o) {
   if (!o || typeof o !== 'object' || !/^o[a-z0-9-]{4,40}$/.test(String(o.id || '')) || !ebookVer(o.v)) return null;
   const title = oneLine(o.title, 140), author = oneLine(o.author, 90);
-  if (!title || !author) return null;
+  if (!title) return null;   // only the title is needed; the author may be left out
   const year = Number(o.year), pages = Number(o.pages), size = Number(o.size), by = Number(o.by);
   return {
     id: o.id, v: o.v, title, author,
